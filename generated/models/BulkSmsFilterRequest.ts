@@ -96,6 +96,12 @@ export interface BulkSmsFilterRequest {
      * @type {string}
      * @memberof BulkSmsFilterRequest
      */
+    labelId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BulkSmsFilterRequest
+     */
     customerId?: string | null;
     /**
      * Comma-separated dealer ids. The endpoint's long-standing single-valued
@@ -176,6 +182,12 @@ export interface BulkSmsFilterRequest {
      * @memberof BulkSmsFilterRequest
      */
     installerIdNot?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BulkSmsFilterRequest
+     */
+    labelIdNot?: string | null;
     /**
      * 
      * @type {string}
@@ -381,6 +393,7 @@ export function BulkSmsFilterRequestFromJSONTyped(json: any, ignoreDiscriminator
         'sideTypeId': json['sideTypeId'] === undefined ? undefined : json['sideTypeId'] === null ? null : json['sideTypeId'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'installerId': json['installerId'] === undefined ? undefined : json['installerId'] === null ? null : json['installerId'],
+        'labelId': json['labelId'] === undefined ? undefined : json['labelId'] === null ? null : json['labelId'],
         'customerId': json['customerId'] === undefined ? undefined : json['customerId'] === null ? null : json['customerId'],
         'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
         'cityIdNot': json['cityIdNot'] === undefined ? undefined : json['cityIdNot'] === null ? null : json['cityIdNot'],
@@ -395,6 +408,7 @@ export function BulkSmsFilterRequestFromJSONTyped(json: any, ignoreDiscriminator
         'sideTypeIdNot': json['sideTypeIdNot'] === undefined ? undefined : json['sideTypeIdNot'] === null ? null : json['sideTypeIdNot'],
         'monitoringCenterIdNot': json['monitoringCenterIdNot'] === undefined ? undefined : json['monitoringCenterIdNot'] === null ? null : json['monitoringCenterIdNot'],
         'installerIdNot': json['installerIdNot'] === undefined ? undefined : json['installerIdNot'] === null ? null : json['installerIdNot'],
+        'labelIdNot': json['labelIdNot'] === undefined ? undefined : json['labelIdNot'] === null ? null : json['labelIdNot'],
         'customerIdNot': json['customerIdNot'] === undefined ? undefined : json['customerIdNot'] === null ? null : json['customerIdNot'],
         'dealerIdNot': json['dealerIdNot'] === undefined ? undefined : json['dealerIdNot'] === null ? null : json['dealerIdNot'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
@@ -450,6 +464,7 @@ export function BulkSmsFilterRequestToJSONTyped(value?: BulkSmsFilterRequest | n
         'sideTypeId': value['sideTypeId'],
         'monitoringCenterId': value['monitoringCenterId'],
         'installerId': value['installerId'],
+        'labelId': value['labelId'],
         'customerId': value['customerId'],
         'dealerIds': value['dealerIds'],
         'cityIdNot': value['cityIdNot'],
@@ -464,6 +479,7 @@ export function BulkSmsFilterRequestToJSONTyped(value?: BulkSmsFilterRequest | n
         'sideTypeIdNot': value['sideTypeIdNot'],
         'monitoringCenterIdNot': value['monitoringCenterIdNot'],
         'installerIdNot': value['installerIdNot'],
+        'labelIdNot': value['labelIdNot'],
         'customerIdNot': value['customerIdNot'],
         'dealerIdNot': value['dealerIdNot'],
         'name': value['name'],

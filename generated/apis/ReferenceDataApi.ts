@@ -214,6 +214,16 @@ import {
     HolidayListItemToJSON,
 } from '../models/HolidayListItem';
 import {
+    type LabelItem,
+    LabelItemFromJSON,
+    LabelItemToJSON,
+} from '../models/LabelItem';
+import {
+    type LabelWriteRequest,
+    LabelWriteRequestFromJSON,
+    LabelWriteRequestToJSON,
+} from '../models/LabelWriteRequest';
+import {
     type LookupItem,
     LookupItemFromJSON,
     LookupItemToJSON,
@@ -613,6 +623,13 @@ export interface ReferenceDataApiCreateHolidayTypeOperationRequest {
     idempotencyKey?: string;
 }
 
+export interface ReferenceDataApiCreateLabelRequest {
+    labelWriteRequest: LabelWriteRequest;
+    monitoringCenterId?: string;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface ReferenceDataApiCreateMobileOperatorRequest {
     saveMobileOperatorRequest: SaveMobileOperatorRequest;
     xCorrelationId?: string;
@@ -785,6 +802,12 @@ export interface ReferenceDataApiDeleteHolidayRequest {
 
 export interface ReferenceDataApiDeleteHolidayTypeRequest {
     id: string;
+    xCorrelationId?: string;
+}
+
+export interface ReferenceDataApiDeleteLabelRequest {
+    id: string;
+    monitoringCenterId?: string;
     xCorrelationId?: string;
 }
 
@@ -1176,6 +1199,12 @@ export interface ReferenceDataApiListHolidaysRequest {
     xCorrelationId?: string;
 }
 
+export interface ReferenceDataApiListLabelsRequest {
+    entityKind?: string;
+    monitoringCenterId?: string;
+    xCorrelationId?: string;
+}
+
 export interface ReferenceDataApiListModelProtocolsRequest {
     modelId?: string;
     xCorrelationId?: string;
@@ -1326,6 +1355,13 @@ export interface ReferenceDataApiUpdateHolidayRequest {
 export interface ReferenceDataApiUpdateHolidayTypeOperationRequest {
     id: string;
     updateHolidayTypeRequest: UpdateHolidayTypeRequest;
+    xCorrelationId?: string;
+}
+
+export interface ReferenceDataApiUpdateLabelRequest {
+    id: string;
+    labelWriteRequest: LabelWriteRequest;
+    monitoringCenterId?: string;
     xCorrelationId?: string;
 }
 
@@ -2268,6 +2304,75 @@ export class ReferenceDataApi extends runtime.BaseAPI {
      */
     async createHolidayType(requestParameters: ReferenceDataApiCreateHolidayTypeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReferenceWriteResponse> {
         const response = await this.createHolidayTypeRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createLabel without sending the request
+     */
+    async createLabelRequestOpts(requestParameters: ReferenceDataApiCreateLabelRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['labelWriteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'labelWriteRequest',
+                'Required parameter "labelWriteRequest" was null or undefined when calling createLabel().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['monitoringCenterId'] != null) {
+            queryParameters['monitoringCenterId'] = requestParameters['monitoringCenterId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/reference/labels`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LabelWriteRequestToJSON(requestParameters['labelWriteRequest']),
+        };
+    }
+
+    /**
+     * The key is derived from the name when omitted and never changes afterwards. A caller without a monitoring center creates a global label (system administrators only).
+     * Create a label
+     */
+    async createLabelRaw(requestParameters: ReferenceDataApiCreateLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminWriteResponse>> {
+        const requestOptions = await this.createLabelRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The key is derived from the name when omitted and never changes afterwards. A caller without a monitoring center creates a global label (system administrators only).
+     * Create a label
+     */
+    async createLabel(requestParameters: ReferenceDataApiCreateLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
+        const response = await this.createLabelRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -4147,6 +4252,68 @@ export class ReferenceDataApi extends runtime.BaseAPI {
      */
     async deleteHolidayType(requestParameters: ReferenceDataApiDeleteHolidayTypeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteHolidayTypeRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteLabel without sending the request
+     */
+    async deleteLabelRequestOpts(requestParameters: ReferenceDataApiDeleteLabelRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteLabel().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['monitoringCenterId'] != null) {
+            queryParameters['monitoringCenterId'] = requestParameters['monitoringCenterId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/reference/labels/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Refused with 409 LABEL.USED_BY_RULES while a signal rule tests the label.
+     * Delete a label and take it off every record
+     */
+    async deleteLabelRaw(requestParameters: ReferenceDataApiDeleteLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteLabelRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Refused with 409 LABEL.USED_BY_RULES while a signal rule tests the label.
+     * Delete a label and take it off every record
+     */
+    async deleteLabel(requestParameters: ReferenceDataApiDeleteLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteLabelRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -8449,6 +8616,65 @@ export class ReferenceDataApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for listLabels without sending the request
+     */
+    async listLabelsRequestOpts(requestParameters: ReferenceDataApiListLabelsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['entityKind'] != null) {
+            queryParameters['entityKind'] = requestParameters['entityKind'];
+        }
+
+        if (requestParameters['monitoringCenterId'] != null) {
+            queryParameters['monitoringCenterId'] = requestParameters['monitoringCenterId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/reference/labels`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A center\'s labels plus the global ones (flagged global), each with the number of records carrying it. `entityKind` defaults to `Side`. A signal rule tests a label by its key: `side.tags contains \"<key>\"`.
+     * List the labels that can be put on subscribers
+     */
+    async listLabelsRaw(requestParameters: ReferenceDataApiListLabelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<LabelItem>>> {
+        const requestOptions = await this.listLabelsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(LabelItemFromJSON));
+    }
+
+    /**
+     * A center\'s labels plus the global ones (flagged global), each with the number of records carrying it. `entityKind` defaults to `Side`. A signal rule tests a label by its key: `side.tags contains \"<key>\"`.
+     * List the labels that can be put on subscribers
+     */
+    async listLabels(requestParameters: ReferenceDataApiListLabelsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<LabelItem>> {
+        const response = await this.listLabelsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listModelProtocols without sending the request
      */
     async listModelProtocolsRequestOpts(requestParameters: ReferenceDataApiListModelProtocolsRequest): Promise<runtime.RequestOpts> {
@@ -10085,6 +10311,79 @@ export class ReferenceDataApi extends runtime.BaseAPI {
      */
     async updateHolidayType(requestParameters: ReferenceDataApiUpdateHolidayTypeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReferenceWriteResponse> {
         const response = await this.updateHolidayTypeRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateLabel without sending the request
+     */
+    async updateLabelRequestOpts(requestParameters: ReferenceDataApiUpdateLabelRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling updateLabel().'
+            );
+        }
+
+        if (requestParameters['labelWriteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'labelWriteRequest',
+                'Required parameter "labelWriteRequest" was null or undefined when calling updateLabel().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['monitoringCenterId'] != null) {
+            queryParameters['monitoringCenterId'] = requestParameters['monitoringCenterId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/reference/labels/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LabelWriteRequestToJSON(requestParameters['labelWriteRequest']),
+        };
+    }
+
+    /**
+     * The kind and the key are not changed: rules and assignments refer to them.
+     * Rename a label or change its description
+     */
+    async updateLabelRaw(requestParameters: ReferenceDataApiUpdateLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminWriteResponse>> {
+        const requestOptions = await this.updateLabelRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The kind and the key are not changed: rules and assignments refer to them.
+     * Rename a label or change its description
+     */
+    async updateLabel(requestParameters: ReferenceDataApiUpdateLabelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
+        const response = await this.updateLabelRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

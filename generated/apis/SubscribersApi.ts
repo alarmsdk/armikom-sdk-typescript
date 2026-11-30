@@ -359,6 +359,7 @@ export interface SubscribersApiGetSidesRequest {
     sideTypeId?: string;
     monitoringCenterId?: string;
     installerId?: string;
+    labelId?: string;
     customerId?: string;
     dealerIds?: string;
     cityIdNot?: string;
@@ -373,6 +374,7 @@ export interface SubscribersApiGetSidesRequest {
     sideTypeIdNot?: string;
     monitoringCenterIdNot?: string;
     installerIdNot?: string;
+    labelIdNot?: string;
     customerIdNot?: string;
     dealerIdNot?: string;
     name?: string;
@@ -2151,6 +2153,10 @@ export class SubscribersApi extends runtime.BaseAPI {
             queryParameters['installerId'] = requestParameters['installerId'];
         }
 
+        if (requestParameters['labelId'] != null) {
+            queryParameters['labelId'] = requestParameters['labelId'];
+        }
+
         if (requestParameters['customerId'] != null) {
             queryParameters['customerId'] = requestParameters['customerId'];
         }
@@ -2205,6 +2211,10 @@ export class SubscribersApi extends runtime.BaseAPI {
 
         if (requestParameters['installerIdNot'] != null) {
             queryParameters['installerIdNot'] = requestParameters['installerIdNot'];
+        }
+
+        if (requestParameters['labelIdNot'] != null) {
+            queryParameters['labelIdNot'] = requestParameters['labelIdNot'];
         }
 
         if (requestParameters['customerIdNot'] != null) {
@@ -2333,7 +2343,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
+     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
      * List subscribers with filtering, sorting and pagination
      */
     async getSidesRaw(requestParameters: SubscribersApiGetSidesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideListItemPagedResult>> {
@@ -2344,7 +2354,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
+     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
      * List subscribers with filtering, sorting and pagination
      */
     async getSides(requestParameters: SubscribersApiGetSidesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideListItemPagedResult> {

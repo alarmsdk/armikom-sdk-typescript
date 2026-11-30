@@ -2081,11 +2081,11 @@ example().catch(console.error);
 
 ## getSides
 
-> SideListItemPagedResult getSides(q, active, approved, dealerId, cursor, limit, page, pageSize, offset, sort, cityId, districtId, regionId, brandId, modelId, protocolId, accountTypeId, businessSectorId, communicationTypeId, sideTypeId, monitoringCenterId, installerId, customerId, dealerIds, cityIdNot, districtIdNot, regionIdNot, brandIdNot, modelIdNot, protocolIdNot, accountTypeIdNot, businessSectorIdNot, communicationTypeIdNot, sideTypeIdNot, monitoringCenterIdNot, installerIdNot, customerIdNot, dealerIdNot, name, nameNot, address, addressNot, serialNumber, serialNumberNot, comment, commentNot, phone, phoneNot, isOpen, cloudAlarm, neverSignalled, sideNoFrom, sideNoTo, installDateFrom, installDateTo, startDateFrom, startDateTo, endDateFrom, endDateTo, lastSignalFrom, lastSignalTo, xCorrelationId)
+> SideListItemPagedResult getSides(q, active, approved, dealerId, cursor, limit, page, pageSize, offset, sort, cityId, districtId, regionId, brandId, modelId, protocolId, accountTypeId, businessSectorId, communicationTypeId, sideTypeId, monitoringCenterId, installerId, labelId, customerId, dealerIds, cityIdNot, districtIdNot, regionIdNot, brandIdNot, modelIdNot, protocolIdNot, accountTypeIdNot, businessSectorIdNot, communicationTypeIdNot, sideTypeIdNot, monitoringCenterIdNot, installerIdNot, labelIdNot, customerIdNot, dealerIdNot, name, nameNot, address, addressNot, serialNumber, serialNumberNot, comment, commentNot, phone, phoneNot, isOpen, cloudAlarm, neverSignalled, sideNoFrom, sideNoTo, installDateFrom, installDateTo, startDateFrom, startDateTo, endDateFrom, endDateTo, lastSignalFrom, lastSignalTo, xCorrelationId)
 
 List subscribers with filtering, sorting and pagination
 
-Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-startDate,sideNo&#x60;). Advanced search: every id dimension (&#x60;brandId&#x60;, &#x60;modelId&#x60;, &#x60;protocolId&#x60;, &#x60;cityId&#x60;, &#x60;districtId&#x60;, &#x60;regionId&#x60;, &#x60;accountTypeId&#x60;, &#x60;sideTypeId&#x60;, &#x60;monitoringCenterId&#x60;, &#x60;installerId&#x60;, &#x60;customerId&#x60;, &#x60;dealerIds&#x60;) takes a comma-separated list and has a &#x60;...Not&#x60; counterpart that excludes instead of includes. Within one dimension the values are OR\&#39;ed, dimensions are AND\&#39;ed, and excluding a dimension never drops rows that have no value for it at all. &#x60;name&#x60;, &#x60;address&#x60;, &#x60;serialNumber&#x60;, &#x60;comment&#x60; and &#x60;phone&#x60; are substring matches with the same &#x60;...Not&#x60; counterparts; &#x60;sideNoFrom&#x60;/&#x60;To&#x60;, &#x60;installDateFrom&#x60;/&#x60;To&#x60;, &#x60;startDateFrom&#x60;/&#x60;To&#x60;, &#x60;endDateFrom&#x60;/&#x60;To&#x60; and &#x60;lastSignalFrom&#x60;/&#x60;To&#x60; are inclusive ranges. Filtering or sorting by a field the caller\&#39;s role cannot see (D77) is refused with 403.
+Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-startDate,sideNo&#x60;). Advanced search: every id dimension (&#x60;brandId&#x60;, &#x60;modelId&#x60;, &#x60;protocolId&#x60;, &#x60;cityId&#x60;, &#x60;districtId&#x60;, &#x60;regionId&#x60;, &#x60;accountTypeId&#x60;, &#x60;sideTypeId&#x60;, &#x60;monitoringCenterId&#x60;, &#x60;installerId&#x60;, &#x60;customerId&#x60;, &#x60;dealerIds&#x60;) takes a comma-separated list and has a &#x60;...Not&#x60; counterpart that excludes instead of includes. Within one dimension the values are OR\&#39;ed, dimensions are AND\&#39;ed, and excluding a dimension never drops rows that have no value for it at all. &#x60;name&#x60;, &#x60;address&#x60;, &#x60;serialNumber&#x60;, &#x60;comment&#x60; and &#x60;phone&#x60; are substring matches with the same &#x60;...Not&#x60; counterparts; &#x60;sideNoFrom&#x60;/&#x60;To&#x60;, &#x60;installDateFrom&#x60;/&#x60;To&#x60;, &#x60;startDateFrom&#x60;/&#x60;To&#x60;, &#x60;endDateFrom&#x60;/&#x60;To&#x60; and &#x60;lastSignalFrom&#x60;/&#x60;To&#x60; are inclusive ranges. &#x60;labelId&#x60; / &#x60;labelIdNot&#x60; take label ids (&#x60;/v1/reference/labels&#x60;): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\&#39;s role cannot see (D77) is refused with 403.
 
 ### Example
 
@@ -2150,6 +2150,8 @@ async function example() {
     // string (optional)
     installerId: installerId_example,
     // string (optional)
+    labelId: labelId_example,
+    // string (optional)
     customerId: customerId_example,
     // string (optional)
     dealerIds: dealerIds_example,
@@ -2177,6 +2179,8 @@ async function example() {
     monitoringCenterIdNot: monitoringCenterIdNot_example,
     // string (optional)
     installerIdNot: installerIdNot_example,
+    // string (optional)
+    labelIdNot: labelIdNot_example,
     // string (optional)
     customerIdNot: customerIdNot_example,
     // string (optional)
@@ -2270,6 +2274,7 @@ example().catch(console.error);
 | **sideTypeId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **monitoringCenterId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **installerId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **labelId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **customerId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **dealerIds** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **cityIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
@@ -2284,6 +2289,7 @@ example().catch(console.error);
 | **sideTypeIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **monitoringCenterIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **installerIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **labelIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **customerIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **dealerIdNot** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **name** | `string` |  | [Optional] [Defaults to `undefined`] |

@@ -17,6 +17,7 @@ All URIs are relative to *http://localhost*
 | [**createDistrict**](ReferenceDataApi.md#createdistrictoperation) | **POST** /v1/reference/districts | Create a district |
 | [**createHoliday**](ReferenceDataApi.md#createholiday) | **POST** /v1/reference/holidays | Create a holiday |
 | [**createHolidayType**](ReferenceDataApi.md#createholidaytypeoperation) | **POST** /v1/reference/holiday-types | Create a holiday type |
+| [**createLabel**](ReferenceDataApi.md#createlabel) | **POST** /v1/reference/labels | Create a label |
 | [**createMobileOperator**](ReferenceDataApi.md#createmobileoperator) | **POST** /v1/reference/mobile-operators | Create a GSM operator |
 | [**createModel**](ReferenceDataApi.md#createmodeloperation) | **POST** /v1/reference/models | Create a model |
 | [**createModelProtocol**](ReferenceDataApi.md#createmodelprotocoloperation) | **POST** /v1/reference/model-protocols | Create a model-protocol link |
@@ -48,6 +49,7 @@ All URIs are relative to *http://localhost*
 | [**deleteDistrict**](ReferenceDataApi.md#deletedistrict) | **DELETE** /v1/reference/districts/{id} | Delete a district |
 | [**deleteHoliday**](ReferenceDataApi.md#deleteholiday) | **DELETE** /v1/reference/holidays/{id} | Delete a holiday |
 | [**deleteHolidayType**](ReferenceDataApi.md#deleteholidaytype) | **DELETE** /v1/reference/holiday-types/{id} | Delete a holiday type |
+| [**deleteLabel**](ReferenceDataApi.md#deletelabel) | **DELETE** /v1/reference/labels/{id} | Delete a label and take it off every record |
 | [**deleteMobileOperator**](ReferenceDataApi.md#deletemobileoperator) | **DELETE** /v1/reference/mobile-operators/{id} | Delete a GSM operator |
 | [**deleteModel**](ReferenceDataApi.md#deletemodel) | **DELETE** /v1/reference/models/{id} | Delete a model |
 | [**deleteModelProtocol**](ReferenceDataApi.md#deletemodelprotocol) | **DELETE** /v1/reference/model-protocols/{id} | Delete a model-protocol link |
@@ -125,6 +127,7 @@ All URIs are relative to *http://localhost*
 | [**listDealerAccountTypes**](ReferenceDataApi.md#listdealeraccounttypes) | **GET** /v1/reference/dealer-account-types | List dealer account types, optionally filtered by dealer |
 | [**listHolidayTypes**](ReferenceDataApi.md#listholidaytypes) | **GET** /v1/reference/holiday-types | List holiday types |
 | [**listHolidays**](ReferenceDataApi.md#listholidays) | **GET** /v1/reference/holidays | List holidays, optionally filtered by holiday type |
+| [**listLabels**](ReferenceDataApi.md#listlabels) | **GET** /v1/reference/labels | List the labels that can be put on subscribers |
 | [**listModelProtocols**](ReferenceDataApi.md#listmodelprotocols) | **GET** /v1/reference/model-protocols | List model-protocol links, optionally filtered by model |
 | [**listMonitoringCenterSideNoRanges**](ReferenceDataApi.md#listmonitoringcentersidenoranges) | **GET** /v1/reference/monitoring-center-side-no-ranges | List allocated side-number ranges per monitoring center (MC-filtered) |
 | [**listNoteTypes**](ReferenceDataApi.md#listnotetypes) | **GET** /v1/reference/note-types | List note types |
@@ -151,6 +154,7 @@ All URIs are relative to *http://localhost*
 | [**updateDistrict**](ReferenceDataApi.md#updatedistrictoperation) | **PATCH** /v1/reference/districts/{id} | Update a district |
 | [**updateHoliday**](ReferenceDataApi.md#updateholiday) | **PATCH** /v1/reference/holidays/{id} | Update a holiday |
 | [**updateHolidayType**](ReferenceDataApi.md#updateholidaytypeoperation) | **PATCH** /v1/reference/holiday-types/{id} | Update a holiday type |
+| [**updateLabel**](ReferenceDataApi.md#updatelabel) | **PUT** /v1/reference/labels/{id} | Rename a label or change its description |
 | [**updateMobileOperator**](ReferenceDataApi.md#updatemobileoperator) | **PATCH** /v1/reference/mobile-operators/{id} | Rename a GSM operator |
 | [**updateModel**](ReferenceDataApi.md#updatemodeloperation) | **PATCH** /v1/reference/models/{id} | Update a model |
 | [**updateNoteExplanation**](ReferenceDataApi.md#updatenoteexplanationoperation) | **PATCH** /v1/reference/note-explanations/{id} | Update a note explanation |
@@ -1198,6 +1202,90 @@ example().catch(console.error);
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## createLabel
+
+> AdminWriteResponse createLabel(labelWriteRequest, monitoringCenterId, xCorrelationId, idempotencyKey)
+
+Create a label
+
+The key is derived from the name when omitted and never changes afterwards. A caller without a monitoring center creates a global label (system administrators only).
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReferenceDataApi,
+} from '';
+import type { CreateLabelRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReferenceDataApi(config);
+
+  const body = {
+    // LabelWriteRequest
+    labelWriteRequest: ...,
+    // string (optional)
+    monitoringCenterId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies CreateLabelRequest;
+
+  try {
+    const data = await api.createLabel(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **labelWriteRequest** | [LabelWriteRequest](LabelWriteRequest.md) |  | |
+| **monitoringCenterId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**AdminWriteResponse**](AdminWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -3617,6 +3705,87 @@ example().catch(console.error);
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## deleteLabel
+
+> deleteLabel(id, monitoringCenterId, xCorrelationId)
+
+Delete a label and take it off every record
+
+Refused with 409 LABEL.USED_BY_RULES while a signal rule tests the label.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReferenceDataApi,
+} from '';
+import type { DeleteLabelRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReferenceDataApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    monitoringCenterId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies DeleteLabelRequest;
+
+  try {
+    const data = await api.deleteLabel(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **monitoringCenterId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -9418,6 +9587,86 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## listLabels
+
+> Array&lt;LabelItem&gt; listLabels(entityKind, monitoringCenterId, xCorrelationId)
+
+List the labels that can be put on subscribers
+
+A center\&#39;s labels plus the global ones (flagged global), each with the number of records carrying it. &#x60;entityKind&#x60; defaults to &#x60;Side&#x60;. A signal rule tests a label by its key: &#x60;side.tags contains \&quot;&lt;key&gt;\&quot;&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReferenceDataApi,
+} from '';
+import type { ListLabelsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReferenceDataApi(config);
+
+  const body = {
+    // string (optional)
+    entityKind: entityKind_example,
+    // string (optional)
+    monitoringCenterId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListLabelsRequest;
+
+  try {
+    const data = await api.listLabels(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **entityKind** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **monitoringCenterId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;LabelItem&gt;**](LabelItem.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listModelProtocols
 
 > Array&lt;LookupItem&gt; listModelProtocols(modelId, xCorrelationId)
@@ -11466,6 +11715,90 @@ example().catch(console.error);
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateLabel
+
+> AdminWriteResponse updateLabel(id, labelWriteRequest, monitoringCenterId, xCorrelationId)
+
+Rename a label or change its description
+
+The kind and the key are not changed: rules and assignments refer to them.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReferenceDataApi,
+} from '';
+import type { UpdateLabelRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReferenceDataApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // LabelWriteRequest
+    labelWriteRequest: ...,
+    // string (optional)
+    monitoringCenterId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies UpdateLabelRequest;
+
+  try {
+    const data = await api.updateLabel(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **labelWriteRequest** | [LabelWriteRequest](LabelWriteRequest.md) |  | |
+| **monitoringCenterId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**AdminWriteResponse**](AdminWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

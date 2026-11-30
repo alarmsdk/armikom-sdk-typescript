@@ -81,7 +81,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 544 -> 545: POST /v1/auth/impersonate/{userId} (D96, 333 paths, api-v1.82).
   // 545 -> 548: AI instruction texts — GET/PUT /v1/admin/llm/prompts, GET /v1/copilot/prompts (D97, 335 paths, api-v1.83).
   // 548 -> 549: GET /v1/copilot/call-context speech hints (D98, 336 paths, api-v1.84); dealer list gains city/district names and a districtId filter.
-  assert.equal(ids.size, 549, 'operation count moved off the pinned contract');
+  // 549 -> 556: subscriber labels — list/create/update/delete label, get/set a subscriber's labels, batch label (D99, 340 paths, api-v1.86).
+  assert.equal(ids.size, 556, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }

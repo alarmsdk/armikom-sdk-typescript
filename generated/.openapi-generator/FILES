@@ -43,6 +43,7 @@ apis/SubscriberControlsApi.ts
 apis/SubscriberGuardToursApi.ts
 apis/SubscriberHolidaysApi.ts
 apis/SubscriberInvoicesApi.ts
+apis/SubscriberLabelsApi.ts
 apis/SubscriberMailsApi.ts
 apis/SubscriberMobileMessagesApi.ts
 apis/SubscriberNotesApi.ts
@@ -88,6 +89,7 @@ docs/ApplyHolidaysResponse.md
 docs/ApplySkippedReason.md
 docs/ApproveSideRequest.md
 docs/ArmikomSignalSnapshot.md
+docs/AssignedLabelItem.md
 docs/AuthenticationApi.md
 docs/AvailableSideNosResponse.md
 docs/BatchCandidateItem.md
@@ -283,6 +285,8 @@ docs/InvoicePreviewItem.md
 docs/InvoicePreviewRequest.md
 docs/InvoicePreviewResponse.md
 docs/InvoicesApi.md
+docs/LabelItem.md
+docs/LabelWriteRequest.md
 docs/LinkMobileUserRequest.md
 docs/LinkMobileUserResponse.md
 docs/LiveSignalItem.md
@@ -472,6 +476,7 @@ docs/SetLocationRequest.md
 docs/SetLocationResponse.md
 docs/SetRoleFieldPolicyRequest.md
 docs/SetRoleScopesRequest.md
+docs/SetSideLabelsRequest.md
 docs/SetTranslationOverrideRequest.md
 docs/SetUserAlarmCategoriesRequest.md
 docs/SetUserCustomersRequest.md
@@ -496,6 +501,9 @@ docs/SideGuardTourSignalTypeItem.md
 docs/SideHolidayItem.md
 docs/SideInvoiceItem.md
 docs/SideInvoiceItemPagedResult.md
+docs/SideLabelBatchRequest.md
+docs/SideLabelBatchResponse.md
+docs/SideLabelsResponse.md
 docs/SideListItem.md
 docs/SideListItemPagedResult.md
 docs/SideMailItem.md
@@ -583,6 +591,7 @@ docs/SubscriberControlsApi.md
 docs/SubscriberGuardToursApi.md
 docs/SubscriberHolidaysApi.md
 docs/SubscriberInvoicesApi.md
+docs/SubscriberLabelsApi.md
 docs/SubscriberMailsApi.md
 docs/SubscriberMobileMessagesApi.md
 docs/SubscriberNotesApi.md
@@ -705,6 +714,7 @@ models/ApplyHolidaysResponse.ts
 models/ApplySkippedReason.ts
 models/ApproveSideRequest.ts
 models/ArmikomSignalSnapshot.ts
+models/AssignedLabelItem.ts
 models/AvailableSideNosResponse.ts
 models/BatchCandidateItem.ts
 models/BatchCompleteRequest.ts
@@ -886,6 +896,8 @@ models/InvoiceGenerateResponse.ts
 models/InvoicePreviewItem.ts
 models/InvoicePreviewRequest.ts
 models/InvoicePreviewResponse.ts
+models/LabelItem.ts
+models/LabelWriteRequest.ts
 models/LinkMobileUserRequest.ts
 models/LinkMobileUserResponse.ts
 models/LiveSignalItem.ts
@@ -1059,6 +1071,7 @@ models/SetLocationRequest.ts
 models/SetLocationResponse.ts
 models/SetRoleFieldPolicyRequest.ts
 models/SetRoleScopesRequest.ts
+models/SetSideLabelsRequest.ts
 models/SetTranslationOverrideRequest.ts
 models/SetUserAlarmCategoriesRequest.ts
 models/SetUserCustomersRequest.ts
@@ -1083,6 +1096,9 @@ models/SideGuardTourSignalTypeItem.ts
 models/SideHolidayItem.ts
 models/SideInvoiceItem.ts
 models/SideInvoiceItemPagedResult.ts
+models/SideLabelBatchRequest.ts
+models/SideLabelBatchResponse.ts
+models/SideLabelsResponse.ts
 models/SideListItem.ts
 models/SideListItemPagedResult.ts
 models/SideMailItem.ts
