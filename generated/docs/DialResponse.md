@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `accepted` | boolean
 `monitoringCenterId` | string
+`mode` | string
 `sideEffects` | Array&lt;string&gt;
 
 ## Example
@@ -19,6 +20,7 @@ import type { DialResponse } from ''
 const example = {
   "accepted": null,
   "monitoringCenterId": null,
+  "mode": null,
   "sideEffects": null,
 } satisfies DialResponse
 

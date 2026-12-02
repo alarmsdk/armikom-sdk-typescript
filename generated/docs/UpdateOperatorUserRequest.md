@@ -11,6 +11,7 @@ Name | Type
 `soundAlertEnabled` | boolean
 `monitoringCenterId` | string
 `workScheduleId` | string
+`mobilePhone` | string
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "soundAlertEnabled": null,
   "monitoringCenterId": null,
   "workScheduleId": null,
+  "mobilePhone": null,
 } satisfies UpdateOperatorUserRequest
 
 console.log(example)

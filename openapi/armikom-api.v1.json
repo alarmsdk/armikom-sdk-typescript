@@ -105121,7 +105121,7 @@
           "Telephony"
         ],
         "summary": "Initiate a click-to-dial call via the PBX",
-        "description": "Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller's PBX extension is read from the `ext` JWT claim and cannot be overridden. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId's side MC → sideId's MC → caller's session MC. When signalEventId is supplied, an action note is appended to the signal event.",
+        "description": "Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller's PBX extension is read from the `ext` JWT claim and cannot be overridden. `mode: callback` rings the caller's own mobile number instead of the extension (the number stored on the caller's account by a user administrator; it cannot be sent in the request) and then bridges the call to the target; it requires signalEventId or sideId. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId's side MC → sideId's MC → caller's session MC. When signalEventId is supplied, an action note is appended to the signal event.",
         "operationId": "Dial",
         "parameters": [
           {
@@ -120764,6 +120764,11 @@
             "description": "Optional. When the client knows the monitoring center (from entity context or\nuser selection), pass it to skip server-side resolution. Must belong to the\ncaller's tenant scope.",
             "format": "uuid",
             "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "description": "How the caller is connected. `extension` (default when omitted) rings the caller's PBX\nextension. `callback` rings the caller's own mobile number — the one a user\nadministrator stored on their account, never a number from this request — and bridges the\nanswered call to Armikom.Api.Contracts.Telephony.DialRequest.PhoneNumber; it needs a Armikom.Api.Contracts.Telephony.DialRequest.SignalEventId or\nArmikom.Api.Contracts.Telephony.DialRequest.SideId.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -120777,6 +120782,11 @@
           "monitoringCenterId": {
             "type": "string",
             "format": "uuid",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "description": "The mode the dial was published with: `extension` or `callback`.",
             "nullable": true
           },
           "sideEffects": {
@@ -124204,6 +124214,15 @@
           },
           "isLocked": {
             "type": "boolean"
+          },
+          "mobilePhone": {
+            "type": "string",
+            "description": "The operator's own mobile number (digits only) that a callback dial rings. Null when unset\nor when this database does not support it (see Armikom.Api.Contracts.Auth.OperatorUserDetailResponse.MobilePhoneSupported).",
+            "nullable": true
+          },
+          "mobilePhoneSupported": {
+            "type": "boolean",
+            "description": "False on a database without the mobile number column: the field cannot be set."
           },
           "roles": {
             "type": "array",
@@ -133242,6 +133261,9 @@
           },
           "workScheduleId": {
             "$ref": "#/components/schemas/GuidNullableOptional"
+          },
+          "mobilePhone": {
+            "$ref": "#/components/schemas/StringOptional"
           }
         },
         "additionalProperties": false

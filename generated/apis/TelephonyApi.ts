@@ -86,7 +86,7 @@ export class TelephonyApi extends runtime.BaseAPI {
     }
 
     /**
-     * Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\'s PBX extension is read from the `ext` JWT claim and cannot be overridden. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\'s side MC → sideId\'s MC → caller\'s session MC. When signalEventId is supplied, an action note is appended to the signal event.
+     * Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\'s PBX extension is read from the `ext` JWT claim and cannot be overridden. `mode: callback` rings the caller\'s own mobile number instead of the extension (the number stored on the caller\'s account by a user administrator; it cannot be sent in the request) and then bridges the call to the target; it requires signalEventId or sideId. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\'s side MC → sideId\'s MC → caller\'s session MC. When signalEventId is supplied, an action note is appended to the signal event.
      * Initiate a click-to-dial call via the PBX
      */
     async dialRaw(requestParameters: TelephonyApiDialOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialResponse>> {
@@ -97,7 +97,7 @@ export class TelephonyApi extends runtime.BaseAPI {
     }
 
     /**
-     * Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\'s PBX extension is read from the `ext` JWT claim and cannot be overridden. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\'s side MC → sideId\'s MC → caller\'s session MC. When signalEventId is supplied, an action note is appended to the signal event.
+     * Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\'s PBX extension is read from the `ext` JWT claim and cannot be overridden. `mode: callback` rings the caller\'s own mobile number instead of the extension (the number stored on the caller\'s account by a user administrator; it cannot be sent in the request) and then bridges the call to the target; it requires signalEventId or sideId. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\'s side MC → sideId\'s MC → caller\'s session MC. When signalEventId is supplied, an action note is appended to the signal event.
      * Initiate a click-to-dial call via the PBX
      */
     async dial(requestParameters: TelephonyApiDialOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialResponse> {

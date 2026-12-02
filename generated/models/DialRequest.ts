@@ -51,6 +51,16 @@ export interface DialRequest {
      * @memberof DialRequest
      */
     monitoringCenterId?: string | null;
+    /**
+     * How the caller is connected. `extension` (default when omitted) rings the caller's PBX
+     * extension. `callback` rings the caller's own mobile number — the one a user
+     * administrator stored on their account, never a number from this request — and bridges the
+     * answered call to Armikom.Api.Contracts.Telephony.DialRequest.PhoneNumber; it needs a Armikom.Api.Contracts.Telephony.DialRequest.SignalEventId or
+     * Armikom.Api.Contracts.Telephony.DialRequest.SideId.
+     * @type {string}
+     * @memberof DialRequest
+     */
+    mode?: string | null;
 }
 
 /**
@@ -75,6 +85,7 @@ export function DialRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'signalEventId': json['signalEventId'] === undefined ? undefined : json['signalEventId'] === null ? null : json['signalEventId'],
         'contactName': json['contactName'] === undefined ? undefined : json['contactName'] === null ? null : json['contactName'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : json['mode'],
     };
 }
 
@@ -94,6 +105,7 @@ export function DialRequestToJSONTyped(value?: DialRequest | null, ignoreDiscrim
         'signalEventId': value['signalEventId'],
         'contactName': value['contactName'],
         'monitoringCenterId': value['monitoringCenterId'],
+        'mode': value['mode'],
     };
 }
 

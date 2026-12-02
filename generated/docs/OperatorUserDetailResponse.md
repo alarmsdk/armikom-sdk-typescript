@@ -16,6 +16,8 @@ Name | Type
 `accessFailedCount` | number
 `lockedUntil` | Date
 `isLocked` | boolean
+`mobilePhone` | string
+`mobilePhoneSupported` | boolean
 `roles` | [Array&lt;RoleInfo&gt;](RoleInfo.md)
 `allowedAlarmCategories` | [Array&lt;AlarmCategoryAssignment&gt;](AlarmCategoryAssignment.md)
 
@@ -36,6 +38,8 @@ const example = {
   "accessFailedCount": null,
   "lockedUntil": null,
   "isLocked": null,
+  "mobilePhone": null,
+  "mobilePhoneSupported": null,
   "roles": null,
   "allowedAlarmCategories": null,
 } satisfies OperatorUserDetailResponse

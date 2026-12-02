@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost*
 
 Initiate a click-to-dial call via the PBX
 
-Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\&#39;s PBX extension is read from the &#x60;ext&#x60; JWT claim and cannot be overridden. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\&#39;s side MC → sideId\&#39;s MC → caller\&#39;s session MC. When signalEventId is supplied, an action note is appended to the signal event.
+Publishes a dial command on the message bus. Acceptance (202) means the command was published — it does NOT mean the call was placed. The bus is fire-and-forget; there is no delivery signal. The caller\&#39;s PBX extension is read from the &#x60;ext&#x60; JWT claim and cannot be overridden. &#x60;mode: callback&#x60; rings the caller\&#39;s own mobile number instead of the extension (the number stored on the caller\&#39;s account by a user administrator; it cannot be sent in the request) and then bridges the call to the target; it requires signalEventId or sideId. Monitoring center resolution priority: explicit monitoringCenterId (from entity context or user selection) → signalEventId\&#39;s side MC → sideId\&#39;s MC → caller\&#39;s session MC. When signalEventId is supplied, an action note is appended to the signal event.
 
 ### Example
 

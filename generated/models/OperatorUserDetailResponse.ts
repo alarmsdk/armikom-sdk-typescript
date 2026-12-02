@@ -95,6 +95,19 @@ export interface OperatorUserDetailResponse {
      */
     isLocked?: boolean;
     /**
+     * The operator's own mobile number (digits only) that a callback dial rings. Null when unset
+     * or when this database does not support it (see Armikom.Api.Contracts.Auth.OperatorUserDetailResponse.MobilePhoneSupported).
+     * @type {string}
+     * @memberof OperatorUserDetailResponse
+     */
+    mobilePhone?: string | null;
+    /**
+     * False on a database without the mobile number column: the field cannot be set.
+     * @type {boolean}
+     * @memberof OperatorUserDetailResponse
+     */
+    mobilePhoneSupported?: boolean;
+    /**
      * 
      * @type {Array<RoleInfo>}
      * @memberof OperatorUserDetailResponse
@@ -135,6 +148,8 @@ export function OperatorUserDetailResponseFromJSONTyped(json: any, ignoreDiscrim
         'accessFailedCount': json['accessFailedCount'] == null ? undefined : json['accessFailedCount'],
         'lockedUntil': json['lockedUntil'] === undefined ? undefined : json['lockedUntil'] === null ? null : (new Date(json['lockedUntil'])),
         'isLocked': json['isLocked'] == null ? undefined : json['isLocked'],
+        'mobilePhone': json['mobilePhone'] === undefined ? undefined : json['mobilePhone'] === null ? null : json['mobilePhone'],
+        'mobilePhoneSupported': json['mobilePhoneSupported'] == null ? undefined : json['mobilePhoneSupported'],
         'roles': json['roles'] === undefined ? undefined : json['roles'] === null ? null : ((json['roles'] as Array<any>).map(RoleInfoFromJSON)),
         'allowedAlarmCategories': json['allowedAlarmCategories'] === undefined ? undefined : json['allowedAlarmCategories'] === null ? null : ((json['allowedAlarmCategories'] as Array<any>).map(AlarmCategoryAssignmentFromJSON)),
     };
@@ -161,6 +176,8 @@ export function OperatorUserDetailResponseToJSONTyped(value?: OperatorUserDetail
         'accessFailedCount': value['accessFailedCount'],
         'lockedUntil': value['lockedUntil'] == null ? value['lockedUntil'] : value['lockedUntil'].toISOString(),
         'isLocked': value['isLocked'],
+        'mobilePhone': value['mobilePhone'],
+        'mobilePhoneSupported': value['mobilePhoneSupported'],
         'roles': value['roles'] == null ? undefined : ((value['roles'] as Array<any>).map(RoleInfoToJSON)),
         'allowedAlarmCategories': value['allowedAlarmCategories'] == null ? undefined : ((value['allowedAlarmCategories'] as Array<any>).map(AlarmCategoryAssignmentToJSON)),
     };

@@ -11,6 +11,7 @@ Name | Type
 `signalEventId` | string
 `contactName` | string
 `monitoringCenterId` | string
+`mode` | string
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "signalEventId": null,
   "contactName": null,
   "monitoringCenterId": null,
+  "mode": null,
 } satisfies DialRequest
 
 console.log(example)

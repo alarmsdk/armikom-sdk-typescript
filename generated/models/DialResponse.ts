@@ -32,6 +32,12 @@ export interface DialResponse {
      */
     monitoringCenterId?: string | null;
     /**
+     * The mode the dial was published with: `extension` or `callback`.
+     * @type {string}
+     * @memberof DialResponse
+     */
+    mode?: string | null;
+    /**
      * 
      * @type {Array<string>}
      * @memberof DialResponse
@@ -58,6 +64,7 @@ export function DialResponseFromJSONTyped(json: any, ignoreDiscriminator: boolea
         
         'accepted': json['accepted'] == null ? undefined : json['accepted'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : json['mode'],
         'sideEffects': json['sideEffects'] === undefined ? undefined : json['sideEffects'] === null ? null : json['sideEffects'],
     };
 }
@@ -75,6 +82,7 @@ export function DialResponseToJSONTyped(value?: DialResponse | null, ignoreDiscr
         
         'accepted': value['accepted'],
         'monitoringCenterId': value['monitoringCenterId'],
+        'mode': value['mode'],
         'sideEffects': value['sideEffects'],
     };
 }

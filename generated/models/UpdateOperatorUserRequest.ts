@@ -49,6 +49,12 @@ export interface UpdateOperatorUserRequest {
      * @memberof UpdateOperatorUserRequest
      */
     workScheduleId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateOperatorUserRequest
+     */
+    mobilePhone?: string | null;
 }
 
 /**
@@ -73,6 +79,7 @@ export function UpdateOperatorUserRequestFromJSONTyped(json: any, ignoreDiscrimi
         'soundAlertEnabled': json['soundAlertEnabled'] === undefined ? undefined : json['soundAlertEnabled'] === null ? null : json['soundAlertEnabled'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'workScheduleId': json['workScheduleId'] === undefined ? undefined : json['workScheduleId'] === null ? null : json['workScheduleId'],
+        'mobilePhone': json['mobilePhone'] === undefined ? undefined : json['mobilePhone'] === null ? null : json['mobilePhone'],
     };
 }
 
@@ -92,6 +99,7 @@ export function UpdateOperatorUserRequestToJSONTyped(value?: UpdateOperatorUserR
         'soundAlertEnabled': value['soundAlertEnabled'],
         'monitoringCenterId': value['monitoringCenterId'],
         'workScheduleId': value['workScheduleId'],
+        'mobilePhone': value['mobilePhone'],
     };
 }
 
