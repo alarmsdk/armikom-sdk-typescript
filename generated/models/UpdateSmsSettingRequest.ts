@@ -56,6 +56,18 @@ export interface UpdateSmsSettingRequest {
      */
     provider?: number | null;
     /**
+     * Engine SMS provider (MobilPark, MobilParkOtp, MutluCell, Evyapan, MesajPaneli); an empty string clears it.
+     * @type {string}
+     * @memberof UpdateSmsSettingRequest
+     */
+    providerType?: string | null;
+    /**
+     * Provider message type / encoding; an empty string clears it.
+     * @type {string}
+     * @memberof UpdateSmsSettingRequest
+     */
+    messageType?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof UpdateSmsSettingRequest
@@ -86,6 +98,8 @@ export function UpdateSmsSettingRequestFromJSONTyped(json: any, ignoreDiscrimina
         'smsPrefix': json['smsPrefix'] === undefined ? undefined : json['smsPrefix'] === null ? null : json['smsPrefix'],
         'smsOrg': json['smsOrg'] === undefined ? undefined : json['smsOrg'] === null ? null : json['smsOrg'],
         'provider': json['provider'] === undefined ? undefined : json['provider'] === null ? null : json['provider'],
+        'providerType': json['providerType'] === undefined ? undefined : json['providerType'] === null ? null : json['providerType'],
+        'messageType': json['messageType'] === undefined ? undefined : json['messageType'] === null ? null : json['messageType'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
     };
 }
@@ -107,6 +121,8 @@ export function UpdateSmsSettingRequestToJSONTyped(value?: UpdateSmsSettingReque
         'smsPrefix': value['smsPrefix'],
         'smsOrg': value['smsOrg'],
         'provider': value['provider'],
+        'providerType': value['providerType'],
+        'messageType': value['messageType'],
         'monitoringCenterId': value['monitoringCenterId'],
     };
 }

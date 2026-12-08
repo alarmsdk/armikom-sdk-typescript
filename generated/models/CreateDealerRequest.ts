@@ -128,6 +128,12 @@ export interface CreateDealerRequest {
      */
     description?: string | null;
     /**
+     * The dealer's own SMS profile (must belong to the dealer's monitoring center); omit to use the monitoring center's SMS settings.
+     * @type {string}
+     * @memberof CreateDealerRequest
+     */
+    smsSettingId?: string | null;
+    /**
      * 
      * @type {boolean}
      * @memberof CreateDealerRequest
@@ -189,6 +195,7 @@ export function CreateDealerRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'onCallServiceNumber': json['onCallServiceNumber'] === undefined ? undefined : json['onCallServiceNumber'] === null ? null : json['onCallServiceNumber'],
         'geolocation': json['geolocation'] === undefined ? undefined : json['geolocation'] === null ? null : json['geolocation'],
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
+        'smsSettingId': json['smsSettingId'] === undefined ? undefined : json['smsSettingId'] === null ? null : json['smsSettingId'],
         'enableSms': json['enableSms'] == null ? undefined : json['enableSms'],
         'enableEmail': json['enableEmail'] == null ? undefined : json['enableEmail'],
         'recordDateTime': json['recordDateTime'] === undefined ? undefined : json['recordDateTime'] === null ? null : (new Date(json['recordDateTime'])),
@@ -225,6 +232,7 @@ export function CreateDealerRequestToJSONTyped(value?: CreateDealerRequest | nul
         'onCallServiceNumber': value['onCallServiceNumber'],
         'geolocation': value['geolocation'],
         'description': value['description'],
+        'smsSettingId': value['smsSettingId'],
         'enableSms': value['enableSms'],
         'enableEmail': value['enableEmail'],
         'recordDateTime': value['recordDateTime'] == null ? value['recordDateTime'] : value['recordDateTime'].toISOString(),

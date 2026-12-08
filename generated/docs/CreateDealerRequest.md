@@ -24,6 +24,7 @@ Name | Type
 `onCallServiceNumber` | string
 `geolocation` | string
 `description` | string
+`smsSettingId` | string
 `enableSms` | boolean
 `enableEmail` | boolean
 `recordDateTime` | Date
@@ -54,6 +55,7 @@ const example = {
   "onCallServiceNumber": null,
   "geolocation": null,
   "description": null,
+  "smsSettingId": null,
   "enableSms": null,
   "enableEmail": null,
   "recordDateTime": null,

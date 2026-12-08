@@ -42,6 +42,7 @@ apis/SubscriberAgreementsApi.ts
 apis/SubscriberControlsApi.ts
 apis/SubscriberGuardToursApi.ts
 apis/SubscriberHolidaysApi.ts
+apis/SubscriberIVRRulesApi.ts
 apis/SubscriberInvoicesApi.ts
 apis/SubscriberLabelsApi.ts
 apis/SubscriberMailsApi.ts
@@ -501,6 +502,8 @@ docs/SideGuardTourSignalTypeItem.md
 docs/SideHolidayItem.md
 docs/SideInvoiceItem.md
 docs/SideInvoiceItemPagedResult.md
+docs/SideIvrItem.md
+docs/SideIvrRequest.md
 docs/SideLabelBatchRequest.md
 docs/SideLabelBatchResponse.md
 docs/SideLabelsResponse.md
@@ -590,6 +593,7 @@ docs/SubscriberAgreementsApi.md
 docs/SubscriberControlsApi.md
 docs/SubscriberGuardToursApi.md
 docs/SubscriberHolidaysApi.md
+docs/SubscriberIVRRulesApi.md
 docs/SubscriberInvoicesApi.md
 docs/SubscriberLabelsApi.md
 docs/SubscriberMailsApi.md
@@ -1096,6 +1100,8 @@ models/SideGuardTourSignalTypeItem.ts
 models/SideHolidayItem.ts
 models/SideInvoiceItem.ts
 models/SideInvoiceItemPagedResult.ts
+models/SideIvrItem.ts
+models/SideIvrRequest.ts
 models/SideLabelBatchRequest.ts
 models/SideLabelBatchResponse.ts
 models/SideLabelsResponse.ts

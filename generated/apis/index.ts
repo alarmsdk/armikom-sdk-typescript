@@ -43,6 +43,7 @@ export * from './SubscriberAgreementsApi';
 export * from './SubscriberControlsApi';
 export * from './SubscriberGuardToursApi';
 export * from './SubscriberHolidaysApi';
+export * from './SubscriberIVRRulesApi';
 export * from './SubscriberInvoicesApi';
 export * from './SubscriberLabelsApi';
 export * from './SubscriberMailsApi';

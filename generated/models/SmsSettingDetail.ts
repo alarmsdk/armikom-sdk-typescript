@@ -56,6 +56,18 @@ export interface SmsSettingDetail {
      */
     provider?: number | null;
     /**
+     * Engine SMS provider (MobilPark, MobilParkOtp, MutluCell, Evyapan, MesajPaneli). Null = profile cannot send; dealers using it fall back to the monitoring center SMS settings.
+     * @type {string}
+     * @memberof SmsSettingDetail
+     */
+    providerType?: string | null;
+    /**
+     * Provider message type / encoding (same meaning as the monitoring center's smsMessageType).
+     * @type {string}
+     * @memberof SmsSettingDetail
+     */
+    messageType?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof SmsSettingDetail
@@ -98,6 +110,8 @@ export function SmsSettingDetailFromJSONTyped(json: any, ignoreDiscriminator: bo
         'smsPrefix': json['smsPrefix'] === undefined ? undefined : json['smsPrefix'] === null ? null : json['smsPrefix'],
         'smsOrg': json['smsOrg'] === undefined ? undefined : json['smsOrg'] === null ? null : json['smsOrg'],
         'provider': json['provider'] === undefined ? undefined : json['provider'] === null ? null : json['provider'],
+        'providerType': json['providerType'] === undefined ? undefined : json['providerType'] === null ? null : json['providerType'],
+        'messageType': json['messageType'] === undefined ? undefined : json['messageType'] === null ? null : json['messageType'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'monitoringCenterName': json['monitoringCenterName'] === undefined ? undefined : json['monitoringCenterName'] === null ? null : json['monitoringCenterName'],
         'hasPassword': json['hasPassword'] == null ? undefined : json['hasPassword'],
@@ -121,6 +135,8 @@ export function SmsSettingDetailToJSONTyped(value?: SmsSettingDetail | null, ign
         'smsPrefix': value['smsPrefix'],
         'smsOrg': value['smsOrg'],
         'provider': value['provider'],
+        'providerType': value['providerType'],
+        'messageType': value['messageType'],
         'monitoringCenterId': value['monitoringCenterId'],
         'monitoringCenterName': value['monitoringCenterName'],
         'hasPassword': value['hasPassword'],

@@ -406,6 +406,8 @@ export * from './SideGuardTourSignalTypeItem';
 export * from './SideHolidayItem';
 export * from './SideInvoiceItem';
 export * from './SideInvoiceItemPagedResult';
+export * from './SideIvrItem';
+export * from './SideIvrRequest';
 export * from './SideLabelBatchRequest';
 export * from './SideLabelBatchResponse';
 export * from './SideLabelsResponse';

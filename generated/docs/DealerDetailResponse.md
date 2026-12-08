@@ -26,6 +26,8 @@ Name | Type
 `onCallServiceNumber` | string
 `geolocation` | string
 `description` | string
+`smsSettingId` | string
+`smsSettingName` | string
 `monitoringCenterId` | string
 `hasLogo` | boolean
 `enableSms` | boolean
@@ -58,6 +60,8 @@ const example = {
   "onCallServiceNumber": null,
   "geolocation": null,
   "description": null,
+  "smsSettingId": null,
+  "smsSettingName": null,
   "monitoringCenterId": null,
   "hasLogo": null,
   "enableSms": null,

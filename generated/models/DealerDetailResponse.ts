@@ -140,6 +140,19 @@ export interface DealerDetailResponse {
      */
     description?: string | null;
     /**
+     * The dealer's own SMS gateway profile (admin SMS settings). SMS to this dealer's subscribers go
+     * through it when it is usable; null = the monitoring center's SMS settings are used.
+     * @type {string}
+     * @memberof DealerDetailResponse
+     */
+    smsSettingId?: string | null;
+    /**
+     * Name of the dealer's SMS profile, for display.
+     * @type {string}
+     * @memberof DealerDetailResponse
+     */
+    smsSettingName?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof DealerDetailResponse
@@ -202,6 +215,8 @@ export function DealerDetailResponseFromJSONTyped(json: any, ignoreDiscriminator
         'onCallServiceNumber': json['onCallServiceNumber'] === undefined ? undefined : json['onCallServiceNumber'] === null ? null : json['onCallServiceNumber'],
         'geolocation': json['geolocation'] === undefined ? undefined : json['geolocation'] === null ? null : json['geolocation'],
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
+        'smsSettingId': json['smsSettingId'] === undefined ? undefined : json['smsSettingId'] === null ? null : json['smsSettingId'],
+        'smsSettingName': json['smsSettingName'] === undefined ? undefined : json['smsSettingName'] === null ? null : json['smsSettingName'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'hasLogo': json['hasLogo'] == null ? undefined : json['hasLogo'],
         'enableSms': json['enableSms'] == null ? undefined : json['enableSms'],
@@ -240,6 +255,8 @@ export function DealerDetailResponseToJSONTyped(value?: DealerDetailResponse | n
         'onCallServiceNumber': value['onCallServiceNumber'],
         'geolocation': value['geolocation'],
         'description': value['description'],
+        'smsSettingId': value['smsSettingId'],
+        'smsSettingName': value['smsSettingName'],
         'monitoringCenterId': value['monitoringCenterId'],
         'hasLogo': value['hasLogo'],
         'enableSms': value['enableSms'],

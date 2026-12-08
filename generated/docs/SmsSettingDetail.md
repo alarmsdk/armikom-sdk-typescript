@@ -13,6 +13,8 @@ Name | Type
 `smsPrefix` | string
 `smsOrg` | string
 `provider` | number
+`providerType` | string
+`messageType` | string
 `monitoringCenterId` | string
 `monitoringCenterName` | string
 `hasPassword` | boolean
@@ -30,6 +32,8 @@ const example = {
   "smsPrefix": null,
   "smsOrg": null,
   "provider": null,
+  "providerType": null,
+  "messageType": null,
   "monitoringCenterId": null,
   "monitoringCenterName": null,
   "hasPassword": null,
