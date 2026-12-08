@@ -153,6 +153,13 @@ export interface DealerDetailResponse {
      */
     smsSettingName?: string | null;
     /**
+     * The dealer's own PBX outbound prefix. Calls to this dealer's subscribers are dialled with it;
+     * null = the monitoring center's prefix is used.
+     * @type {string}
+     * @memberof DealerDetailResponse
+     */
+    pbxPrefix?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof DealerDetailResponse
@@ -217,6 +224,7 @@ export function DealerDetailResponseFromJSONTyped(json: any, ignoreDiscriminator
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
         'smsSettingId': json['smsSettingId'] === undefined ? undefined : json['smsSettingId'] === null ? null : json['smsSettingId'],
         'smsSettingName': json['smsSettingName'] === undefined ? undefined : json['smsSettingName'] === null ? null : json['smsSettingName'],
+        'pbxPrefix': json['pbxPrefix'] === undefined ? undefined : json['pbxPrefix'] === null ? null : json['pbxPrefix'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'hasLogo': json['hasLogo'] == null ? undefined : json['hasLogo'],
         'enableSms': json['enableSms'] == null ? undefined : json['enableSms'],
@@ -257,6 +265,7 @@ export function DealerDetailResponseToJSONTyped(value?: DealerDetailResponse | n
         'description': value['description'],
         'smsSettingId': value['smsSettingId'],
         'smsSettingName': value['smsSettingName'],
+        'pbxPrefix': value['pbxPrefix'],
         'monitoringCenterId': value['monitoringCenterId'],
         'hasLogo': value['hasLogo'],
         'enableSms': value['enableSms'],

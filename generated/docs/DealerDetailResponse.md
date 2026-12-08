@@ -28,6 +28,7 @@ Name | Type
 `description` | string
 `smsSettingId` | string
 `smsSettingName` | string
+`pbxPrefix` | string
 `monitoringCenterId` | string
 `hasLogo` | boolean
 `enableSms` | boolean
@@ -62,6 +63,7 @@ const example = {
   "description": null,
   "smsSettingId": null,
   "smsSettingName": null,
+  "pbxPrefix": null,
   "monitoringCenterId": null,
   "hasLogo": null,
   "enableSms": null,

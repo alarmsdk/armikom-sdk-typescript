@@ -25,6 +25,7 @@ Name | Type
 `geolocation` | string
 `description` | string
 `smsSettingId` | string
+`pbxPrefix` | string
 `enableSms` | boolean
 `enableEmail` | boolean
 `recordDateTime` | Date
@@ -55,6 +56,7 @@ const example = {
   "geolocation": null,
   "description": null,
   "smsSettingId": null,
+  "pbxPrefix": null,
   "enableSms": null,
   "enableEmail": null,
   "recordDateTime": null,

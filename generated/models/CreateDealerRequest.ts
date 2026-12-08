@@ -134,6 +134,12 @@ export interface CreateDealerRequest {
      */
     smsSettingId?: string | null;
     /**
+     * The dealer's own PBX outbound prefix (digits, * and #, up to 20 characters); omit to use the monitoring center's prefix.
+     * @type {string}
+     * @memberof CreateDealerRequest
+     */
+    pbxPrefix?: string | null;
+    /**
      * 
      * @type {boolean}
      * @memberof CreateDealerRequest
@@ -196,6 +202,7 @@ export function CreateDealerRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'geolocation': json['geolocation'] === undefined ? undefined : json['geolocation'] === null ? null : json['geolocation'],
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
         'smsSettingId': json['smsSettingId'] === undefined ? undefined : json['smsSettingId'] === null ? null : json['smsSettingId'],
+        'pbxPrefix': json['pbxPrefix'] === undefined ? undefined : json['pbxPrefix'] === null ? null : json['pbxPrefix'],
         'enableSms': json['enableSms'] == null ? undefined : json['enableSms'],
         'enableEmail': json['enableEmail'] == null ? undefined : json['enableEmail'],
         'recordDateTime': json['recordDateTime'] === undefined ? undefined : json['recordDateTime'] === null ? null : (new Date(json['recordDateTime'])),
@@ -233,6 +240,7 @@ export function CreateDealerRequestToJSONTyped(value?: CreateDealerRequest | nul
         'geolocation': value['geolocation'],
         'description': value['description'],
         'smsSettingId': value['smsSettingId'],
+        'pbxPrefix': value['pbxPrefix'],
         'enableSms': value['enableSms'],
         'enableEmail': value['enableEmail'],
         'recordDateTime': value['recordDateTime'] == null ? value['recordDateTime'] : value['recordDateTime'].toISOString(),

@@ -85,6 +85,7 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 556 (unchanged): callback dial — DialRequest.mode, operator mobilePhone (D100, 340 paths, api-v1.87).
   // 556 -> 560: per-subscriber IVR rules — list/create/update/delete (D101, 342 paths, api-v1.88).
   // 560 (unchanged): dealer SMS profile — Dealer.smsSettingId, SmsSetting providerType/messageType (api-v1.89).
+  // 560 (unchanged): dealer PBX outbound prefix — Dealer.pbxPrefix (api-v1.90).
   assert.equal(ids.size, 560, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);

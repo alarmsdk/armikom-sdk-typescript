@@ -119332,6 +119332,11 @@
             "format": "uuid",
             "nullable": true
           },
+          "pbxPrefix": {
+            "type": "string",
+            "description": "The dealer's own PBX outbound prefix (digits, * and #, up to 20 characters); omit to use the monitoring center's prefix.",
+            "nullable": true
+          },
           "enableSms": {
             "type": "boolean"
           },
@@ -121379,6 +121384,11 @@
           "smsSettingName": {
             "type": "string",
             "description": "Name of the dealer's SMS profile, for display.",
+            "nullable": true
+          },
+          "pbxPrefix": {
+            "type": "string",
+            "description": "The dealer's own PBX outbound prefix. Calls to this dealer's subscribers are dialled with it;\nnull = the monitoring center's prefix is used.",
             "nullable": true
           },
           "monitoringCenterId": {
@@ -134106,6 +134116,9 @@
           },
           "smsSettingId": {
             "$ref": "#/components/schemas/GuidNullableOptional"
+          },
+          "pbxPrefix": {
+            "$ref": "#/components/schemas/StringOptional"
           },
           "enableSms": {
             "type": "boolean",

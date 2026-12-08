@@ -135,6 +135,12 @@ export interface UpdateDealerRequest {
     smsSettingId?: string | null;
     /**
      * 
+     * @type {string}
+     * @memberof UpdateDealerRequest
+     */
+    pbxPrefix?: string | null;
+    /**
+     * 
      * @type {boolean}
      * @memberof UpdateDealerRequest
      */
@@ -189,6 +195,7 @@ export function UpdateDealerRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'geolocation': json['geolocation'] === undefined ? undefined : json['geolocation'] === null ? null : json['geolocation'],
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
         'smsSettingId': json['smsSettingId'] === undefined ? undefined : json['smsSettingId'] === null ? null : json['smsSettingId'],
+        'pbxPrefix': json['pbxPrefix'] === undefined ? undefined : json['pbxPrefix'] === null ? null : json['pbxPrefix'],
         'enableSms': json['enableSms'] === undefined ? undefined : json['enableSms'] === null ? null : json['enableSms'],
         'enableEmail': json['enableEmail'] === undefined ? undefined : json['enableEmail'] === null ? null : json['enableEmail'],
         'recordDateTime': json['recordDateTime'] === undefined ? undefined : json['recordDateTime'] === null ? null : (new Date(json['recordDateTime'])),
@@ -225,6 +232,7 @@ export function UpdateDealerRequestToJSONTyped(value?: UpdateDealerRequest | nul
         'geolocation': value['geolocation'],
         'description': value['description'],
         'smsSettingId': value['smsSettingId'],
+        'pbxPrefix': value['pbxPrefix'],
         'enableSms': value['enableSms'],
         'enableEmail': value['enableEmail'],
         'recordDateTime': value['recordDateTime'] == null ? value['recordDateTime'] : value['recordDateTime'].toISOString(),
