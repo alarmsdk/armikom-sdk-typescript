@@ -45,7 +45,7 @@ All URIs are relative to *http://localhost*
 
 Set a subscriber to active
 
-Activates a subscriber. Clears PassiveDate. An ActiveCategory (reason) is optional. CloudAlarm subscribers are rejected.
+Activates a subscriber. Clears PassiveDate. An ActiveCategory (reason) is optional. CloudAlarm subscribers are rejected. 409 SIDE.SIDE_NO_DUPLICATE when another active subscriber of the centre now holds its number (the centre reuses passive numbers).
 
 ### Example
 

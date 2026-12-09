@@ -19,6 +19,7 @@ All URIs are relative to *http://localhost*
 | [**createReceiverLineType**](AdministrationApi.md#createreceiverlinetype) | **POST** /v1/admin/receivers/{receiverId}/line-types | Assign a line type to a receiver line |
 | [**createReceiverRule**](AdministrationApi.md#createreceiverrule) | **POST** /v1/admin/receivers/{receiverId}/rules | Add an admission rule to a receiver |
 | [**createReceiverType**](AdministrationApi.md#createreceivertype) | **POST** /v1/admin/receiver-types | Create a receiver type |
+| [**createSideNoPool**](AdministrationApi.md#createsidenopool) | **POST** /v1/admin/side-no-pools | Create a shared subscriber number pool (system:admin) |
 | [**createSmsSetting**](AdministrationApi.md#createsmssettingoperation) | **POST** /v1/admin/sms-settings | Create an SMS gateway profile |
 | [**deleteDeviceRegex**](AdministrationApi.md#deletedeviceregex) | **DELETE** /v1/admin/device-regexes/{id} | Delete a device parser |
 | [**deleteEmergencyPhone**](AdministrationApi.md#deleteemergencyphone) | **DELETE** /v1/admin/emergency-phones/{id} | Delete an emergency contact |
@@ -34,6 +35,7 @@ All URIs are relative to *http://localhost*
 | [**deleteReceiverLineType**](AdministrationApi.md#deletereceiverlinetype) | **DELETE** /v1/admin/receivers/{receiverId}/line-types/{id} | Remove a line-type assignment |
 | [**deleteReceiverRule**](AdministrationApi.md#deletereceiverrule) | **DELETE** /v1/admin/receivers/{receiverId}/rules/{id} | Delete an admission rule |
 | [**deleteReceiverType**](AdministrationApi.md#deletereceivertype) | **DELETE** /v1/admin/receiver-types/{id} | Delete a receiver type |
+| [**deleteSideNoPool**](AdministrationApi.md#deletesidenopool) | **DELETE** /v1/admin/side-no-pools/{id} | Delete a shared subscriber number pool without members (system:admin) |
 | [**deleteSmsSetting**](AdministrationApi.md#deletesmssetting) | **DELETE** /v1/admin/sms-settings/{id} | Delete an SMS gateway profile |
 | [**getAdminMonitoringCenter**](AdministrationApi.md#getadminmonitoringcenter) | **GET** /v1/admin/monitoring-centers/{id} | Get a monitoring center |
 | [**getAdminReceiver**](AdministrationApi.md#getadminreceiver) | **GET** /v1/admin/receivers/{id} | Get a receiver |
@@ -51,6 +53,7 @@ All URIs are relative to *http://localhost*
 | [**getPrompt**](AdministrationApi.md#getprompt) | **GET** /v1/admin/prompts/{id} | Get an AI prompt template |
 | [**getReceiverMcFallback**](AdministrationApi.md#getreceivermcfallback) | **GET** /v1/admin/receivers/{receiverId}/mc-fallback | Get a receiver\&#39;s monitoring centre fallback |
 | [**getReceiverType**](AdministrationApi.md#getreceivertype) | **GET** /v1/admin/receiver-types/{id} | Get a receiver type |
+| [**getSideNoPool**](AdministrationApi.md#getsidenopool) | **GET** /v1/admin/side-no-pools/{id} | Get a shared subscriber number pool |
 | [**getSidesWithDataIssues**](AdministrationApi.md#getsideswithdataissues) | **GET** /v1/admin/sides-data-issues | List subscribers with brand/model/protocol data issues |
 | [**getSmsSetting**](AdministrationApi.md#getsmssetting) | **GET** /v1/admin/sms-settings/{id} | Get an SMS gateway profile |
 | [**listAdminMonitoringCenters**](AdministrationApi.md#listadminmonitoringcenters) | **GET** /v1/admin/monitoring-centers | List monitoring centers with their configuration |
@@ -69,6 +72,7 @@ All URIs are relative to *http://localhost*
 | [**listReceiverLines**](AdministrationApi.md#listreceiverlines) | **GET** /v1/admin/receivers/{receiverId}/lines | List the lines of a receiver |
 | [**listReceiverRules**](AdministrationApi.md#listreceiverrules) | **GET** /v1/admin/receivers/{receiverId}/rules | List the admission rules of a receiver |
 | [**listReceiverTypes**](AdministrationApi.md#listreceivertypes) | **GET** /v1/admin/receiver-types | List receiver types |
+| [**listSideNoPools**](AdministrationApi.md#listsidenopools) | **GET** /v1/admin/side-no-pools | List shared subscriber number pools |
 | [**listSmsSettings**](AdministrationApi.md#listsmssettings) | **GET** /v1/admin/sms-settings | List SMS gateway profiles |
 | [**normalizePhones**](AdministrationApi.md#normalizephones) | **POST** /v1/admin/phone-audit/normalize | Batch-normalise phone numbers |
 | [**previewMessageTemplate**](AdministrationApi.md#previewmessagetemplateoperation) | **POST** /v1/admin/message-templates/preview | Render a draft template with example values |
@@ -87,6 +91,7 @@ All URIs are relative to *http://localhost*
 | [**updateReceiverLineType**](AdministrationApi.md#updatereceiverlinetype) | **PUT** /v1/admin/receivers/{receiverId}/line-types/{id} | Update a line-type assignment |
 | [**updateReceiverRule**](AdministrationApi.md#updatereceiverrule) | **PUT** /v1/admin/receivers/{receiverId}/rules/{id} | Update an admission rule |
 | [**updateReceiverType**](AdministrationApi.md#updatereceivertype) | **PATCH** /v1/admin/receiver-types/{id} | Rename a receiver type |
+| [**updateSideNoPool**](AdministrationApi.md#updatesidenopool) | **PATCH** /v1/admin/side-no-pools/{id} | Update a shared subscriber number pool (system:admin) |
 | [**updateSmsSetting**](AdministrationApi.md#updatesmssettingoperation) | **PATCH** /v1/admin/sms-settings/{id} | Update an SMS gateway profile |
 | [**uploadMonitoringCenterAlarmSound**](AdministrationApi.md#uploadmonitoringcenteralarmsound) | **PUT** /v1/admin/monitoring-centers/{id}/alarm-sound | Upload or replace the alarm sound for a monitoring center |
 
@@ -1301,6 +1306,85 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## createSideNoPool
+
+> AdminWriteResponse createSideNoPool(saveSideNoPoolRequest, xCorrelationId, idempotencyKey)
+
+Create a shared subscriber number pool (system:admin)
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { CreateSideNoPoolRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // SaveSideNoPoolRequest
+    saveSideNoPoolRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies CreateSideNoPoolRequest;
+
+  try {
+    const data = await api.createSideNoPool(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **saveSideNoPoolRequest** | [SaveSideNoPoolRequest](SaveSideNoPoolRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**AdminWriteResponse**](AdminWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## createSmsSetting
 
 > AdminWriteResponse createSmsSetting(createSmsSettingRequest, xCorrelationId, idempotencyKey)
@@ -2405,6 +2489,82 @@ async function example() {
 
   try {
     const data = await api.deleteReceiverType(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## deleteSideNoPool
+
+> deleteSideNoPool(id, xCorrelationId)
+
+Delete a shared subscriber number pool without members (system:admin)
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { DeleteSideNoPoolRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies DeleteSideNoPoolRequest;
+
+  try {
+    const data = await api.deleteSideNoPool(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -3704,6 +3864,81 @@ example().catch(console.error);
 ### Return type
 
 [**ReceiverTypeDetail**](ReceiverTypeDetail.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getSideNoPool
+
+> SideNoPoolDetail getSideNoPool(id, xCorrelationId)
+
+Get a shared subscriber number pool
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { GetSideNoPoolRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetSideNoPoolRequest;
+
+  try {
+    const data = await api.getSideNoPool(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideNoPoolDetail**](SideNoPoolDetail.md)
 
 ### Authorization
 
@@ -5034,6 +5269,77 @@ example().catch(console.error);
 ### Return type
 
 [**Array&lt;ReceiverTypeDetail&gt;**](ReceiverTypeDetail.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listSideNoPools
+
+> Array&lt;SideNoPoolDetail&gt; listSideNoPools(xCorrelationId)
+
+List shared subscriber number pools
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { ListSideNoPoolsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListSideNoPoolsRequest;
+
+  try {
+    const data = await api.listSideNoPools(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;SideNoPoolDetail&gt;**](SideNoPoolDetail.md)
 
 ### Authorization
 
@@ -6466,6 +6772,86 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **id** | `string` |  | [Defaults to `undefined`] |
 | **saveReceiverTypeRequest** | [SaveReceiverTypeRequest](SaveReceiverTypeRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**AdminWriteResponse**](AdminWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateSideNoPool
+
+> AdminWriteResponse updateSideNoPool(id, saveSideNoPoolRequest, xCorrelationId)
+
+Update a shared subscriber number pool (system:admin)
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { UpdateSideNoPoolRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SaveSideNoPoolRequest
+    saveSideNoPoolRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies UpdateSideNoPoolRequest;
+
+  try {
+    const data = await api.updateSideNoPool(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **saveSideNoPoolRequest** | [SaveSideNoPoolRequest](SaveSideNoPoolRequest.md) |  | |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type

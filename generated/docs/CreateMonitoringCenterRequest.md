@@ -21,6 +21,7 @@ Name | Type
 `logo` | string
 `sideNoStart` | number
 `sideNoEnd` | number
+`sideNoPoolId` | string
 `soundPath` | string
 `defaultSound` | string
 `smsProviderType` | string
@@ -70,6 +71,7 @@ const example = {
   "logo": null,
   "sideNoStart": null,
   "sideNoEnd": null,
+  "sideNoPoolId": null,
   "soundPath": null,
   "defaultSound": null,
   "smsProviderType": null,

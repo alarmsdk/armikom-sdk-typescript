@@ -131,6 +131,19 @@ export interface MonitoringCenterDetail {
      */
     sideNoEnd?: number | null;
     /**
+     * Shared subscriber number pool; while set, the pool's range applies instead of SideNoStart/End.
+     *             On create/update: Guid.Empty leaves the pool, null leaves it unchanged; changing it needs system:admin.
+     * @type {string}
+     * @memberof MonitoringCenterDetail
+     */
+    sideNoPoolId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MonitoringCenterDetail
+     */
+    sideNoPoolName?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof MonitoringCenterDetail
@@ -335,6 +348,8 @@ export function MonitoringCenterDetailFromJSONTyped(json: any, ignoreDiscriminat
         'logo': json['logo'] === undefined ? undefined : json['logo'] === null ? null : json['logo'],
         'sideNoStart': json['sideNoStart'] === undefined ? undefined : json['sideNoStart'] === null ? null : json['sideNoStart'],
         'sideNoEnd': json['sideNoEnd'] === undefined ? undefined : json['sideNoEnd'] === null ? null : json['sideNoEnd'],
+        'sideNoPoolId': json['sideNoPoolId'] === undefined ? undefined : json['sideNoPoolId'] === null ? null : json['sideNoPoolId'],
+        'sideNoPoolName': json['sideNoPoolName'] === undefined ? undefined : json['sideNoPoolName'] === null ? null : json['sideNoPoolName'],
         'soundPath': json['soundPath'] === undefined ? undefined : json['soundPath'] === null ? null : json['soundPath'],
         'defaultSound': json['defaultSound'] === undefined ? undefined : json['defaultSound'] === null ? null : json['defaultSound'],
         'hasAlarmSound': json['hasAlarmSound'] == null ? undefined : json['hasAlarmSound'],
@@ -395,6 +410,8 @@ export function MonitoringCenterDetailToJSONTyped(value?: MonitoringCenterDetail
         'logo': value['logo'],
         'sideNoStart': value['sideNoStart'],
         'sideNoEnd': value['sideNoEnd'],
+        'sideNoPoolId': value['sideNoPoolId'],
+        'sideNoPoolName': value['sideNoPoolName'],
         'soundPath': value['soundPath'],
         'defaultSound': value['defaultSound'],
         'hasAlarmSound': value['hasAlarmSound'],

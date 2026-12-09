@@ -259,10 +259,20 @@ import {
     SaveReceiverTypeRequestToJSON,
 } from '../models/SaveReceiverTypeRequest';
 import {
+    type SaveSideNoPoolRequest,
+    SaveSideNoPoolRequestFromJSON,
+    SaveSideNoPoolRequestToJSON,
+} from '../models/SaveSideNoPoolRequest';
+import {
     type SideDataIssueItem,
     SideDataIssueItemFromJSON,
     SideDataIssueItemToJSON,
 } from '../models/SideDataIssueItem';
+import {
+    type SideNoPoolDetail,
+    SideNoPoolDetailFromJSON,
+    SideNoPoolDetailToJSON,
+} from '../models/SideNoPoolDetail';
 import {
     type SmsSettingDetail,
     SmsSettingDetailFromJSON,
@@ -392,6 +402,12 @@ export interface AdministrationApiCreateReceiverTypeRequest {
     idempotencyKey?: string;
 }
 
+export interface AdministrationApiCreateSideNoPoolRequest {
+    saveSideNoPoolRequest: SaveSideNoPoolRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface AdministrationApiCreateSmsSettingOperationRequest {
     createSmsSettingRequest: CreateSmsSettingRequest;
     xCorrelationId?: string;
@@ -467,6 +483,11 @@ export interface AdministrationApiDeleteReceiverRuleRequest {
 }
 
 export interface AdministrationApiDeleteReceiverTypeRequest {
+    id: string;
+    xCorrelationId?: string;
+}
+
+export interface AdministrationApiDeleteSideNoPoolRequest {
     id: string;
     xCorrelationId?: string;
 }
@@ -554,6 +575,11 @@ export interface AdministrationApiGetReceiverTypeRequest {
     xCorrelationId?: string;
 }
 
+export interface AdministrationApiGetSideNoPoolRequest {
+    id: string;
+    xCorrelationId?: string;
+}
+
 export interface AdministrationApiGetSidesWithDataIssuesRequest {
     xCorrelationId?: string;
 }
@@ -633,6 +659,10 @@ export interface AdministrationApiListReceiverRulesRequest {
 }
 
 export interface AdministrationApiListReceiverTypesRequest {
+    xCorrelationId?: string;
+}
+
+export interface AdministrationApiListSideNoPoolsRequest {
     xCorrelationId?: string;
 }
 
@@ -741,6 +771,12 @@ export interface AdministrationApiUpdateReceiverRuleRequest {
 export interface AdministrationApiUpdateReceiverTypeRequest {
     id: string;
     saveReceiverTypeRequest: SaveReceiverTypeRequest;
+    xCorrelationId?: string;
+}
+
+export interface AdministrationApiUpdateSideNoPoolRequest {
+    id: string;
+    saveSideNoPoolRequest: SaveSideNoPoolRequest;
     xCorrelationId?: string;
 }
 
@@ -1742,6 +1778,69 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createSideNoPool without sending the request
+     */
+    async createSideNoPoolRequestOpts(requestParameters: AdministrationApiCreateSideNoPoolRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['saveSideNoPoolRequest'] == null) {
+            throw new runtime.RequiredError(
+                'saveSideNoPoolRequest',
+                'Required parameter "saveSideNoPoolRequest" was null or undefined when calling createSideNoPool().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/side-no-pools`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SaveSideNoPoolRequestToJSON(requestParameters['saveSideNoPoolRequest']),
+        };
+    }
+
+    /**
+     * Create a shared subscriber number pool (system:admin)
+     */
+    async createSideNoPoolRaw(requestParameters: AdministrationApiCreateSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminWriteResponse>> {
+        const requestOptions = await this.createSideNoPoolRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a shared subscriber number pool (system:admin)
+     */
+    async createSideNoPool(requestParameters: AdministrationApiCreateSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
+        const response = await this.createSideNoPoolRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createSmsSetting without sending the request
      */
     async createSmsSettingRequestOpts(requestParameters: AdministrationApiCreateSmsSettingOperationRequest): Promise<runtime.RequestOpts> {
@@ -2614,6 +2713,62 @@ export class AdministrationApi extends runtime.BaseAPI {
      */
     async deleteReceiverType(requestParameters: AdministrationApiDeleteReceiverTypeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteReceiverTypeRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteSideNoPool without sending the request
+     */
+    async deleteSideNoPoolRequestOpts(requestParameters: AdministrationApiDeleteSideNoPoolRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteSideNoPool().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/side-no-pools/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete a shared subscriber number pool without members (system:admin)
+     */
+    async deleteSideNoPoolRaw(requestParameters: AdministrationApiDeleteSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteSideNoPoolRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete a shared subscriber number pool without members (system:admin)
+     */
+    async deleteSideNoPool(requestParameters: AdministrationApiDeleteSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteSideNoPoolRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -3571,6 +3726,63 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getSideNoPool without sending the request
+     */
+    async getSideNoPoolRequestOpts(requestParameters: AdministrationApiGetSideNoPoolRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getSideNoPool().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/side-no-pools/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get a shared subscriber number pool
+     */
+    async getSideNoPoolRaw(requestParameters: AdministrationApiGetSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideNoPoolDetail>> {
+        const requestOptions = await this.getSideNoPoolRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideNoPoolDetailFromJSON(jsonValue));
+    }
+
+    /**
+     * Get a shared subscriber number pool
+     */
+    async getSideNoPool(requestParameters: AdministrationApiGetSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideNoPoolDetail> {
+        const response = await this.getSideNoPoolRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getSidesWithDataIssues without sending the request
      */
     async getSidesWithDataIssuesRequestOpts(requestParameters: AdministrationApiGetSidesWithDataIssuesRequest): Promise<runtime.RequestOpts> {
@@ -4523,6 +4735,55 @@ export class AdministrationApi extends runtime.BaseAPI {
      */
     async listReceiverTypes(requestParameters: AdministrationApiListReceiverTypesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ReceiverTypeDetail>> {
         const response = await this.listReceiverTypesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listSideNoPools without sending the request
+     */
+    async listSideNoPoolsRequestOpts(requestParameters: AdministrationApiListSideNoPoolsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/side-no-pools`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List shared subscriber number pools
+     */
+    async listSideNoPoolsRaw(requestParameters: AdministrationApiListSideNoPoolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<SideNoPoolDetail>>> {
+        const requestOptions = await this.listSideNoPoolsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SideNoPoolDetailFromJSON));
+    }
+
+    /**
+     * List shared subscriber number pools
+     */
+    async listSideNoPools(requestParameters: AdministrationApiListSideNoPoolsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SideNoPoolDetail>> {
+        const response = await this.listSideNoPoolsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -5731,6 +5992,73 @@ export class AdministrationApi extends runtime.BaseAPI {
      */
     async updateReceiverType(requestParameters: AdministrationApiUpdateReceiverTypeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
         const response = await this.updateReceiverTypeRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateSideNoPool without sending the request
+     */
+    async updateSideNoPoolRequestOpts(requestParameters: AdministrationApiUpdateSideNoPoolRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling updateSideNoPool().'
+            );
+        }
+
+        if (requestParameters['saveSideNoPoolRequest'] == null) {
+            throw new runtime.RequiredError(
+                'saveSideNoPoolRequest',
+                'Required parameter "saveSideNoPoolRequest" was null or undefined when calling updateSideNoPool().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/side-no-pools/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SaveSideNoPoolRequestToJSON(requestParameters['saveSideNoPoolRequest']),
+        };
+    }
+
+    /**
+     * Update a shared subscriber number pool (system:admin)
+     */
+    async updateSideNoPoolRaw(requestParameters: AdministrationApiUpdateSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminWriteResponse>> {
+        const requestOptions = await this.updateSideNoPoolRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Update a shared subscriber number pool (system:admin)
+     */
+    async updateSideNoPool(requestParameters: AdministrationApiUpdateSideNoPoolRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
+        const response = await this.updateSideNoPoolRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

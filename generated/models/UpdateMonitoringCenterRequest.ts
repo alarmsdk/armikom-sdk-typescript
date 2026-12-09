@@ -105,6 +105,13 @@ export interface UpdateMonitoringCenterRequest {
      */
     sideNoEnd?: number | null;
     /**
+     * Shared subscriber number pool; while set, the pool's range applies instead of SideNoStart/End.
+     *             On create/update: Guid.Empty leaves the pool, null leaves it unchanged; changing it needs system:admin.
+     * @type {string}
+     * @memberof UpdateMonitoringCenterRequest
+     */
+    sideNoPoolId?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof UpdateMonitoringCenterRequest
@@ -299,6 +306,7 @@ export function UpdateMonitoringCenterRequestFromJSONTyped(json: any, ignoreDisc
         'logo': json['logo'] === undefined ? undefined : json['logo'] === null ? null : json['logo'],
         'sideNoStart': json['sideNoStart'] === undefined ? undefined : json['sideNoStart'] === null ? null : json['sideNoStart'],
         'sideNoEnd': json['sideNoEnd'] === undefined ? undefined : json['sideNoEnd'] === null ? null : json['sideNoEnd'],
+        'sideNoPoolId': json['sideNoPoolId'] === undefined ? undefined : json['sideNoPoolId'] === null ? null : json['sideNoPoolId'],
         'soundPath': json['soundPath'] === undefined ? undefined : json['soundPath'] === null ? null : json['soundPath'],
         'defaultSound': json['defaultSound'] === undefined ? undefined : json['defaultSound'] === null ? null : json['defaultSound'],
         'smsProviderType': json['smsProviderType'] === undefined ? undefined : json['smsProviderType'] === null ? null : json['smsProviderType'],
@@ -354,6 +362,7 @@ export function UpdateMonitoringCenterRequestToJSONTyped(value?: UpdateMonitorin
         'logo': value['logo'],
         'sideNoStart': value['sideNoStart'],
         'sideNoEnd': value['sideNoEnd'],
+        'sideNoPoolId': value['sideNoPoolId'],
         'soundPath': value['soundPath'],
         'defaultSound': value['defaultSound'],
         'smsProviderType': value['smsProviderType'],

@@ -25,6 +25,8 @@ Name | Type
 `logo` | string
 `sideNoStart` | number
 `sideNoEnd` | number
+`sideNoPoolId` | string
+`sideNoPoolName` | string
 `soundPath` | string
 `defaultSound` | string
 `hasAlarmSound` | boolean
@@ -79,6 +81,8 @@ const example = {
   "logo": null,
   "sideNoStart": null,
   "sideNoEnd": null,
+  "sideNoPoolId": null,
+  "sideNoPoolName": null,
   "soundPath": null,
   "defaultSound": null,
   "hasAlarmSound": null,

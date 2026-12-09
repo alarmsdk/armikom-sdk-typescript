@@ -447,6 +447,7 @@ docs/SaveReceiverMcFallbackRequest.md
 docs/SaveReceiverRuleRequest.md
 docs/SaveReceiverTypeRequest.md
 docs/SaveReportProposalRequest.md
+docs/SaveSideNoPoolRequest.md
 docs/SaveUiLayoutRequest.md
 docs/ScorecardProfileResponse.md
 docs/ScorecardSettingsDto.md
@@ -511,6 +512,8 @@ docs/SideListItem.md
 docs/SideListItemPagedResult.md
 docs/SideMailItem.md
 docs/SideMobileUserListItem.md
+docs/SideNoPoolDetail.md
+docs/SideNoPoolMember.md
 docs/SideNoReservationDto.md
 docs/SideNoteItem.md
 docs/SidePanelCommandRequest.md
@@ -1049,6 +1052,7 @@ models/SaveReceiverMcFallbackRequest.ts
 models/SaveReceiverRuleRequest.ts
 models/SaveReceiverTypeRequest.ts
 models/SaveReportProposalRequest.ts
+models/SaveSideNoPoolRequest.ts
 models/SaveUiLayoutRequest.ts
 models/ScorecardProfileResponse.ts
 models/ScorecardSettingsDto.ts
@@ -1109,6 +1113,8 @@ models/SideListItem.ts
 models/SideListItemPagedResult.ts
 models/SideMailItem.ts
 models/SideMobileUserListItem.ts
+models/SideNoPoolDetail.ts
+models/SideNoPoolMember.ts
 models/SideNoReservationDto.ts
 models/SideNoteItem.ts
 models/SidePanelCommandRequest.ts
