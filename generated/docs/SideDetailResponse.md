@@ -18,6 +18,7 @@ Name | Type
 `gprs` | boolean
 `enableRemoteManagement` | boolean
 `mobileNotification` | boolean
+`onlyDaytimeCall` | boolean
 `lockUser` | string
 `address` | string
 `phone1` | string
@@ -96,6 +97,7 @@ const example = {
   "gprs": null,
   "enableRemoteManagement": null,
   "mobileNotification": null,
+  "onlyDaytimeCall": null,
   "lockUser": null,
   "address": null,
   "phone1": null,

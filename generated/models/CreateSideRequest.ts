@@ -176,6 +176,12 @@ export interface CreateSideRequest {
      */
     mobileNotification?: boolean | null;
     /**
+     * IVR auto-dialer calls this subscriber only in the daytime window. Default false.
+     * @type {boolean}
+     * @memberof CreateSideRequest
+     */
+    onlyDaytimeCall?: boolean | null;
+    /**
      * 
      * @type {string}
      * @memberof CreateSideRequest
@@ -328,6 +334,7 @@ export function CreateSideRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'ebsModulePort': json['ebsModulePort'] === undefined ? undefined : json['ebsModulePort'] === null ? null : json['ebsModulePort'],
         'enableRemoteManagement': json['enableRemoteManagement'] === undefined ? undefined : json['enableRemoteManagement'] === null ? null : json['enableRemoteManagement'],
         'mobileNotification': json['mobileNotification'] === undefined ? undefined : json['mobileNotification'] === null ? null : json['mobileNotification'],
+        'onlyDaytimeCall': json['onlyDaytimeCall'] === undefined ? undefined : json['onlyDaytimeCall'] === null ? null : json['onlyDaytimeCall'],
         'customerId': json['customerId'] === undefined ? undefined : json['customerId'] === null ? null : json['customerId'],
         'customerName': json['customerName'] === undefined ? undefined : json['customerName'] === null ? null : json['customerName'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
@@ -386,6 +393,7 @@ export function CreateSideRequestToJSONTyped(value?: CreateSideRequest | null, i
         'ebsModulePort': value['ebsModulePort'],
         'enableRemoteManagement': value['enableRemoteManagement'],
         'mobileNotification': value['mobileNotification'],
+        'onlyDaytimeCall': value['onlyDaytimeCall'],
         'customerId': value['customerId'],
         'customerName': value['customerName'],
         'dealerId': value['dealerId'],

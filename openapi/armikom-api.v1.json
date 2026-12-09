@@ -121382,6 +121382,11 @@
             "type": "boolean",
             "nullable": true
           },
+          "onlyDaytimeCall": {
+            "type": "boolean",
+            "description": "IVR auto-dialer calls this subscriber only in the daytime window. Default false.",
+            "nullable": true
+          },
           "customerId": {
             "type": "string",
             "format": "uuid",
@@ -130074,6 +130079,9 @@
           "mobileNotification": {
             "type": "boolean"
           },
+          "onlyDaytimeCall": {
+            "type": "boolean"
+          },
           "lockUser": {
             "type": "string",
             "nullable": true
@@ -131058,6 +131066,9 @@
             "type": "boolean"
           },
           "mobileNotification": {
+            "type": "boolean"
+          },
+          "onlyDaytimeCall": {
             "type": "boolean"
           },
           "lockUser": {
@@ -136089,6 +136100,11 @@
           },
           "mobileNotification": {
             "type": "boolean",
+            "nullable": true
+          },
+          "onlyDaytimeCall": {
+            "type": "boolean",
+            "description": "IVR auto-dialer calls this subscriber only in the daytime window.",
             "nullable": true
           },
           "customerId": {

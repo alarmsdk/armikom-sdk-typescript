@@ -16,6 +16,7 @@ Name | Type
 `cloudAlarm` | boolean
 `enableRemoteManagement` | boolean
 `mobileNotification` | boolean
+`onlyDaytimeCall` | boolean
 `lockUser` | string
 `cityName` | string
 `districtName` | string
@@ -58,6 +59,7 @@ const example = {
   "cloudAlarm": null,
   "enableRemoteManagement": null,
   "mobileNotification": null,
+  "onlyDaytimeCall": null,
   "lockUser": null,
   "cityName": null,
   "districtName": null,

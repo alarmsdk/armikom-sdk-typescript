@@ -30,6 +30,7 @@ Name | Type
 `ebsModulePort` | number
 `enableRemoteManagement` | boolean
 `mobileNotification` | boolean
+`onlyDaytimeCall` | boolean
 `customerId` | string
 `dealerId` | string
 `installerId` | string
@@ -78,6 +79,7 @@ const example = {
   "ebsModulePort": null,
   "enableRemoteManagement": null,
   "mobileNotification": null,
+  "onlyDaytimeCall": null,
   "customerId": null,
   "dealerId": null,
   "installerId": null,

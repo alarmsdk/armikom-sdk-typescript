@@ -81,6 +81,12 @@ export interface SideListItem {
     mobileNotification?: boolean;
     /**
      * 
+     * @type {boolean}
+     * @memberof SideListItem
+     */
+    onlyDaytimeCall?: boolean;
+    /**
+     * 
      * @type {string}
      * @memberof SideListItem
      */
@@ -252,6 +258,7 @@ export function SideListItemFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'cloudAlarm': json['cloudAlarm'] == null ? undefined : json['cloudAlarm'],
         'enableRemoteManagement': json['enableRemoteManagement'] == null ? undefined : json['enableRemoteManagement'],
         'mobileNotification': json['mobileNotification'] == null ? undefined : json['mobileNotification'],
+        'onlyDaytimeCall': json['onlyDaytimeCall'] == null ? undefined : json['onlyDaytimeCall'],
         'lockUser': json['lockUser'] === undefined ? undefined : json['lockUser'] === null ? null : json['lockUser'],
         'cityName': json['cityName'] === undefined ? undefined : json['cityName'] === null ? null : json['cityName'],
         'districtName': json['districtName'] === undefined ? undefined : json['districtName'] === null ? null : json['districtName'],
@@ -300,6 +307,7 @@ export function SideListItemToJSONTyped(value?: SideListItem | null, ignoreDiscr
         'cloudAlarm': value['cloudAlarm'],
         'enableRemoteManagement': value['enableRemoteManagement'],
         'mobileNotification': value['mobileNotification'],
+        'onlyDaytimeCall': value['onlyDaytimeCall'],
         'lockUser': value['lockUser'],
         'cityName': value['cityName'],
         'districtName': value['districtName'],
