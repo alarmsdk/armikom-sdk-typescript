@@ -87,7 +87,9 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 560 (unchanged): dealer SMS profile — Dealer.smsSettingId, SmsSetting providerType/messageType (api-v1.89).
   // 560 (unchanged): dealer PBX outbound prefix — Dealer.pbxPrefix (api-v1.90).
   // 560 -> 565: shared subscriber number pools — list/get/create/update/delete, MonitoringCenter.sideNoPoolId (344 paths, api-v1.91).
-  assert.equal(ids.size, 565, 'operation count moved off the pinned contract');
+  // 565 (unchanged): onlyDaytimeCall, batch update fields (api-v1.92, api-v1.93).
+  // 565 -> 570: remote support — start/join session, push/get frames, end (D104, 348 paths, api-v1.94).
+  assert.equal(ids.size, 570, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }

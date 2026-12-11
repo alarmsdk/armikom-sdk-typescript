@@ -54,6 +54,7 @@ apis/SubscriberSignalTypesApi.ts
 apis/SubscriberSubResourcesApi.ts
 apis/SubscriberTimetablesApi.ts
 apis/SubscribersApi.ts
+apis/SupportApi.ts
 apis/SystemApi.ts
 apis/TechnicalWorkApi.ts
 apis/TelephonyApi.ts
@@ -286,6 +287,7 @@ docs/InvoicePreviewItem.md
 docs/InvoicePreviewRequest.md
 docs/InvoicePreviewResponse.md
 docs/InvoicesApi.md
+docs/JoinSupportSessionRequest.md
 docs/LabelItem.md
 docs/LabelWriteRequest.md
 docs/LinkMobileUserRequest.md
@@ -383,6 +385,8 @@ docs/ProtocolDetail.md
 docs/PushDeviceInfo.md
 docs/PushMetrics.md
 docs/PushNotificationsApi.md
+docs/PushSupportFramesRequest.md
+docs/PushSupportFramesResponse.md
 docs/QuickCompleteAlarmRequest.md
 docs/QuickCompleteAlarmResponse.md
 docs/ReceiverBlockRequest.md
@@ -608,6 +612,11 @@ docs/SubscriberSignalTypesApi.md
 docs/SubscriberSubResourcesApi.md
 docs/SubscriberTimetablesApi.md
 docs/SubscribersApi.md
+docs/SupportApi.md
+docs/SupportFrameDto.md
+docs/SupportFramesResponse.md
+docs/SupportSessionJoinedResponse.md
+docs/SupportSessionStartedResponse.md
 docs/SystemApi.md
 docs/TableHashResult.md
 docs/TechnicalPersonDetail.md
@@ -903,6 +912,7 @@ models/InvoiceGenerateResponse.ts
 models/InvoicePreviewItem.ts
 models/InvoicePreviewRequest.ts
 models/InvoicePreviewResponse.ts
+models/JoinSupportSessionRequest.ts
 models/LabelItem.ts
 models/LabelWriteRequest.ts
 models/LinkMobileUserRequest.ts
@@ -993,6 +1003,8 @@ models/ProsecCommandDetail.ts
 models/ProtocolDetail.ts
 models/PushDeviceInfo.ts
 models/PushMetrics.ts
+models/PushSupportFramesRequest.ts
+models/PushSupportFramesResponse.ts
 models/QuickCompleteAlarmRequest.ts
 models/QuickCompleteAlarmResponse.ts
 models/ReceiverBlockRequest.ts
@@ -1187,6 +1199,10 @@ models/SmsTemplateResponse.ts
 models/SubResourceWriteResponse.ts
 models/SubmitFeedbackRequest.ts
 models/SubmitFeedbackResponse.ts
+models/SupportFrameDto.ts
+models/SupportFramesResponse.ts
+models/SupportSessionJoinedResponse.ts
+models/SupportSessionStartedResponse.ts
 models/TableHashResult.ts
 models/TechnicalPersonDetail.ts
 models/TechnicalPersonItem.ts

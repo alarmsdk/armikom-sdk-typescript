@@ -55,6 +55,7 @@ export * from './SubscriberSignalTypesApi';
 export * from './SubscriberSubResourcesApi';
 export * from './SubscriberTimetablesApi';
 export * from './SubscribersApi';
+export * from './SupportApi';
 export * from './SystemApi';
 export * from './TechnicalWorkApi';
 export * from './TelephonyApi';
