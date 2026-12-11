@@ -174,6 +174,12 @@ export interface UpdateSideRequest {
      * @type {string}
      * @memberof UpdateSideRequest
      */
+    receiverId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateSideRequest
+     */
     customerId?: string | null;
     /**
      * 
@@ -309,6 +315,7 @@ export function UpdateSideRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'enableRemoteManagement': json['enableRemoteManagement'] === undefined ? undefined : json['enableRemoteManagement'] === null ? null : json['enableRemoteManagement'],
         'mobileNotification': json['mobileNotification'] === undefined ? undefined : json['mobileNotification'] === null ? null : json['mobileNotification'],
         'onlyDaytimeCall': json['onlyDaytimeCall'] === undefined ? undefined : json['onlyDaytimeCall'] === null ? null : json['onlyDaytimeCall'],
+        'receiverId': json['receiverId'] === undefined ? undefined : json['receiverId'] === null ? null : json['receiverId'],
         'customerId': json['customerId'] === undefined ? undefined : json['customerId'] === null ? null : json['customerId'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
         'installerId': json['installerId'] === undefined ? undefined : json['installerId'] === null ? null : json['installerId'],
@@ -364,6 +371,7 @@ export function UpdateSideRequestToJSONTyped(value?: UpdateSideRequest | null, i
         'enableRemoteManagement': value['enableRemoteManagement'],
         'mobileNotification': value['mobileNotification'],
         'onlyDaytimeCall': value['onlyDaytimeCall'],
+        'receiverId': value['receiverId'],
         'customerId': value['customerId'],
         'dealerId': value['dealerId'],
         'installerId': value['installerId'],

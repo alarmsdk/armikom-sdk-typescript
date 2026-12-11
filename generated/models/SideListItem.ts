@@ -86,6 +86,18 @@ export interface SideListItem {
      */
     onlyDaytimeCall?: boolean;
     /**
+     * Receiver this subscriber is bound to (shared-number exception), or null.
+     * @type {string}
+     * @memberof SideListItem
+     */
+    receiverId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideListItem
+     */
+    receiverName?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof SideListItem
@@ -259,6 +271,8 @@ export function SideListItemFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'enableRemoteManagement': json['enableRemoteManagement'] == null ? undefined : json['enableRemoteManagement'],
         'mobileNotification': json['mobileNotification'] == null ? undefined : json['mobileNotification'],
         'onlyDaytimeCall': json['onlyDaytimeCall'] == null ? undefined : json['onlyDaytimeCall'],
+        'receiverId': json['receiverId'] === undefined ? undefined : json['receiverId'] === null ? null : json['receiverId'],
+        'receiverName': json['receiverName'] === undefined ? undefined : json['receiverName'] === null ? null : json['receiverName'],
         'lockUser': json['lockUser'] === undefined ? undefined : json['lockUser'] === null ? null : json['lockUser'],
         'cityName': json['cityName'] === undefined ? undefined : json['cityName'] === null ? null : json['cityName'],
         'districtName': json['districtName'] === undefined ? undefined : json['districtName'] === null ? null : json['districtName'],
@@ -308,6 +322,8 @@ export function SideListItemToJSONTyped(value?: SideListItem | null, ignoreDiscr
         'enableRemoteManagement': value['enableRemoteManagement'],
         'mobileNotification': value['mobileNotification'],
         'onlyDaytimeCall': value['onlyDaytimeCall'],
+        'receiverId': value['receiverId'],
+        'receiverName': value['receiverName'],
         'lockUser': value['lockUser'],
         'cityName': value['cityName'],
         'districtName': value['districtName'],

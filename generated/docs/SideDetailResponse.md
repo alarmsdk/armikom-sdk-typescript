@@ -19,6 +19,8 @@ Name | Type
 `enableRemoteManagement` | boolean
 `mobileNotification` | boolean
 `onlyDaytimeCall` | boolean
+`receiverId` | string
+`receiverName` | string
 `lockUser` | string
 `address` | string
 `phone1` | string
@@ -98,6 +100,8 @@ const example = {
   "enableRemoteManagement": null,
   "mobileNotification": null,
   "onlyDaytimeCall": null,
+  "receiverId": null,
+  "receiverName": null,
   "lockUser": null,
   "address": null,
   "phone1": null,

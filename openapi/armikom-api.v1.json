@@ -122620,6 +122620,12 @@
             "description": "IVR auto-dialer calls this subscriber only in the daytime window. Default false.",
             "nullable": true
           },
+          "receiverId": {
+            "type": "string",
+            "description": "Receiver this subscriber is bound to. Only for the exceptional case where two subscribers\nshare one number: signals arriving on this receiver go to this subscriber, signals from any\nother receiver never do. Null = matched by number as usual.",
+            "format": "uuid",
+            "nullable": true
+          },
           "customerId": {
             "type": "string",
             "format": "uuid",
@@ -131406,6 +131412,16 @@
           "onlyDaytimeCall": {
             "type": "boolean"
           },
+          "receiverId": {
+            "type": "string",
+            "description": "Receiver this subscriber is bound to (shared-number exception), or null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "receiverName": {
+            "type": "string",
+            "nullable": true
+          },
           "lockUser": {
             "type": "string",
             "nullable": true
@@ -132394,6 +132410,16 @@
           },
           "onlyDaytimeCall": {
             "type": "boolean"
+          },
+          "receiverId": {
+            "type": "string",
+            "description": "Receiver this subscriber is bound to (shared-number exception), or null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "receiverName": {
+            "type": "string",
+            "nullable": true
           },
           "lockUser": {
             "type": "string",
@@ -137531,6 +137557,9 @@
             "type": "boolean",
             "description": "IVR auto-dialer calls this subscriber only in the daytime window.",
             "nullable": true
+          },
+          "receiverId": {
+            "$ref": "#/components/schemas/GuidNullableOptional"
           },
           "customerId": {
             "$ref": "#/components/schemas/GuidNullableOptional"

@@ -31,6 +31,7 @@ Name | Type
 `enableRemoteManagement` | boolean
 `mobileNotification` | boolean
 `onlyDaytimeCall` | boolean
+`receiverId` | string
 `customerId` | string
 `dealerId` | string
 `installerId` | string
@@ -80,6 +81,7 @@ const example = {
   "enableRemoteManagement": null,
   "mobileNotification": null,
   "onlyDaytimeCall": null,
+  "receiverId": null,
   "customerId": null,
   "dealerId": null,
   "installerId": null,

@@ -182,6 +182,14 @@ export interface CreateSideRequest {
      */
     onlyDaytimeCall?: boolean | null;
     /**
+     * Receiver this subscriber is bound to. Only for the exceptional case where two subscribers
+     * share one number: signals arriving on this receiver go to this subscriber, signals from any
+     * other receiver never do. Null = matched by number as usual.
+     * @type {string}
+     * @memberof CreateSideRequest
+     */
+    receiverId?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof CreateSideRequest
@@ -335,6 +343,7 @@ export function CreateSideRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'enableRemoteManagement': json['enableRemoteManagement'] === undefined ? undefined : json['enableRemoteManagement'] === null ? null : json['enableRemoteManagement'],
         'mobileNotification': json['mobileNotification'] === undefined ? undefined : json['mobileNotification'] === null ? null : json['mobileNotification'],
         'onlyDaytimeCall': json['onlyDaytimeCall'] === undefined ? undefined : json['onlyDaytimeCall'] === null ? null : json['onlyDaytimeCall'],
+        'receiverId': json['receiverId'] === undefined ? undefined : json['receiverId'] === null ? null : json['receiverId'],
         'customerId': json['customerId'] === undefined ? undefined : json['customerId'] === null ? null : json['customerId'],
         'customerName': json['customerName'] === undefined ? undefined : json['customerName'] === null ? null : json['customerName'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
@@ -394,6 +403,7 @@ export function CreateSideRequestToJSONTyped(value?: CreateSideRequest | null, i
         'enableRemoteManagement': value['enableRemoteManagement'],
         'mobileNotification': value['mobileNotification'],
         'onlyDaytimeCall': value['onlyDaytimeCall'],
+        'receiverId': value['receiverId'],
         'customerId': value['customerId'],
         'customerName': value['customerName'],
         'dealerId': value['dealerId'],
