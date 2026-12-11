@@ -615,6 +615,7 @@ docs/SubscribersApi.md
 docs/SupportApi.md
 docs/SupportFrameDto.md
 docs/SupportFramesResponse.md
+docs/SupportPointerDto.md
 docs/SupportSessionJoinedResponse.md
 docs/SupportSessionStartedResponse.md
 docs/SystemApi.md
@@ -1201,6 +1202,7 @@ models/SubmitFeedbackRequest.ts
 models/SubmitFeedbackResponse.ts
 models/SupportFrameDto.ts
 models/SupportFramesResponse.ts
+models/SupportPointerDto.ts
 models/SupportSessionJoinedResponse.ts
 models/SupportSessionStartedResponse.ts
 models/TableHashResult.ts

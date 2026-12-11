@@ -7,6 +7,7 @@ All URIs are relative to *http://localhost*
 | [**endSupportSession**](SupportApi.md#endsupportsession) | **DELETE** /v1/support/sessions/{sessionId} | End a support session (either side) |
 | [**getSupportFrames**](SupportApi.md#getsupportframes) | **GET** /v1/support/sessions/{sessionId}/frames | Receive screen frames (the supporter, long poll) |
 | [**joinSupportSession**](SupportApi.md#joinsupportsessionoperation) | **POST** /v1/support/sessions/join | Enter an operator\&#39;s support code |
+| [**pointInSupportSession**](SupportApi.md#pointinsupportsession) | **POST** /v1/support/sessions/{sessionId}/pointer | Point at a spot on the operator\&#39;s screen (the supporter) |
 | [**pushSupportFrames**](SupportApi.md#pushsupportframesoperation) | **POST** /v1/support/sessions/{sessionId}/frames | Send screen frames, or a heartbeat (the sharing operator) |
 | [**startSupportSession**](SupportApi.md#startsupportsession) | **POST** /v1/support/sessions | Ask for remote support: get a code to read out |
 
@@ -245,6 +246,90 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## pointInSupportSession
+
+> pointInSupportSession(sessionId, supportPointerDto, xCorrelationId, idempotencyKey)
+
+Point at a spot on the operator\&#39;s screen (the supporter)
+
+Shows a mark on the sharing console at this spot, about a second later: \&quot;click here\&quot;. It clicks nothing. Coordinates are CSS pixels of the operator\&#39;s viewport, as the replay shows it.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SupportApi,
+} from '';
+import type { PointInSupportSessionRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SupportApi(config);
+
+  const body = {
+    // string
+    sessionId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SupportPointerDto
+    supportPointerDto: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies PointInSupportSessionRequest;
+
+  try {
+    const data = await api.pointInSupportSession(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sessionId** | `string` |  | [Defaults to `undefined`] |
+| **supportPointerDto** | [SupportPointerDto](SupportPointerDto.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 

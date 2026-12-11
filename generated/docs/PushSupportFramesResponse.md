@@ -10,6 +10,7 @@ Name | Type
 `viewerName` | string
 `snapshotRequested` | boolean
 `endReason` | string
+`pointers` | [Array&lt;SupportPointerDto&gt;](SupportPointerDto.md)
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "viewerName": null,
   "snapshotRequested": null,
   "endReason": null,
+  "pointers": null,
 } satisfies PushSupportFramesResponse
 
 console.log(example)

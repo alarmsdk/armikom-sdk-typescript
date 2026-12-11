@@ -39,6 +39,11 @@ import {
     SupportFramesResponseToJSON,
 } from '../models/SupportFramesResponse';
 import {
+    type SupportPointerDto,
+    SupportPointerDtoFromJSON,
+    SupportPointerDtoToJSON,
+} from '../models/SupportPointerDto';
+import {
     type SupportSessionJoinedResponse,
     SupportSessionJoinedResponseFromJSON,
     SupportSessionJoinedResponseToJSON,
@@ -63,6 +68,13 @@ export interface SupportApiGetSupportFramesRequest {
 
 export interface SupportApiJoinSupportSessionOperationRequest {
     joinSupportSessionRequest: JoinSupportSessionRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SupportApiPointInSupportSessionRequest {
+    sessionId: string;
+    supportPointerDto: SupportPointerDto;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -270,6 +282,78 @@ export class SupportApi extends runtime.BaseAPI {
     async joinSupportSession(requestParameters: SupportApiJoinSupportSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportSessionJoinedResponse> {
         const response = await this.joinSupportSessionRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for pointInSupportSession without sending the request
+     */
+    async pointInSupportSessionRequestOpts(requestParameters: SupportApiPointInSupportSessionRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling pointInSupportSession().'
+            );
+        }
+
+        if (requestParameters['supportPointerDto'] == null) {
+            throw new runtime.RequiredError(
+                'supportPointerDto',
+                'Required parameter "supportPointerDto" was null or undefined when calling pointInSupportSession().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/sessions/{sessionId}/pointer`;
+        urlPath = urlPath.replace('{sessionId}', encodeURIComponent(String(requestParameters['sessionId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SupportPointerDtoToJSON(requestParameters['supportPointerDto']),
+        };
+    }
+
+    /**
+     * Shows a mark on the sharing console at this spot, about a second later: \"click here\". It clicks nothing. Coordinates are CSS pixels of the operator\'s viewport, as the replay shows it.
+     * Point at a spot on the operator\'s screen (the supporter)
+     */
+    async pointInSupportSessionRaw(requestParameters: SupportApiPointInSupportSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.pointInSupportSessionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Shows a mark on the sharing console at this spot, about a second later: \"click here\". It clicks nothing. Coordinates are CSS pixels of the operator\'s viewport, as the replay shows it.
+     * Point at a spot on the operator\'s screen (the supporter)
+     */
+    async pointInSupportSession(requestParameters: SupportApiPointInSupportSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.pointInSupportSessionRaw(requestParameters, initOverrides);
     }
 
     /**

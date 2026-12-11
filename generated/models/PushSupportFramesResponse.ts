@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SupportPointerDto } from './SupportPointerDto';
+import {
+    SupportPointerDtoFromJSON,
+    SupportPointerDtoFromJSONTyped,
+    SupportPointerDtoToJSON,
+    SupportPointerDtoToJSONTyped,
+} from './SupportPointerDto';
+
 /**
  * 
  * @export
@@ -43,6 +51,12 @@ export interface PushSupportFramesResponse {
      * @memberof PushSupportFramesResponse
      */
     endReason?: string | null;
+    /**
+     * Spots the supporter pointed at since the last call; show a mark at each.
+     * @type {Array<SupportPointerDto>}
+     * @memberof PushSupportFramesResponse
+     */
+    pointers?: Array<SupportPointerDto> | null;
 }
 
 /**
@@ -66,6 +80,7 @@ export function PushSupportFramesResponseFromJSONTyped(json: any, ignoreDiscrimi
         'viewerName': json['viewerName'] === undefined ? undefined : json['viewerName'] === null ? null : json['viewerName'],
         'snapshotRequested': json['snapshotRequested'] == null ? undefined : json['snapshotRequested'],
         'endReason': json['endReason'] === undefined ? undefined : json['endReason'] === null ? null : json['endReason'],
+        'pointers': json['pointers'] === undefined ? undefined : json['pointers'] === null ? null : ((json['pointers'] as Array<any>).map(SupportPointerDtoFromJSON)),
     };
 }
 
@@ -84,6 +99,7 @@ export function PushSupportFramesResponseToJSONTyped(value?: PushSupportFramesRe
         'viewerName': value['viewerName'],
         'snapshotRequested': value['snapshotRequested'],
         'endReason': value['endReason'],
+        'pointers': value['pointers'] == null ? undefined : ((value['pointers'] as Array<any>).map(SupportPointerDtoToJSON)),
     };
 }
 
