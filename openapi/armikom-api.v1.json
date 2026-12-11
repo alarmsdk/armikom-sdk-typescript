@@ -103250,7 +103250,7 @@
           "Subscribers"
         ],
         "summary": "Set the same field values on many subscribers at once",
-        "description": "Assigns panel brand/model/protocol, city/district/region, dealer, installer, customer, account type, subscriber type and comment across a set of subscribers. Name the set either with `sideIds` or with `filter` — the same criteria `GET /v1/sides` takes, re-run server-side so the batch hits exactly what the search matched — but not both. Each field is tri-state: absent leaves the column alone, a value sets it, an explicit null clears it. Pass `expectedCount` with the row count the operator confirmed; when the set has changed since, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back. At most 1000 subscribers per call: an explicit list longer than that is refused, a filter matching more is capped and the response says `isCapped`. CloudAlarm subscribers are read-only and come back in `failures[]` rather than failing the call. Active/passive and approval are not settable here — they carry reason codes and have their own endpoints.",
+        "description": "Assigns panel brand/model/protocol, city/district/region, dealer, installer, customer, account type, subscriber type, comment, the signal / GPRS timeouts (`timeoutDurationMinutes`, `gprsTimeoutMinutes`; 0 or more, not clearable), GPRS on/off, GPRS module and EBS port, mobile notification, daytime-only calling (switches are not clearable) and time zone (empty inherits again); these last fields are subject to field policy, across a set of subscribers. Name the set either with `sideIds` or with `filter` — the same criteria `GET /v1/sides` takes, re-run server-side so the batch hits exactly what the search matched — but not both. Each field is tri-state: absent leaves the column alone, a value sets it, an explicit null clears it. Pass `expectedCount` with the row count the operator confirmed; when the set has changed since, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back. At most 1000 subscribers per call: an explicit list longer than that is refused, a filter matching more is capped and the response says `isCapped`. CloudAlarm subscribers are read-only and come back in `failures[]` rather than failing the call. Active/passive and approval are not settable here — they carry reason codes and have their own endpoints.",
         "operationId": "BatchUpdateSides",
         "parameters": [
           {
@@ -118421,6 +118421,10 @@
         },
         "additionalProperties": false
       },
+      "BooleanNullableOptional": {
+        "type": "boolean",
+        "nullable": true
+      },
       "BulkCancelRequest": {
         "type": "object",
         "properties": {
@@ -122758,6 +122762,11 @@
           }
         },
         "additionalProperties": false
+      },
+      "DecimalNullableOptional": {
+        "type": "number",
+        "format": "double",
+        "nullable": true
       },
       "DeleteMobileUserResponse": {
         "type": "object",
@@ -129769,6 +129778,30 @@
             "$ref": "#/components/schemas/GuidNullableOptional"
           },
           "comment": {
+            "$ref": "#/components/schemas/StringOptional"
+          },
+          "timeoutDurationMinutes": {
+            "$ref": "#/components/schemas/Int32NullableOptional"
+          },
+          "gprsTimeoutMinutes": {
+            "$ref": "#/components/schemas/DecimalNullableOptional"
+          },
+          "gprs": {
+            "$ref": "#/components/schemas/BooleanNullableOptional"
+          },
+          "gprsModule": {
+            "$ref": "#/components/schemas/Int32NullableOptional"
+          },
+          "ebsModulePort": {
+            "$ref": "#/components/schemas/Int32NullableOptional"
+          },
+          "mobileNotification": {
+            "$ref": "#/components/schemas/BooleanNullableOptional"
+          },
+          "onlyDaytimeCall": {
+            "$ref": "#/components/schemas/BooleanNullableOptional"
+          },
+          "timeZone": {
             "$ref": "#/components/schemas/StringOptional"
           }
         },

@@ -21,6 +21,14 @@ Name | Type
 `communicationTypeId` | string
 `sideTypeId` | string
 `comment` | string
+`timeoutDurationMinutes` | number
+`gprsTimeoutMinutes` | number
+`gprs` | boolean
+`gprsModule` | number
+`ebsModulePort` | number
+`mobileNotification` | boolean
+`onlyDaytimeCall` | boolean
+`timeZone` | string
 
 ## Example
 
@@ -43,6 +51,14 @@ const example = {
   "communicationTypeId": null,
   "sideTypeId": null,
   "comment": null,
+  "timeoutDurationMinutes": null,
+  "gprsTimeoutMinutes": null,
+  "gprs": null,
+  "gprsModule": null,
+  "ebsModulePort": null,
+  "mobileNotification": null,
+  "onlyDaytimeCall": null,
+  "timeZone": null,
 } satisfies SideBatchUpdateChanges
 
 console.log(example)

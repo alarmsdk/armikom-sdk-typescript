@@ -104,6 +104,54 @@ export interface SideBatchUpdateChanges {
      * @memberof SideBatchUpdateChanges
      */
     comment?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof SideBatchUpdateChanges
+     */
+    timeoutDurationMinutes?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof SideBatchUpdateChanges
+     */
+    gprsTimeoutMinutes?: number | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SideBatchUpdateChanges
+     */
+    gprs?: boolean | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof SideBatchUpdateChanges
+     */
+    gprsModule?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof SideBatchUpdateChanges
+     */
+    ebsModulePort?: number | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SideBatchUpdateChanges
+     */
+    mobileNotification?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SideBatchUpdateChanges
+     */
+    onlyDaytimeCall?: boolean | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideBatchUpdateChanges
+     */
+    timeZone?: string | null;
 }
 
 /**
@@ -137,6 +185,14 @@ export function SideBatchUpdateChangesFromJSONTyped(json: any, ignoreDiscriminat
         'communicationTypeId': json['communicationTypeId'] === undefined ? undefined : json['communicationTypeId'] === null ? null : json['communicationTypeId'],
         'sideTypeId': json['sideTypeId'] === undefined ? undefined : json['sideTypeId'] === null ? null : json['sideTypeId'],
         'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
+        'timeoutDurationMinutes': json['timeoutDurationMinutes'] === undefined ? undefined : json['timeoutDurationMinutes'] === null ? null : json['timeoutDurationMinutes'],
+        'gprsTimeoutMinutes': json['gprsTimeoutMinutes'] === undefined ? undefined : json['gprsTimeoutMinutes'] === null ? null : json['gprsTimeoutMinutes'],
+        'gprs': json['gprs'] === undefined ? undefined : json['gprs'] === null ? null : json['gprs'],
+        'gprsModule': json['gprsModule'] === undefined ? undefined : json['gprsModule'] === null ? null : json['gprsModule'],
+        'ebsModulePort': json['ebsModulePort'] === undefined ? undefined : json['ebsModulePort'] === null ? null : json['ebsModulePort'],
+        'mobileNotification': json['mobileNotification'] === undefined ? undefined : json['mobileNotification'] === null ? null : json['mobileNotification'],
+        'onlyDaytimeCall': json['onlyDaytimeCall'] === undefined ? undefined : json['onlyDaytimeCall'] === null ? null : json['onlyDaytimeCall'],
+        'timeZone': json['timeZone'] === undefined ? undefined : json['timeZone'] === null ? null : json['timeZone'],
     };
 }
 
@@ -165,6 +221,14 @@ export function SideBatchUpdateChangesToJSONTyped(value?: SideBatchUpdateChanges
         'communicationTypeId': value['communicationTypeId'],
         'sideTypeId': value['sideTypeId'],
         'comment': value['comment'],
+        'timeoutDurationMinutes': value['timeoutDurationMinutes'],
+        'gprsTimeoutMinutes': value['gprsTimeoutMinutes'],
+        'gprs': value['gprs'],
+        'gprsModule': value['gprsModule'],
+        'ebsModulePort': value['ebsModulePort'],
+        'mobileNotification': value['mobileNotification'],
+        'onlyDaytimeCall': value['onlyDaytimeCall'],
+        'timeZone': value['timeZone'],
     };
 }
 
