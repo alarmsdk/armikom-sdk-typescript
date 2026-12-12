@@ -39,6 +39,11 @@ import {
     SupportFramesResponseToJSON,
 } from '../models/SupportFramesResponse';
 import {
+    type SupportLiveTicketResponse,
+    SupportLiveTicketResponseFromJSON,
+    SupportLiveTicketResponseToJSON,
+} from '../models/SupportLiveTicketResponse';
+import {
     type SupportPointerDto,
     SupportPointerDtoFromJSON,
     SupportPointerDtoToJSON,
@@ -53,6 +58,12 @@ import {
     SupportSessionStartedResponseFromJSON,
     SupportSessionStartedResponseToJSON,
 } from '../models/SupportSessionStartedResponse';
+
+export interface SupportApiCreateSupportLiveTicketRequest {
+    sessionId: string;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
 
 export interface SupportApiEndSupportSessionRequest {
     sessionId: string;
@@ -95,6 +106,69 @@ export interface SupportApiStartSupportSessionRequest {
  * 
  */
 export class SupportApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for createSupportLiveTicket without sending the request
+     */
+    async createSupportLiveTicketRequestOpts(requestParameters: SupportApiCreateSupportLiveTicketRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling createSupportLiveTicket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/sessions/{sessionId}/live-ticket`;
+        urlPath = urlPath.replace('{sessionId}', encodeURIComponent(String(requestParameters['sessionId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The live connection is a WebSocket at `GET /v1/support/sessions/{sessionId}/live?ticket=` (viewer: `&after=` the last frame it has). It carries the same frames and answers as the two `frames` operations, without waiting for the next call, and pointers reach the sharing console at once. A browser cannot send a bearer token on a WebSocket, so the console gets this ticket first: valid once, for 30 seconds, for the caller\'s side of this session only. The server asks for a new one every ten minutes (`{\"t\":\"renew\"}`). Where the socket cannot be opened the `frames` operations keep working. A viewer needs `support:assist`; without it, 404.
+     * Get a one-time ticket for the session\'s live connection (either side)
+     */
+    async createSupportLiveTicketRaw(requestParameters: SupportApiCreateSupportLiveTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportLiveTicketResponse>> {
+        const requestOptions = await this.createSupportLiveTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SupportLiveTicketResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The live connection is a WebSocket at `GET /v1/support/sessions/{sessionId}/live?ticket=` (viewer: `&after=` the last frame it has). It carries the same frames and answers as the two `frames` operations, without waiting for the next call, and pointers reach the sharing console at once. A browser cannot send a bearer token on a WebSocket, so the console gets this ticket first: valid once, for 30 seconds, for the caller\'s side of this session only. The server asks for a new one every ten minutes (`{\"t\":\"renew\"}`). Where the socket cannot be opened the `frames` operations keep working. A viewer needs `support:assist`; without it, 404.
+     * Get a one-time ticket for the session\'s live connection (either side)
+     */
+    async createSupportLiveTicket(requestParameters: SupportApiCreateSupportLiveTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportLiveTicketResponse> {
+        const response = await this.createSupportLiveTicketRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for endSupportSession without sending the request

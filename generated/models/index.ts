@@ -499,6 +499,7 @@ export * from './SubmitFeedbackRequest';
 export * from './SubmitFeedbackResponse';
 export * from './SupportFrameDto';
 export * from './SupportFramesResponse';
+export * from './SupportLiveTicketResponse';
 export * from './SupportPointerDto';
 export * from './SupportSessionJoinedResponse';
 export * from './SupportSessionStartedResponse';
