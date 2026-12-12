@@ -34,6 +34,26 @@ import {
     PushSupportFramesResponseToJSON,
 } from '../models/PushSupportFramesResponse';
 import {
+    type PushSupportTicketChunkRequest,
+    PushSupportTicketChunkRequestFromJSON,
+    PushSupportTicketChunkRequestToJSON,
+} from '../models/PushSupportTicketChunkRequest';
+import {
+    type StartSupportTicketRequest,
+    StartSupportTicketRequestFromJSON,
+    StartSupportTicketRequestToJSON,
+} from '../models/StartSupportTicketRequest';
+import {
+    type StartSupportTicketResponse,
+    StartSupportTicketResponseFromJSON,
+    StartSupportTicketResponseToJSON,
+} from '../models/StartSupportTicketResponse';
+import {
+    type SubmitSupportTicketRequest,
+    SubmitSupportTicketRequestFromJSON,
+    SubmitSupportTicketRequestToJSON,
+} from '../models/SubmitSupportTicketRequest';
+import {
     type SupportFramesResponse,
     SupportFramesResponseFromJSON,
     SupportFramesResponseToJSON,
@@ -58,6 +78,31 @@ import {
     SupportSessionStartedResponseFromJSON,
     SupportSessionStartedResponseToJSON,
 } from '../models/SupportSessionStartedResponse';
+import {
+    type SupportTicketDetail,
+    SupportTicketDetailFromJSON,
+    SupportTicketDetailToJSON,
+} from '../models/SupportTicketDetail';
+import {
+    type SupportTicketSummary,
+    SupportTicketSummaryFromJSON,
+    SupportTicketSummaryToJSON,
+} from '../models/SupportTicketSummary';
+import {
+    type SupportTicketSummaryPagedResult,
+    SupportTicketSummaryPagedResultFromJSON,
+    SupportTicketSummaryPagedResultToJSON,
+} from '../models/SupportTicketSummaryPagedResult';
+import {
+    type UpdateSupportTicketRequest,
+    UpdateSupportTicketRequestFromJSON,
+    UpdateSupportTicketRequestToJSON,
+} from '../models/UpdateSupportTicketRequest';
+
+export interface SupportApiCancelSupportTicketRequest {
+    ticketId: string;
+    xCorrelationId?: string;
+}
 
 export interface SupportApiCreateSupportLiveTicketRequest {
     sessionId: string;
@@ -77,10 +122,35 @@ export interface SupportApiGetSupportFramesRequest {
     xCorrelationId?: string;
 }
 
+export interface SupportApiGetSupportTicketRequest {
+    ticketId: string;
+    xCorrelationId?: string;
+}
+
+export interface SupportApiGetSupportTicketChunkRequest {
+    ticketId: string;
+    kind: string;
+    seq: number;
+    xCorrelationId?: string;
+}
+
 export interface SupportApiJoinSupportSessionOperationRequest {
     joinSupportSessionRequest: JoinSupportSessionRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
+}
+
+export interface SupportApiListSupportTicketsRequest {
+    status?: string;
+    operatorId?: string;
+    from?: Date;
+    to?: Date;
+    cursor?: string;
+    limit?: number;
+    page?: number;
+    pageSize?: number;
+    offset?: number;
+    xCorrelationId?: string;
 }
 
 export interface SupportApiPointInSupportSessionRequest {
@@ -97,15 +167,99 @@ export interface SupportApiPushSupportFramesOperationRequest {
     idempotencyKey?: string;
 }
 
+export interface SupportApiPushSupportTicketChunkOperationRequest {
+    ticketId: string;
+    pushSupportTicketChunkRequest: PushSupportTicketChunkRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SupportApiStartSupportSessionRequest {
     xCorrelationId?: string;
     idempotencyKey?: string;
+}
+
+export interface SupportApiStartSupportTicketOperationRequest {
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+    startSupportTicketRequest?: StartSupportTicketRequest;
+}
+
+export interface SupportApiSubmitSupportTicketOperationRequest {
+    ticketId: string;
+    submitSupportTicketRequest: SubmitSupportTicketRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SupportApiUpdateSupportTicketOperationRequest {
+    ticketId: string;
+    updateSupportTicketRequest: UpdateSupportTicketRequest;
+    xCorrelationId?: string;
 }
 
 /**
  * 
  */
 export class SupportApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for cancelSupportTicket without sending the request
+     */
+    async cancelSupportTicketRequestOpts(requestParameters: SupportApiCancelSupportTicketRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling cancelSupportTicket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Deletes the ticket and its chunks. Only while it is still `recording`.
+     * Throw a recording away (the recording operator)
+     */
+    async cancelSupportTicketRaw(requestParameters: SupportApiCancelSupportTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.cancelSupportTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Deletes the ticket and its chunks. Only while it is still `recording`.
+     * Throw a recording away (the recording operator)
+     */
+    async cancelSupportTicket(requestParameters: SupportApiCancelSupportTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.cancelSupportTicketRaw(requestParameters, initOverrides);
+    }
 
     /**
      * Creates request options for createSupportLiveTicket without sending the request
@@ -294,6 +448,137 @@ export class SupportApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getSupportTicket without sending the request
+     */
+    async getSupportTicketRequestOpts(requestParameters: SupportApiGetSupportTicketRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling getSupportTicket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * One support ticket with the list of its recording chunks
+     */
+    async getSupportTicketRaw(requestParameters: SupportApiGetSupportTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportTicketDetail>> {
+        const requestOptions = await this.getSupportTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SupportTicketDetailFromJSON(jsonValue));
+    }
+
+    /**
+     * One support ticket with the list of its recording chunks
+     */
+    async getSupportTicket(requestParameters: SupportApiGetSupportTicketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportTicketDetail> {
+        const response = await this.getSupportTicketRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSupportTicketChunk without sending the request
+     */
+    async getSupportTicketChunkRequestOpts(requestParameters: SupportApiGetSupportTicketChunkRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling getSupportTicketChunk().'
+            );
+        }
+
+        if (requestParameters['kind'] == null) {
+            throw new runtime.RequiredError(
+                'kind',
+                'Required parameter "kind" was null or undefined when calling getSupportTicketChunk().'
+            );
+        }
+
+        if (requestParameters['seq'] == null) {
+            throw new runtime.RequiredError(
+                'seq',
+                'Required parameter "seq" was null or undefined when calling getSupportTicketChunk().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}/chunks/{kind}/{seq}`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+        urlPath = urlPath.replace('{kind}', encodeURIComponent(String(requestParameters['kind'])));
+        urlPath = urlPath.replace('{seq}', encodeURIComponent(String(requestParameters['seq'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * `application/octet-stream`: gzip JSON for `rrweb`, `net` and `log`, webm for `audio`. Not base64.
+     * One recording chunk, as the raw bytes the console stored
+     */
+    async getSupportTicketChunkRaw(requestParameters: SupportApiGetSupportTicketChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.getSupportTicketChunkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * `application/octet-stream`: gzip JSON for `rrweb`, `net` and `log`, webm for `audio`. Not base64.
+     * One recording chunk, as the raw bytes the console stored
+     */
+    async getSupportTicketChunk(requestParameters: SupportApiGetSupportTicketChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.getSupportTicketChunkRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for joinSupportSession without sending the request
      */
     async joinSupportSessionRequestOpts(requestParameters: SupportApiJoinSupportSessionOperationRequest): Promise<runtime.RequestOpts> {
@@ -355,6 +640,93 @@ export class SupportApi extends runtime.BaseAPI {
      */
     async joinSupportSession(requestParameters: SupportApiJoinSupportSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportSessionJoinedResponse> {
         const response = await this.joinSupportSessionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listSupportTickets without sending the request
+     */
+    async listSupportTicketsRequestOpts(requestParameters: SupportApiListSupportTicketsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+
+        if (requestParameters['operatorId'] != null) {
+            queryParameters['operatorId'] = requestParameters['operatorId'];
+        }
+
+        if (requestParameters['from'] != null) {
+            queryParameters['from'] = (requestParameters['from'] as any).toISOString();
+        }
+
+        if (requestParameters['to'] != null) {
+            queryParameters['to'] = (requestParameters['to'] as any).toISOString();
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['pageSize'] = requestParameters['pageSize'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Submitted tickets only (a recording in progress is not listed). A viewer bound to a monitoring centre sees that centre\'s tickets; one bound to none sees every centre\'s.
+     * List support tickets, newest first
+     */
+    async listSupportTicketsRaw(requestParameters: SupportApiListSupportTicketsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportTicketSummaryPagedResult>> {
+        const requestOptions = await this.listSupportTicketsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SupportTicketSummaryPagedResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Submitted tickets only (a recording in progress is not listed). A viewer bound to a monitoring centre sees that centre\'s tickets; one bound to none sees every centre\'s.
+     * List support tickets, newest first
+     */
+    async listSupportTickets(requestParameters: SupportApiListSupportTicketsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportTicketSummaryPagedResult> {
+        const response = await this.listSupportTicketsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -504,6 +876,78 @@ export class SupportApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for pushSupportTicketChunk without sending the request
+     */
+    async pushSupportTicketChunkRequestOpts(requestParameters: SupportApiPushSupportTicketChunkOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling pushSupportTicketChunk().'
+            );
+        }
+
+        if (requestParameters['pushSupportTicketChunkRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pushSupportTicketChunkRequest',
+                'Required parameter "pushSupportTicketChunkRequest" was null or undefined when calling pushSupportTicketChunk().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}/chunks`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PushSupportTicketChunkRequestToJSON(requestParameters['pushSupportTicketChunkRequest']),
+        };
+    }
+
+    /**
+     * `kind` is `rrweb`, `audio`, `net` or `log`; `data` is base64. The same (kind, seq) again overwrites the earlier chunk. 409 SUPPORT.TICKET_NOT_RECORDING once the ticket was submitted; 413 SUPPORT.TICKET_TOO_LARGE over the chunk or ticket size limit; 422 SUPPORT.TICKET_INVALID for a bad kind, seq or base64. Another operator\'s ticket answers 404.
+     * Store one piece of the recording (the recording operator)
+     */
+    async pushSupportTicketChunkRaw(requestParameters: SupportApiPushSupportTicketChunkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.pushSupportTicketChunkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * `kind` is `rrweb`, `audio`, `net` or `log`; `data` is base64. The same (kind, seq) again overwrites the earlier chunk. 409 SUPPORT.TICKET_NOT_RECORDING once the ticket was submitted; 413 SUPPORT.TICKET_TOO_LARGE over the chunk or ticket size limit; 422 SUPPORT.TICKET_INVALID for a bad kind, seq or base64. Another operator\'s ticket answers 404.
+     * Store one piece of the recording (the recording operator)
+     */
+    async pushSupportTicketChunk(requestParameters: SupportApiPushSupportTicketChunkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.pushSupportTicketChunkRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for startSupportSession without sending the request
      */
     async startSupportSessionRequestOpts(requestParameters: SupportApiStartSupportSessionRequest): Promise<runtime.RequestOpts> {
@@ -555,6 +999,204 @@ export class SupportApi extends runtime.BaseAPI {
      */
     async startSupportSession(requestParameters: SupportApiStartSupportSessionRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportSessionStartedResponse> {
         const response = await this.startSupportSessionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for startSupportTicket without sending the request
+     */
+    async startSupportTicketRequestOpts(requestParameters: SupportApiStartSupportTicketOperationRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: StartSupportTicketRequestToJSON(requestParameters['startSupportTicketRequest']),
+        };
+    }
+
+    /**
+     * Opens a ticket in status `recording` for the calling operator and returns the limits the console records within. An earlier ticket of the same operator that is still recording is deleted. Needs no scope: recording one\'s own console is the operator\'s decision. Answers 503 SUPPORT.TICKET_STORAGE_UNAVAILABLE where the tenant has not applied the migration.
+     * Start a support recording
+     */
+    async startSupportTicketRaw(requestParameters: SupportApiStartSupportTicketOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartSupportTicketResponse>> {
+        const requestOptions = await this.startSupportTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StartSupportTicketResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Opens a ticket in status `recording` for the calling operator and returns the limits the console records within. An earlier ticket of the same operator that is still recording is deleted. Needs no scope: recording one\'s own console is the operator\'s decision. Answers 503 SUPPORT.TICKET_STORAGE_UNAVAILABLE where the tenant has not applied the migration.
+     * Start a support recording
+     */
+    async startSupportTicket(requestParameters: SupportApiStartSupportTicketOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartSupportTicketResponse> {
+        const response = await this.startSupportTicketRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for submitSupportTicket without sending the request
+     */
+    async submitSupportTicketRequestOpts(requestParameters: SupportApiSubmitSupportTicketOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling submitSupportTicket().'
+            );
+        }
+
+        if (requestParameters['submitSupportTicketRequest'] == null) {
+            throw new runtime.RequiredError(
+                'submitSupportTicketRequest',
+                'Required parameter "submitSupportTicketRequest" was null or undefined when calling submitSupportTicket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}/submit`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SubmitSupportTicketRequestToJSON(requestParameters['submitSupportTicketRequest']),
+        };
+    }
+
+    /**
+     * Names the problem and moves the ticket from `recording` to `open`, where supporters see it. Records the operator event `support.ticket.submitted`.
+     * Save the recording as a ticket (the recording operator)
+     */
+    async submitSupportTicketRaw(requestParameters: SupportApiSubmitSupportTicketOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportTicketSummary>> {
+        const requestOptions = await this.submitSupportTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SupportTicketSummaryFromJSON(jsonValue));
+    }
+
+    /**
+     * Names the problem and moves the ticket from `recording` to `open`, where supporters see it. Records the operator event `support.ticket.submitted`.
+     * Save the recording as a ticket (the recording operator)
+     */
+    async submitSupportTicket(requestParameters: SupportApiSubmitSupportTicketOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportTicketSummary> {
+        const response = await this.submitSupportTicketRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateSupportTicket without sending the request
+     */
+    async updateSupportTicketRequestOpts(requestParameters: SupportApiUpdateSupportTicketOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['ticketId'] == null) {
+            throw new runtime.RequiredError(
+                'ticketId',
+                'Required parameter "ticketId" was null or undefined when calling updateSupportTicket().'
+            );
+        }
+
+        if (requestParameters['updateSupportTicketRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateSupportTicketRequest',
+                'Required parameter "updateSupportTicketRequest" was null or undefined when calling updateSupportTicket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/support/tickets/{ticketId}`;
+        urlPath = urlPath.replace('{ticketId}', encodeURIComponent(String(requestParameters['ticketId'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateSupportTicketRequestToJSON(requestParameters['updateSupportTicketRequest']),
+        };
+    }
+
+    /**
+     * Close or reopen a ticket, and note how it was resolved
+     */
+    async updateSupportTicketRaw(requestParameters: SupportApiUpdateSupportTicketOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportTicketSummary>> {
+        const requestOptions = await this.updateSupportTicketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SupportTicketSummaryFromJSON(jsonValue));
+    }
+
+    /**
+     * Close or reopen a ticket, and note how it was resolved
+     */
+    async updateSupportTicket(requestParameters: SupportApiUpdateSupportTicketOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportTicketSummary> {
+        const response = await this.updateSupportTicketRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
