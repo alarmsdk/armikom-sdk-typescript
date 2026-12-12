@@ -29,6 +29,16 @@ import {
     EffectiveMessageTemplateToJSON,
 } from '../models/EffectiveMessageTemplate';
 import {
+    type FreeSmsRequest,
+    FreeSmsRequestFromJSON,
+    FreeSmsRequestToJSON,
+} from '../models/FreeSmsRequest';
+import {
+    type FreeSmsResponse,
+    FreeSmsResponseFromJSON,
+    FreeSmsResponseToJSON,
+} from '../models/FreeSmsResponse';
+import {
     type PostActivity422Response,
     PostActivity422ResponseFromJSON,
     PostActivity422ResponseToJSON,
@@ -43,6 +53,11 @@ import {
     SendSmsResponseFromJSON,
     SendSmsResponseToJSON,
 } from '../models/SendSmsResponse';
+import {
+    type SmsSenderListResponse,
+    SmsSenderListResponseFromJSON,
+    SmsSenderListResponseToJSON,
+} from '../models/SmsSenderListResponse';
 import {
     type SmsTemplateResponse,
     SmsTemplateResponseFromJSON,
@@ -64,6 +79,16 @@ export interface SMSApiGetEffectiveMessageTemplateRequest {
 export interface SMSApiGetSignalEventSmsTemplateRequest {
     id: string;
     xCorrelationId?: string;
+}
+
+export interface SMSApiListSmsSendersRequest {
+    xCorrelationId?: string;
+}
+
+export interface SMSApiSendFreeSmsRequest {
+    freeSmsRequest: FreeSmsRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface SMSApiSendSideSmsRequest {
@@ -258,6 +283,122 @@ export class SMSApi extends runtime.BaseAPI {
      */
     async getSignalEventSmsTemplate(requestParameters: SMSApiGetSignalEventSmsTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SmsTemplateResponse> {
         const response = await this.getSignalEventSmsTemplateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listSmsSenders without sending the request
+     */
+    async listSmsSendersRequestOpts(requestParameters: SMSApiListSmsSendersRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sms/senders`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The usable SMS profiles and the monitoring centres\' own SMS accounts the caller may send from, each with the sender name (originator) recipients see. A user bound to a monitoring centre sees that centre\'s accounts; a user bound to a dealer sees only the dealer\'s own profile. Credentials are never returned. Also returns the text and recipient limits of POST /v1/sms/free.
+     * List the SMS accounts a free SMS can be sent from
+     */
+    async listSmsSendersRaw(requestParameters: SMSApiListSmsSendersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SmsSenderListResponse>> {
+        const requestOptions = await this.listSmsSendersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SmsSenderListResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The usable SMS profiles and the monitoring centres\' own SMS accounts the caller may send from, each with the sender name (originator) recipients see. A user bound to a monitoring centre sees that centre\'s accounts; a user bound to a dealer sees only the dealer\'s own profile. Credentials are never returned. Also returns the text and recipient limits of POST /v1/sms/free.
+     * List the SMS accounts a free SMS can be sent from
+     */
+    async listSmsSenders(requestParameters: SMSApiListSmsSendersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SmsSenderListResponse> {
+        const response = await this.listSmsSendersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sendFreeSms without sending the request
+     */
+    async sendFreeSmsRequestOpts(requestParameters: SMSApiSendFreeSmsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['freeSmsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'freeSmsRequest',
+                'Required parameter "freeSmsRequest" was null or undefined when calling sendFreeSms().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sms/free`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FreeSmsRequestToJSON(requestParameters['freeSmsRequest']),
+        };
+    }
+
+    /**
+     * Free SMS: sends the same text to phone numbers that belong to no subscriber, from the sender picked out of GET /v1/sms/senders (smsSettingId + monitoringCenterId; smsSettingId omitted for the centre\'s own account). Only Turkish mobile numbers are accepted, in any usual spelling; they are normalised to 05XXXXXXXXX and duplicates are sent once. One invalid number rejects the whole request with SMS.FREE_INVALID_PHONES and nothing is sent. At most 1000 numbers per call. The messages are queued; the Engine sends them within seconds.
+     * Queue one SMS text for a list of phone numbers
+     */
+    async sendFreeSmsRaw(requestParameters: SMSApiSendFreeSmsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FreeSmsResponse>> {
+        const requestOptions = await this.sendFreeSmsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FreeSmsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Free SMS: sends the same text to phone numbers that belong to no subscriber, from the sender picked out of GET /v1/sms/senders (smsSettingId + monitoringCenterId; smsSettingId omitted for the centre\'s own account). Only Turkish mobile numbers are accepted, in any usual spelling; they are normalised to 05XXXXXXXXX and duplicates are sent once. One invalid number rejects the whole request with SMS.FREE_INVALID_PHONES and nothing is sent. At most 1000 numbers per call. The messages are queued; the Engine sends them within seconds.
+     * Queue one SMS text for a list of phone numbers
+     */
+    async sendFreeSms(requestParameters: SMSApiSendFreeSmsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FreeSmsResponse> {
+        const response = await this.sendFreeSmsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

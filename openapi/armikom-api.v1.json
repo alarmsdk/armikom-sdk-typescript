@@ -81525,6 +81525,246 @@
         ]
       }
     },
+    "/v1/sms/senders": {
+      "get": {
+        "tags": [
+          "SMS"
+        ],
+        "summary": "List the SMS accounts a free SMS can be sent from",
+        "description": "The usable SMS profiles and the monitoring centres' own SMS accounts the caller may send from, each with the sender name (originator) recipients see. A user bound to a monitoring centre sees that centre's accounts; a user bound to a dealer sees only the dealer's own profile. Credentials are never returned. Also returns the text and recipient limits of POST /v1/sms/free.",
+        "operationId": "ListSmsSenders",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsSenderListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but missing the required scope",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sms/free": {
+      "post": {
+        "tags": [
+          "SMS"
+        ],
+        "summary": "Queue one SMS text for a list of phone numbers",
+        "description": "Free SMS: sends the same text to phone numbers that belong to no subscriber, from the sender picked out of GET /v1/sms/senders (smsSettingId + monitoringCenterId; smsSettingId omitted for the centre's own account). Only Turkish mobile numbers are accepted, in any usual spelling; they are normalised to 05XXXXXXXXX and duplicates are sent once. One invalid number rejects the whole request with SMS.FREE_INVALID_PHONES and nothing is sent. At most 1000 numbers per call. The messages are queued; the Engine sends them within seconds.",
+        "operationId": "SendFreeSms",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FreeSmsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FreeSmsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but missing the required scope",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/v1/signal-events/{id}/sms-template": {
       "get": {
         "tags": [
@@ -124570,6 +124810,64 @@
         "additionalProperties": false,
         "description": "Something a field policy can be set for: an operator role or a virtual role."
       },
+      "FreeSmsRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "nullable": true
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Turkish mobile numbers, in any usual spelling (05xx…, 5xx…, +90 5xx…, 90 5xx…; spaces,\ndashes and brackets are ignored). Duplicates are sent once. One invalid number rejects\nthe whole request.",
+            "nullable": true
+          },
+          "smsSettingId": {
+            "type": "string",
+            "description": "The sender's SMS profile; omit to send from the monitoring centre's own account.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "monitoringCenterId": {
+            "type": "string",
+            "description": "The sender's monitoring centre (`monitoringCenterId` of the picked sender).",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Free SMS: one text to a pasted list of phone numbers that belong to no subscriber, sent from\nthe account the operator picked out of `GET /v1/sms/senders`."
+      },
+      "FreeSmsResponse": {
+        "type": "object",
+        "properties": {
+          "queuedCount": {
+            "type": "integer",
+            "description": "How many SMS were queued — one per distinct phone number.",
+            "format": "int32"
+          },
+          "duplicateCount": {
+            "type": "integer",
+            "description": "How many of the given numbers were repeats of another and therefore not queued twice.",
+            "format": "int32"
+          },
+          "batchId": {
+            "type": "string",
+            "description": "Stored on every queued row as its trace id; find the batch in the logs with it.",
+            "nullable": true
+          },
+          "sideEffects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "GeocodeCandidate": {
         "type": "object",
         "properties": {
@@ -135594,6 +135892,61 @@
           "status": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SmsSenderItem": {
+        "type": "object",
+        "properties": {
+          "smsSettingId": {
+            "type": "string",
+            "description": "The SMS profile; null for a monitoring centre's own account.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "monitoringCenterId": {
+            "type": "string",
+            "description": "The monitoring centre the account belongs to.",
+            "format": "uuid"
+          },
+          "monitoringCenterName": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The profile's name, or the monitoring centre's name for its own account.",
+            "nullable": true
+          },
+          "originator": {
+            "type": "string",
+            "description": "The sender name (originator) recipients see, when the account defines one.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An SMS account a free SMS can be sent from: an SMS profile (the accounts dealers are assigned)\nor a monitoring centre's own SMS settings. Credentials are never part of it."
+      },
+      "SmsSenderListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SmsSenderItem"
+            },
+            "nullable": true
+          },
+          "maxTextLength": {
+            "type": "integer",
+            "description": "The longest text `POST /v1/sms/free` accepts, in characters.",
+            "format": "int32"
+          },
+          "maxPhones": {
+            "type": "integer",
+            "description": "The most phone numbers one `POST /v1/sms/free` call accepts.",
+            "format": "int32"
           }
         },
         "additionalProperties": false

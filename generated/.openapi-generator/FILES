@@ -258,6 +258,8 @@ docs/EventRawsApi.md
 docs/FieldCatalogEntry.md
 docs/FieldPolicySubject.md
 docs/FilesApi.md
+docs/FreeSmsRequest.md
+docs/FreeSmsResponse.md
 docs/GeocodeCandidate.md
 docs/GeocodeSearchResponse.md
 docs/GeocodeSideRequest.md
@@ -588,6 +590,8 @@ docs/SmsLogEntryResponse.md
 docs/SmsLogListItem.md
 docs/SmsLogListItemPagedResult.md
 docs/SmsMetrics.md
+docs/SmsSenderItem.md
+docs/SmsSenderListResponse.md
 docs/SmsSettingDetail.md
 docs/SmsTemplateContact.md
 docs/SmsTemplateResponse.md
@@ -888,6 +892,8 @@ models/EventRawListItem.ts
 models/EventRawListItemPagedResult.ts
 models/FieldCatalogEntry.ts
 models/FieldPolicySubject.ts
+models/FreeSmsRequest.ts
+models/FreeSmsResponse.ts
 models/GeocodeCandidate.ts
 models/GeocodeSearchResponse.ts
 models/GeocodeSideRequest.ts
@@ -1194,6 +1200,8 @@ models/SmsLogEntryResponse.ts
 models/SmsLogListItem.ts
 models/SmsLogListItemPagedResult.ts
 models/SmsMetrics.ts
+models/SmsSenderItem.ts
+models/SmsSenderListResponse.ts
 models/SmsSettingDetail.ts
 models/SmsTemplateContact.ts
 models/SmsTemplateResponse.ts
