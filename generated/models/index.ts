@@ -252,6 +252,8 @@ export * from './MonitoringCenterConfigItem';
 export * from './MonitoringCenterDetail';
 export * from './MonitoringCenterItem';
 export * from './MonitoringCenterSideNoRangeItem';
+export * from './MonitoringCenterTestSmsRequest';
+export * from './MonitoringCenterTestSmsResponse';
 export * from './MyAlarmSisCenterMapping';
 export * from './MyAlarmSisComparisonRequest';
 export * from './MyAlarmSisComparisonResponse';

@@ -124,6 +124,16 @@ import {
     MonitoringCenterDetailToJSON,
 } from '../models/MonitoringCenterDetail';
 import {
+    type MonitoringCenterTestSmsRequest,
+    MonitoringCenterTestSmsRequestFromJSON,
+    MonitoringCenterTestSmsRequestToJSON,
+} from '../models/MonitoringCenterTestSmsRequest';
+import {
+    type MonitoringCenterTestSmsResponse,
+    MonitoringCenterTestSmsResponseFromJSON,
+    MonitoringCenterTestSmsResponseToJSON,
+} from '../models/MonitoringCenterTestSmsResponse';
+import {
     type MyAlarmSisComparisonRequest,
     MyAlarmSisComparisonRequestFromJSON,
     MyAlarmSisComparisonRequestToJSON,
@@ -697,6 +707,13 @@ export interface AdministrationApiSaveReceiverMcFallbackOperationRequest {
     receiverId: string;
     saveReceiverMcFallbackRequest: SaveReceiverMcFallbackRequest;
     xCorrelationId?: string;
+}
+
+export interface AdministrationApiSendMonitoringCenterTestSmsRequest {
+    id: string;
+    monitoringCenterTestSmsRequest: MonitoringCenterTestSmsRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface AdministrationApiUpdateDeviceRegexRequest {
@@ -5158,6 +5175,79 @@ export class AdministrationApi extends runtime.BaseAPI {
      */
     async saveReceiverMcFallback(requestParameters: AdministrationApiSaveReceiverMcFallbackOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
         const response = await this.saveReceiverMcFallbackRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sendMonitoringCenterTestSms without sending the request
+     */
+    async sendMonitoringCenterTestSmsRequestOpts(requestParameters: AdministrationApiSendMonitoringCenterTestSmsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling sendMonitoringCenterTestSms().'
+            );
+        }
+
+        if (requestParameters['monitoringCenterTestSmsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'monitoringCenterTestSmsRequest',
+                'Required parameter "monitoringCenterTestSmsRequest" was null or undefined when calling sendMonitoringCenterTestSms().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/monitoring-centers/{id}/test-sms`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MonitoringCenterTestSmsRequestToJSON(requestParameters['monitoringCenterTestSmsRequest']),
+        };
+    }
+
+    /**
+     * Sends one SMS synchronously through the provider configured on the centre (save the settings first) and answers with the provider\'s verdict. Failures: 422 TEST_SMS.PHONE_REQUIRED / PHONE_INVALID / MESSAGE_TOO_LONG / PROVIDER_NOT_CONFIGURED / PROVIDER_ERROR (params.providerMessage), 409 TEST_SMS.NOTIFICATIONS_SUPPRESSED, 503 TEST_SMS.UNAVAILABLE.
+     * Send a test SMS through the monitoring center\'s saved SMS settings
+     */
+    async sendMonitoringCenterTestSmsRaw(requestParameters: AdministrationApiSendMonitoringCenterTestSmsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MonitoringCenterTestSmsResponse>> {
+        const requestOptions = await this.sendMonitoringCenterTestSmsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MonitoringCenterTestSmsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Sends one SMS synchronously through the provider configured on the centre (save the settings first) and answers with the provider\'s verdict. Failures: 422 TEST_SMS.PHONE_REQUIRED / PHONE_INVALID / MESSAGE_TOO_LONG / PROVIDER_NOT_CONFIGURED / PROVIDER_ERROR (params.providerMessage), 409 TEST_SMS.NOTIFICATIONS_SUPPRESSED, 503 TEST_SMS.UNAVAILABLE.
+     * Send a test SMS through the monitoring center\'s saved SMS settings
+     */
+    async sendMonitoringCenterTestSms(requestParameters: AdministrationApiSendMonitoringCenterTestSmsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MonitoringCenterTestSmsResponse> {
+        const response = await this.sendMonitoringCenterTestSmsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -79,6 +79,7 @@ All URIs are relative to *http://localhost*
 | [**saveLlmPrompts**](AdministrationApi.md#savellmpromptsoperation) | **PUT** /v1/admin/llm/prompts | Customise one or more AI instruction texts |
 | [**saveLlmSettings**](AdministrationApi.md#savellmsettingsoperation) | **PUT** /v1/admin/llm/settings | Choose the model of one or more AI tasks |
 | [**saveReceiverMcFallback**](AdministrationApi.md#savereceivermcfallbackoperation) | **PUT** /v1/admin/receivers/{receiverId}/mc-fallback | Replace a receiver\&#39;s monitoring centre fallback |
+| [**sendMonitoringCenterTestSms**](AdministrationApi.md#sendmonitoringcentertestsms) | **POST** /v1/admin/monitoring-centers/{id}/test-sms | Send a test SMS through the monitoring center\&#39;s saved SMS settings |
 | [**updateDeviceRegex**](AdministrationApi.md#updatedeviceregex) | **PATCH** /v1/admin/device-regexes/{id} | Update a device parser |
 | [**updateEmergencyPhone**](AdministrationApi.md#updateemergencyphone) | **PATCH** /v1/admin/emergency-phones/{id} | Update an emergency contact |
 | [**updateMailSetting**](AdministrationApi.md#updatemailsettingoperation) | **PATCH** /v1/admin/mail-settings/{id} | Update an SMTP profile |
@@ -5827,6 +5828,92 @@ example().catch(console.error);
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## sendMonitoringCenterTestSms
+
+> MonitoringCenterTestSmsResponse sendMonitoringCenterTestSms(id, monitoringCenterTestSmsRequest, xCorrelationId, idempotencyKey)
+
+Send a test SMS through the monitoring center\&#39;s saved SMS settings
+
+Sends one SMS synchronously through the provider configured on the centre (save the settings first) and answers with the provider\&#39;s verdict. Failures: 422 TEST_SMS.PHONE_REQUIRED / PHONE_INVALID / MESSAGE_TOO_LONG / PROVIDER_NOT_CONFIGURED / PROVIDER_ERROR (params.providerMessage), 409 TEST_SMS.NOTIFICATIONS_SUPPRESSED, 503 TEST_SMS.UNAVAILABLE.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { SendMonitoringCenterTestSmsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // MonitoringCenterTestSmsRequest
+    monitoringCenterTestSmsRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies SendMonitoringCenterTestSmsRequest;
+
+  try {
+    const data = await api.sendMonitoringCenterTestSms(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **monitoringCenterTestSmsRequest** | [MonitoringCenterTestSmsRequest](MonitoringCenterTestSmsRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**MonitoringCenterTestSmsResponse**](MonitoringCenterTestSmsResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

@@ -335,6 +335,8 @@ docs/MonitoringCenterConfigItem.md
 docs/MonitoringCenterDetail.md
 docs/MonitoringCenterItem.md
 docs/MonitoringCenterSideNoRangeItem.md
+docs/MonitoringCenterTestSmsRequest.md
+docs/MonitoringCenterTestSmsResponse.md
 docs/MyAlarmSisCenterMapping.md
 docs/MyAlarmSisComparisonRequest.md
 docs/MyAlarmSisComparisonResponse.md
@@ -973,6 +975,8 @@ models/MonitoringCenterConfigItem.ts
 models/MonitoringCenterDetail.ts
 models/MonitoringCenterItem.ts
 models/MonitoringCenterSideNoRangeItem.ts
+models/MonitoringCenterTestSmsRequest.ts
+models/MonitoringCenterTestSmsResponse.ts
 models/MyAlarmSisCenterMapping.ts
 models/MyAlarmSisComparisonRequest.ts
 models/MyAlarmSisComparisonResponse.ts

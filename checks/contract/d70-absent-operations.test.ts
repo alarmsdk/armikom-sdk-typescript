@@ -93,7 +93,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 571 -> 573: free SMS — ListSmsSenders, SendFreeSms (D105, 351 paths, api-v1.97).
   // 573 -> 574: remote support live connection — CreateSupportLiveTicket (D106, 352 paths, api-v1.98).
   // 574 -> 582: support tickets — Start/Push/Submit/Cancel/List/Get/GetChunk/Update SupportTicket (D107, 357 paths, api-v1.99).
-  assert.equal(ids.size, 582, 'operation count moved off the pinned contract');
+  // 582 -> 583: test SMS through a centre's saved SMS settings — SendMonitoringCenterTestSms (D108, 358 paths, api-v1.100).
+  assert.equal(ids.size, 583, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }
