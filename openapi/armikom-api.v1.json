@@ -133371,6 +133371,17 @@
           "matchedField": {
             "type": "string",
             "nullable": true
+          },
+          "isOpen": {
+            "type": "boolean",
+            "description": "Subscriber arm state for results that open a subscriber: true = disarmed (open), false = armed (closed).\nNull when the state change time is unknown, the row is not a subscriber, or the isOpen column is hidden.",
+            "nullable": true
+          },
+          "stateChangedAt": {
+            "type": "string",
+            "description": "When the subscriber was disarmed (LastOpened) or armed (LastClosed); null whenever Armikom.Api.Contracts.Search.SearchResultItem.IsOpen is null.",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false

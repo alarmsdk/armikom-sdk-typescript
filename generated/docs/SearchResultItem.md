@@ -11,6 +11,8 @@ Name | Type
 `title` | string
 `subtitle` | string
 `matchedField` | string
+`isOpen` | boolean
+`stateChangedAt` | Date
 
 ## Example
 
@@ -24,6 +26,8 @@ const example = {
   "title": null,
   "subtitle": null,
   "matchedField": null,
+  "isOpen": null,
+  "stateChangedAt": null,
 } satisfies SearchResultItem
 
 console.log(example)

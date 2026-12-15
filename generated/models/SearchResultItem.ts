@@ -49,6 +49,19 @@ export interface SearchResultItem {
      * @memberof SearchResultItem
      */
     matchedField?: string | null;
+    /**
+     * Subscriber arm state for results that open a subscriber: true = disarmed (open), false = armed (closed).
+     * Null when the state change time is unknown, the row is not a subscriber, or the isOpen column is hidden.
+     * @type {boolean}
+     * @memberof SearchResultItem
+     */
+    isOpen?: boolean | null;
+    /**
+     * When the subscriber was disarmed (LastOpened) or armed (LastClosed); null whenever Armikom.Api.Contracts.Search.SearchResultItem.IsOpen is null.
+     * @type {Date}
+     * @memberof SearchResultItem
+     */
+    stateChangedAt?: Date | null;
 }
 
 /**
@@ -73,6 +86,8 @@ export function SearchResultItemFromJSONTyped(json: any, ignoreDiscriminator: bo
         'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
         'subtitle': json['subtitle'] === undefined ? undefined : json['subtitle'] === null ? null : json['subtitle'],
         'matchedField': json['matchedField'] === undefined ? undefined : json['matchedField'] === null ? null : json['matchedField'],
+        'isOpen': json['isOpen'] === undefined ? undefined : json['isOpen'] === null ? null : json['isOpen'],
+        'stateChangedAt': json['stateChangedAt'] === undefined ? undefined : json['stateChangedAt'] === null ? null : (new Date(json['stateChangedAt'])),
     };
 }
 
@@ -92,6 +107,8 @@ export function SearchResultItemToJSONTyped(value?: SearchResultItem | null, ign
         'title': value['title'],
         'subtitle': value['subtitle'],
         'matchedField': value['matchedField'],
+        'isOpen': value['isOpen'],
+        'stateChangedAt': value['stateChangedAt'] == null ? value['stateChangedAt'] : value['stateChangedAt'].toISOString(),
     };
 }
 
