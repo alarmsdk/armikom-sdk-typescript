@@ -11,6 +11,8 @@ Name | Type
 `filter` | [SideBatchFilterRequest](SideBatchFilterRequest.md)
 `expectedCount` | number
 `changes` | [SideBatchUpdateChanges](SideBatchUpdateChanges.md)
+`addLabelIds` | Array&lt;string&gt;
+`removeLabelIds` | Array&lt;string&gt;
 
 ## Example
 
@@ -23,6 +25,8 @@ const example = {
   "filter": null,
   "expectedCount": null,
   "changes": null,
+  "addLabelIds": null,
+  "removeLabelIds": null,
 } satisfies SideBatchUpdateRequest
 
 console.log(example)

@@ -60,6 +60,21 @@ export interface SideBatchUpdateRequest {
      * @memberof SideBatchUpdateRequest
      */
     changes?: SideBatchUpdateChanges;
+    /**
+     * Labels to put on every subscriber in the set that does not carry them yet. Labels are
+     * applied to the same resolved set as the fields, in the same call, so a field change that
+     * would move a subscriber out of the search cannot make the labels miss it. Operators only;
+     * at most 1000 subscribers when labels are sent.
+     * @type {Array<string>}
+     * @memberof SideBatchUpdateRequest
+     */
+    addLabelIds?: Array<string> | null;
+    /**
+     * Labels to take off every subscriber in the set that carries them.
+     * @type {Array<string>}
+     * @memberof SideBatchUpdateRequest
+     */
+    removeLabelIds?: Array<string> | null;
 }
 
 /**
@@ -83,6 +98,8 @@ export function SideBatchUpdateRequestFromJSONTyped(json: any, ignoreDiscriminat
         'filter': json['filter'] == null ? undefined : SideBatchFilterRequestFromJSON(json['filter']),
         'expectedCount': json['expectedCount'] === undefined ? undefined : json['expectedCount'] === null ? null : json['expectedCount'],
         'changes': json['changes'] == null ? undefined : SideBatchUpdateChangesFromJSON(json['changes']),
+        'addLabelIds': json['addLabelIds'] === undefined ? undefined : json['addLabelIds'] === null ? null : json['addLabelIds'],
+        'removeLabelIds': json['removeLabelIds'] === undefined ? undefined : json['removeLabelIds'] === null ? null : json['removeLabelIds'],
     };
 }
 
@@ -101,6 +118,8 @@ export function SideBatchUpdateRequestToJSONTyped(value?: SideBatchUpdateRequest
         'filter': SideBatchFilterRequestToJSON(value['filter']),
         'expectedCount': value['expectedCount'],
         'changes': SideBatchUpdateChangesToJSON(value['changes']),
+        'addLabelIds': value['addLabelIds'],
+        'removeLabelIds': value['removeLabelIds'],
     };
 }
 

@@ -12,6 +12,7 @@ Name | Type
 `skippedCount` | number
 `isCapped` | boolean
 `failures` | [Array&lt;SideBatchUpdateFailure&gt;](SideBatchUpdateFailure.md)
+`labels` | [SideLabelBatchResponse](SideLabelBatchResponse.md)
 `sideEffects` | Array&lt;string&gt;
 
 ## Example
@@ -26,6 +27,7 @@ const example = {
   "skippedCount": null,
   "isCapped": null,
   "failures": null,
+  "labels": null,
   "sideEffects": null,
 } satisfies SideBatchUpdateResponse
 

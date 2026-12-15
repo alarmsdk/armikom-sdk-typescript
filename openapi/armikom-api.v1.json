@@ -103913,7 +103913,7 @@
           "Subscribers"
         ],
         "summary": "Set the same field values on many subscribers at once",
-        "description": "Assigns panel brand/model/protocol, city/district/region, dealer, installer, customer, account type, subscriber type, comment, the signal / GPRS timeouts (`timeoutDurationMinutes`, `gprsTimeoutMinutes`; 0 or more, not clearable), GPRS on/off, GPRS module and EBS port, mobile notification, daytime-only calling (switches are not clearable) and time zone (empty inherits again); these last fields are subject to field policy, across a set of subscribers. Name the set either with `sideIds` or with `filter` — the same criteria `GET /v1/sides` takes, re-run server-side so the batch hits exactly what the search matched — but not both. Each field is tri-state: absent leaves the column alone, a value sets it, an explicit null clears it. Pass `expectedCount` with the row count the operator confirmed; when the set has changed since, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back. At most 1000 subscribers per call: an explicit list longer than that is refused, a filter matching more is capped and the response says `isCapped`. CloudAlarm subscribers are read-only and come back in `failures[]` rather than failing the call. Active/passive and approval are not settable here — they carry reason codes and have their own endpoints.",
+        "description": "Assigns panel brand/model/protocol, city/district/region, dealer, installer, customer, account type, subscriber type, comment, the signal / GPRS timeouts (`timeoutDurationMinutes`, `gprsTimeoutMinutes`; 0 or more, not clearable), GPRS on/off, GPRS module and EBS port, mobile notification, daytime-only calling (switches are not clearable) and time zone (empty inherits again); these last fields are subject to field policy, across a set of subscribers. Name the set either with `sideIds` or with `filter` — the same criteria `GET /v1/sides` takes, re-run server-side so the batch hits exactly what the search matched — but not both. Each field is tri-state: absent leaves the column alone, a value sets it, an explicit null clears it. Pass `expectedCount` with the row count the operator confirmed; when the set has changed since, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back. At most 1000 subscribers per call: an explicit list longer than that is refused, a filter matching more is capped and the response says `isCapped`. `addLabelIds` / `removeLabelIds` put labels on or take them off the same resolved set (operators only, at most 1000 subscribers; the outcome is in `labels`); a request may carry only labels and no field. CloudAlarm subscribers are read-only and come back in `failures[]` rather than failing the call. Active/passive and approval are not settable here — they carry reason codes and have their own endpoints.",
         "operationId": "BatchUpdateSides",
         "parameters": [
           {
@@ -134268,6 +134268,24 @@
           },
           "changes": {
             "$ref": "#/components/schemas/SideBatchUpdateChanges"
+          },
+          "addLabelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Labels to put on every subscriber in the set that does not carry them yet. Labels are\napplied to the same resolved set as the fields, in the same call, so a field change that\nwould move a subscriber out of the search cannot make the labels miss it. Operators only;\nat most 1000 subscribers when labels are sent.",
+            "nullable": true
+          },
+          "removeLabelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Labels to take off every subscriber in the set that carries them.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -134301,6 +134319,9 @@
               "$ref": "#/components/schemas/SideBatchUpdateFailure"
             },
             "nullable": true
+          },
+          "labels": {
+            "$ref": "#/components/schemas/SideLabelBatchResponse"
           },
           "sideEffects": {
             "type": "array",

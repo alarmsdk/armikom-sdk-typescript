@@ -20,6 +20,13 @@ import {
     SideBatchUpdateFailureToJSON,
     SideBatchUpdateFailureToJSONTyped,
 } from './SideBatchUpdateFailure';
+import type { SideLabelBatchResponse } from './SideLabelBatchResponse';
+import {
+    SideLabelBatchResponseFromJSON,
+    SideLabelBatchResponseFromJSONTyped,
+    SideLabelBatchResponseToJSON,
+    SideLabelBatchResponseToJSONTyped,
+} from './SideLabelBatchResponse';
 
 /**
  * What a batch update actually did. Never a bare count: a batch where nine of four
@@ -62,6 +69,12 @@ export interface SideBatchUpdateResponse {
     failures?: Array<SideBatchUpdateFailure> | null;
     /**
      * 
+     * @type {SideLabelBatchResponse}
+     * @memberof SideBatchUpdateResponse
+     */
+    labels?: SideLabelBatchResponse;
+    /**
+     * 
      * @type {Array<string>}
      * @memberof SideBatchUpdateResponse
      */
@@ -90,6 +103,7 @@ export function SideBatchUpdateResponseFromJSONTyped(json: any, ignoreDiscrimina
         'skippedCount': json['skippedCount'] == null ? undefined : json['skippedCount'],
         'isCapped': json['isCapped'] == null ? undefined : json['isCapped'],
         'failures': json['failures'] === undefined ? undefined : json['failures'] === null ? null : ((json['failures'] as Array<any>).map(SideBatchUpdateFailureFromJSON)),
+        'labels': json['labels'] == null ? undefined : SideLabelBatchResponseFromJSON(json['labels']),
         'sideEffects': json['sideEffects'] === undefined ? undefined : json['sideEffects'] === null ? null : json['sideEffects'],
     };
 }
@@ -110,6 +124,7 @@ export function SideBatchUpdateResponseToJSONTyped(value?: SideBatchUpdateRespon
         'skippedCount': value['skippedCount'],
         'isCapped': value['isCapped'],
         'failures': value['failures'] == null ? undefined : ((value['failures'] as Array<any>).map(SideBatchUpdateFailureToJSON)),
+        'labels': SideLabelBatchResponseToJSON(value['labels']),
         'sideEffects': value['sideEffects'],
     };
 }
