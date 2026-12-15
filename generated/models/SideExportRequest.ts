@@ -98,6 +98,12 @@ export interface SideExportRequest {
      * @type {string}
      * @memberof SideExportRequest
      */
+    receiverId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideExportRequest
+     */
     labelId?: string | null;
     /**
      * 
@@ -184,6 +190,12 @@ export interface SideExportRequest {
      * @memberof SideExportRequest
      */
     installerIdNot?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideExportRequest
+     */
+    receiverIdNot?: string | null;
     /**
      * 
      * @type {string}
@@ -414,6 +426,7 @@ export function SideExportRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'sideTypeId': json['sideTypeId'] === undefined ? undefined : json['sideTypeId'] === null ? null : json['sideTypeId'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'installerId': json['installerId'] === undefined ? undefined : json['installerId'] === null ? null : json['installerId'],
+        'receiverId': json['receiverId'] === undefined ? undefined : json['receiverId'] === null ? null : json['receiverId'],
         'labelId': json['labelId'] === undefined ? undefined : json['labelId'] === null ? null : json['labelId'],
         'customerId': json['customerId'] === undefined ? undefined : json['customerId'] === null ? null : json['customerId'],
         'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
@@ -429,6 +442,7 @@ export function SideExportRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'sideTypeIdNot': json['sideTypeIdNot'] === undefined ? undefined : json['sideTypeIdNot'] === null ? null : json['sideTypeIdNot'],
         'monitoringCenterIdNot': json['monitoringCenterIdNot'] === undefined ? undefined : json['monitoringCenterIdNot'] === null ? null : json['monitoringCenterIdNot'],
         'installerIdNot': json['installerIdNot'] === undefined ? undefined : json['installerIdNot'] === null ? null : json['installerIdNot'],
+        'receiverIdNot': json['receiverIdNot'] === undefined ? undefined : json['receiverIdNot'] === null ? null : json['receiverIdNot'],
         'labelIdNot': json['labelIdNot'] === undefined ? undefined : json['labelIdNot'] === null ? null : json['labelIdNot'],
         'customerIdNot': json['customerIdNot'] === undefined ? undefined : json['customerIdNot'] === null ? null : json['customerIdNot'],
         'dealerIdNot': json['dealerIdNot'] === undefined ? undefined : json['dealerIdNot'] === null ? null : json['dealerIdNot'],
@@ -488,6 +502,7 @@ export function SideExportRequestToJSONTyped(value?: SideExportRequest | null, i
         'sideTypeId': value['sideTypeId'],
         'monitoringCenterId': value['monitoringCenterId'],
         'installerId': value['installerId'],
+        'receiverId': value['receiverId'],
         'labelId': value['labelId'],
         'customerId': value['customerId'],
         'dealerIds': value['dealerIds'],
@@ -503,6 +518,7 @@ export function SideExportRequestToJSONTyped(value?: SideExportRequest | null, i
         'sideTypeIdNot': value['sideTypeIdNot'],
         'monitoringCenterIdNot': value['monitoringCenterIdNot'],
         'installerIdNot': value['installerIdNot'],
+        'receiverIdNot': value['receiverIdNot'],
         'labelIdNot': value['labelIdNot'],
         'customerIdNot': value['customerIdNot'],
         'dealerIdNot': value['dealerIdNot'],

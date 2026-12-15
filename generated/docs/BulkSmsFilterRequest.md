@@ -19,6 +19,7 @@ Name | Type
 `sideTypeId` | string
 `monitoringCenterId` | string
 `installerId` | string
+`receiverId` | string
 `labelId` | string
 `customerId` | string
 `dealerIds` | string
@@ -34,6 +35,7 @@ Name | Type
 `sideTypeIdNot` | string
 `monitoringCenterIdNot` | string
 `installerIdNot` | string
+`receiverIdNot` | string
 `labelIdNot` | string
 `customerIdNot` | string
 `dealerIdNot` | string
@@ -84,6 +86,7 @@ const example = {
   "sideTypeId": null,
   "monitoringCenterId": null,
   "installerId": null,
+  "receiverId": null,
   "labelId": null,
   "customerId": null,
   "dealerIds": null,
@@ -99,6 +102,7 @@ const example = {
   "sideTypeIdNot": null,
   "monitoringCenterIdNot": null,
   "installerIdNot": null,
+  "receiverIdNot": null,
   "labelIdNot": null,
   "customerIdNot": null,
   "dealerIdNot": null,

@@ -101888,7 +101888,7 @@
           "Subscribers"
         ],
         "summary": "List subscribers with filtering, sorting and pagination",
-        "description": "Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR'ed, dimensions are AND'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller's role cannot see (D77) is refused with 403.",
+        "description": "Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `receiverId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR'ed, dimensions are AND'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller's role cannot see (D77) is refused with 403.",
         "operationId": "GetSides",
         "parameters": [
           {
@@ -102051,6 +102051,13 @@
             }
           },
           {
+            "name": "receiverId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "labelId",
             "in": "query",
             "schema": {
@@ -102150,6 +102157,13 @@
           },
           {
             "name": "installerIdNot",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "receiverIdNot",
             "in": "query",
             "schema": {
               "type": "string"
@@ -121853,6 +121867,10 @@
             "type": "string",
             "nullable": true
           },
+          "receiverId": {
+            "type": "string",
+            "nullable": true
+          },
           "labelId": {
             "type": "string",
             "nullable": true
@@ -121911,6 +121929,10 @@
             "nullable": true
           },
           "installerIdNot": {
+            "type": "string",
+            "nullable": true
+          },
+          "receiverIdNot": {
             "type": "string",
             "nullable": true
           },
@@ -122991,6 +123013,10 @@
             "type": "string",
             "nullable": true
           },
+          "receiverId": {
+            "type": "string",
+            "nullable": true
+          },
           "labelId": {
             "type": "string",
             "nullable": true
@@ -123049,6 +123075,10 @@
             "nullable": true
           },
           "installerIdNot": {
+            "type": "string",
+            "nullable": true
+          },
+          "receiverIdNot": {
             "type": "string",
             "nullable": true
           },
@@ -133902,6 +133932,10 @@
             "type": "string",
             "nullable": true
           },
+          "receiverId": {
+            "type": "string",
+            "nullable": true
+          },
           "labelId": {
             "type": "string",
             "nullable": true
@@ -133960,6 +133994,10 @@
             "nullable": true
           },
           "installerIdNot": {
+            "type": "string",
+            "nullable": true
+          },
+          "receiverIdNot": {
             "type": "string",
             "nullable": true
           },
@@ -134847,6 +134885,10 @@
             "type": "string",
             "nullable": true
           },
+          "receiverId": {
+            "type": "string",
+            "nullable": true
+          },
           "labelId": {
             "type": "string",
             "nullable": true
@@ -134905,6 +134947,10 @@
             "nullable": true
           },
           "installerIdNot": {
+            "type": "string",
+            "nullable": true
+          },
+          "receiverIdNot": {
             "type": "string",
             "nullable": true
           },
