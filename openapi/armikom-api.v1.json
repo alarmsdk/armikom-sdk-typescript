@@ -19367,7 +19367,7 @@
           "Alarm Events"
         ],
         "summary": "List alarm event signal codes grouped for batch operations",
-        "description": "Groups active alarm events by SignalType.SignalCode and returns each code with its display name and event count, ordered by count descending. Rows with null EventId or null/empty SignalCode are excluded. Tenant-filtered — an operator sees only their monitoring center's alarms. Optional brandId and modelId query parameters narrow results to alarm events whose subscriber has the matching panel brand and/or model.",
+        "description": "Groups active alarm events by SignalType.SignalCode and returns each code with its display name and event count, ordered by count descending. Rows with null EventId or null/empty SignalCode are excluded. Tenant-filtered — an operator sees only their monitoring center's alarms. Optional brandId and modelId query parameters narrow results to alarm events whose subscriber has the matching panel brand and/or model; dealerId narrows them to subscribers that currently belong to that dealer.",
         "operationId": "GetBatchCandidates",
         "parameters": [
           {
@@ -19380,6 +19380,14 @@
           },
           {
             "name": "modelId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dealerId",
             "in": "query",
             "schema": {
               "type": "string",
@@ -122347,6 +122355,12 @@
             "description": "Optional panel model filter. When provided, only alarm events whose subscriber\nhas this model are processed. Requires Armikom.Api.Contracts.Alarms.BatchCompleteRequest.BrandId to be meaningful.",
             "format": "uuid",
             "nullable": true
+          },
+          "dealerId": {
+            "type": "string",
+            "description": "Optional dealer filter. When provided, only alarm events whose subscriber\ncurrently belongs to this dealer are processed.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -122397,6 +122411,12 @@
           "modelId": {
             "type": "string",
             "description": "Optional panel model filter. When provided, only alarm events whose subscriber\nhas this model are delayed. Requires Armikom.Api.Contracts.Alarms.BatchDelayRequest.BrandId to be meaningful.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "dealerId": {
+            "type": "string",
+            "description": "Optional dealer filter. When provided, only alarm events whose subscriber\ncurrently belongs to this dealer are delayed.",
             "format": "uuid",
             "nullable": true
           }

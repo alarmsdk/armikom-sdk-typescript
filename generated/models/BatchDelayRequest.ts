@@ -53,6 +53,13 @@ export interface BatchDelayRequest {
      * @memberof BatchDelayRequest
      */
     modelId?: string | null;
+    /**
+     * Optional dealer filter. When provided, only alarm events whose subscriber
+     * currently belongs to this dealer are delayed.
+     * @type {string}
+     * @memberof BatchDelayRequest
+     */
+    dealerId?: string | null;
 }
 
 /**
@@ -77,6 +84,7 @@ export function BatchDelayRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'cutoffUtc': json['cutoffUtc'] === undefined ? undefined : json['cutoffUtc'] === null ? null : (new Date(json['cutoffUtc'])),
         'brandId': json['brandId'] === undefined ? undefined : json['brandId'] === null ? null : json['brandId'],
         'modelId': json['modelId'] === undefined ? undefined : json['modelId'] === null ? null : json['modelId'],
+        'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
     };
 }
 
@@ -96,6 +104,7 @@ export function BatchDelayRequestToJSONTyped(value?: BatchDelayRequest | null, i
         'cutoffUtc': value['cutoffUtc'] == null ? value['cutoffUtc'] : value['cutoffUtc'].toISOString(),
         'brandId': value['brandId'],
         'modelId': value['modelId'],
+        'dealerId': value['dealerId'],
     };
 }
 

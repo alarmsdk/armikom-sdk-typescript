@@ -11,6 +11,7 @@ Name | Type
 `cutoffUtc` | Date
 `brandId` | string
 `modelId` | string
+`dealerId` | string
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "cutoffUtc": null,
   "brandId": null,
   "modelId": null,
+  "dealerId": null,
 } satisfies BatchDelayRequest
 
 console.log(example)
