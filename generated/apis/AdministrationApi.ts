@@ -124,6 +124,16 @@ import {
     MonitoringCenterDetailToJSON,
 } from '../models/MonitoringCenterDetail';
 import {
+    type MonitoringCenterTestMailRequest,
+    MonitoringCenterTestMailRequestFromJSON,
+    MonitoringCenterTestMailRequestToJSON,
+} from '../models/MonitoringCenterTestMailRequest';
+import {
+    type MonitoringCenterTestMailResponse,
+    MonitoringCenterTestMailResponseFromJSON,
+    MonitoringCenterTestMailResponseToJSON,
+} from '../models/MonitoringCenterTestMailResponse';
+import {
     type MonitoringCenterTestSmsRequest,
     MonitoringCenterTestSmsRequestFromJSON,
     MonitoringCenterTestSmsRequestToJSON,
@@ -707,6 +717,13 @@ export interface AdministrationApiSaveReceiverMcFallbackOperationRequest {
     receiverId: string;
     saveReceiverMcFallbackRequest: SaveReceiverMcFallbackRequest;
     xCorrelationId?: string;
+}
+
+export interface AdministrationApiSendMonitoringCenterTestMailRequest {
+    id: string;
+    monitoringCenterTestMailRequest: MonitoringCenterTestMailRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface AdministrationApiSendMonitoringCenterTestSmsRequest {
@@ -5175,6 +5192,79 @@ export class AdministrationApi extends runtime.BaseAPI {
      */
     async saveReceiverMcFallback(requestParameters: AdministrationApiSaveReceiverMcFallbackOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
         const response = await this.saveReceiverMcFallbackRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sendMonitoringCenterTestMail without sending the request
+     */
+    async sendMonitoringCenterTestMailRequestOpts(requestParameters: AdministrationApiSendMonitoringCenterTestMailRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling sendMonitoringCenterTestMail().'
+            );
+        }
+
+        if (requestParameters['monitoringCenterTestMailRequest'] == null) {
+            throw new runtime.RequiredError(
+                'monitoringCenterTestMailRequest',
+                'Required parameter "monitoringCenterTestMailRequest" was null or undefined when calling sendMonitoringCenterTestMail().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/monitoring-centers/{id}/test-mail`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MonitoringCenterTestMailRequestToJSON(requestParameters['monitoringCenterTestMailRequest']),
+        };
+    }
+
+    /**
+     * Sends one e-mail synchronously through the SMTP settings saved on the centre (save first), on the path alarm mails take, and answers with the server\'s verdict. Failures: 422 TEST_MAIL.ADDRESS_REQUIRED / ADDRESS_INVALID / NOT_CONFIGURED / TIMEOUT / SERVER_ERROR (params.server, params.serverMessage), 409 TEST_MAIL.NOTIFICATIONS_SUPPRESSED, 503 TEST_MAIL.UNAVAILABLE.
+     * Send a test e-mail through the monitoring center\'s saved mail settings
+     */
+    async sendMonitoringCenterTestMailRaw(requestParameters: AdministrationApiSendMonitoringCenterTestMailRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MonitoringCenterTestMailResponse>> {
+        const requestOptions = await this.sendMonitoringCenterTestMailRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MonitoringCenterTestMailResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Sends one e-mail synchronously through the SMTP settings saved on the centre (save first), on the path alarm mails take, and answers with the server\'s verdict. Failures: 422 TEST_MAIL.ADDRESS_REQUIRED / ADDRESS_INVALID / NOT_CONFIGURED / TIMEOUT / SERVER_ERROR (params.server, params.serverMessage), 409 TEST_MAIL.NOTIFICATIONS_SUPPRESSED, 503 TEST_MAIL.UNAVAILABLE.
+     * Send a test e-mail through the monitoring center\'s saved mail settings
+     */
+    async sendMonitoringCenterTestMail(requestParameters: AdministrationApiSendMonitoringCenterTestMailRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MonitoringCenterTestMailResponse> {
+        const response = await this.sendMonitoringCenterTestMailRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

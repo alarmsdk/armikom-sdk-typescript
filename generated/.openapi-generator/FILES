@@ -1,4 +1,3 @@
-.openapi-generator-ignore
 apis/ActivityApi.ts
 apis/AdministrationApi.ts
 apis/AlarmEventsApi.ts
@@ -335,6 +334,8 @@ docs/MonitoringCenterConfigItem.md
 docs/MonitoringCenterDetail.md
 docs/MonitoringCenterItem.md
 docs/MonitoringCenterSideNoRangeItem.md
+docs/MonitoringCenterTestMailRequest.md
+docs/MonitoringCenterTestMailResponse.md
 docs/MonitoringCenterTestSmsRequest.md
 docs/MonitoringCenterTestSmsResponse.md
 docs/MyAlarmSisCenterMapping.md
@@ -975,6 +976,8 @@ models/MonitoringCenterConfigItem.ts
 models/MonitoringCenterDetail.ts
 models/MonitoringCenterItem.ts
 models/MonitoringCenterSideNoRangeItem.ts
+models/MonitoringCenterTestMailRequest.ts
+models/MonitoringCenterTestMailResponse.ts
 models/MonitoringCenterTestSmsRequest.ts
 models/MonitoringCenterTestSmsResponse.ts
 models/MyAlarmSisCenterMapping.ts
