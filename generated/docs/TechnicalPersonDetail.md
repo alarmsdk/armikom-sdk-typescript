@@ -1,7 +1,7 @@
 
 # TechnicalPersonDetail
 
-A field technician belonging to a dealer. The password is never returned — Armikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored.
+A field technician serving one or more dealers (many-to-many, possibly across monitoring centres). The password is never returned — Armikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored.
 
 ## Properties
 
@@ -18,6 +18,7 @@ Name | Type
 `dealerId` | string
 `dealerName` | string
 `monitoringCenterId` | string
+`dealers` | [Array&lt;TechnicalPersonDealer&gt;](TechnicalPersonDealer.md)
 `hasPassword` | boolean
 
 ## Example
@@ -38,6 +39,7 @@ const example = {
   "dealerId": null,
   "dealerName": null,
   "monitoringCenterId": null,
+  "dealers": null,
   "hasPassword": null,
 } satisfies TechnicalPersonDetail
 

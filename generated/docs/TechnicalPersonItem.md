@@ -11,6 +11,7 @@ Name | Type
 `phone1` | string
 `specialization` | string
 `dealerId` | string
+`dealerIds` | Array&lt;string&gt;
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "phone1": null,
   "specialization": null,
   "dealerId": null,
+  "dealerIds": null,
 } satisfies TechnicalPersonItem
 
 console.log(example)

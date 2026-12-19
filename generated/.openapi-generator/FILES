@@ -1,3 +1,4 @@
+.openapi-generator-ignore
 apis/ActivityApi.ts
 apis/AdministrationApi.ts
 apis/AlarmEventsApi.ts
@@ -636,6 +637,7 @@ docs/SupportTicketSummary.md
 docs/SupportTicketSummaryPagedResult.md
 docs/SystemApi.md
 docs/TableHashResult.md
+docs/TechnicalPersonDealer.md
 docs/TechnicalPersonDetail.md
 docs/TechnicalPersonItem.md
 docs/TechnicalWorkApi.md
@@ -1240,6 +1242,7 @@ models/SupportTicketDetail.ts
 models/SupportTicketSummary.ts
 models/SupportTicketSummaryPagedResult.ts
 models/TableHashResult.ts
+models/TechnicalPersonDealer.ts
 models/TechnicalPersonDetail.ts
 models/TechnicalPersonItem.ts
 models/TechnicalWorkCompleteResponse.ts

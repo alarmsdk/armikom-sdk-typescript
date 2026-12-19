@@ -44,11 +44,17 @@ export interface TechnicalPersonItem {
      */
     specialization?: string | null;
     /**
-     * 
+     * Primary dealer.
      * @type {string}
      * @memberof TechnicalPersonItem
      */
     dealerId?: string | null;
+    /**
+     * Every dealer (visible to the caller) this technician serves, primary included.
+     * @type {Array<string>}
+     * @memberof TechnicalPersonItem
+     */
+    dealerIds?: Array<string> | null;
 }
 
 /**
@@ -73,6 +79,7 @@ export function TechnicalPersonItemFromJSONTyped(json: any, ignoreDiscriminator:
         'phone1': json['phone1'] === undefined ? undefined : json['phone1'] === null ? null : json['phone1'],
         'specialization': json['specialization'] === undefined ? undefined : json['specialization'] === null ? null : json['specialization'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
+        'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
     };
 }
 
@@ -92,6 +99,7 @@ export function TechnicalPersonItemToJSONTyped(value?: TechnicalPersonItem | nul
         'phone1': value['phone1'],
         'specialization': value['specialization'],
         'dealerId': value['dealerId'],
+        'dealerIds': value['dealerIds'],
     };
 }
 

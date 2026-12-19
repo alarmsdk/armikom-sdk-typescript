@@ -62,11 +62,18 @@ export interface UpdateTechnicalPersonRequest {
      */
     specialization?: string | null;
     /**
-     * 
+     * Primary dealer. Linked automatically if not yet among the technician's dealers.
      * @type {string}
      * @memberof UpdateTechnicalPersonRequest
      */
     dealerId?: string | null;
+    /**
+     * Replaces the technician's dealers that the caller can see; links to dealers of other
+     * monitoring centres are kept. Omit to leave the links unchanged.
+     * @type {Array<string>}
+     * @memberof UpdateTechnicalPersonRequest
+     */
+    dealerIds?: Array<string> | null;
     /**
      * 
      * @type {string}
@@ -100,6 +107,7 @@ export function UpdateTechnicalPersonRequestFromJSONTyped(json: any, ignoreDiscr
         'active': json['active'] === undefined ? undefined : json['active'] === null ? null : json['active'],
         'specialization': json['specialization'] === undefined ? undefined : json['specialization'] === null ? null : json['specialization'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
+        'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
         'password': json['password'] === undefined ? undefined : json['password'] === null ? null : json['password'],
     };
 }
@@ -123,6 +131,7 @@ export function UpdateTechnicalPersonRequestToJSONTyped(value?: UpdateTechnicalP
         'active': value['active'],
         'specialization': value['specialization'],
         'dealerId': value['dealerId'],
+        'dealerIds': value['dealerIds'],
         'password': value['password'],
     };
 }

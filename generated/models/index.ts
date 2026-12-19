@@ -516,6 +516,7 @@ export * from './SupportTicketDetail';
 export * from './SupportTicketSummary';
 export * from './SupportTicketSummaryPagedResult';
 export * from './TableHashResult';
+export * from './TechnicalPersonDealer';
 export * from './TechnicalPersonDetail';
 export * from './TechnicalPersonItem';
 export * from './TechnicalWorkCompleteResponse';

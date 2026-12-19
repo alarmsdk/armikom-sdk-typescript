@@ -68,6 +68,14 @@ export interface CreateTechnicalPersonRequest {
      */
     dealerId?: string | null;
     /**
+     * Dealers the technician serves. When omitted, Armikom.Api.Contracts.Admin.CreateTechnicalPersonRequest.DealerId alone is used. When a
+     * technician with the same name and phone already exists, it is linked to these dealers and
+     * its id is returned instead of creating a duplicate.
+     * @type {Array<string>}
+     * @memberof CreateTechnicalPersonRequest
+     */
+    dealerIds?: Array<string> | null;
+    /**
      * 
      * @type {string}
      * @memberof CreateTechnicalPersonRequest
@@ -100,6 +108,7 @@ export function CreateTechnicalPersonRequestFromJSONTyped(json: any, ignoreDiscr
         'active': json['active'] === undefined ? undefined : json['active'] === null ? null : json['active'],
         'specialization': json['specialization'] === undefined ? undefined : json['specialization'] === null ? null : json['specialization'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
+        'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
         'password': json['password'] === undefined ? undefined : json['password'] === null ? null : json['password'],
     };
 }
@@ -123,6 +132,7 @@ export function CreateTechnicalPersonRequestToJSONTyped(value?: CreateTechnicalP
         'active': value['active'],
         'specialization': value['specialization'],
         'dealerId': value['dealerId'],
+        'dealerIds': value['dealerIds'],
         'password': value['password'],
     };
 }

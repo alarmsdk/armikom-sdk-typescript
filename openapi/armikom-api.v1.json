@@ -126607,6 +126607,15 @@
             "format": "uuid",
             "nullable": true
           },
+          "dealerIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Dealers the technician serves. When omitted, Armikom.Api.Contracts.Admin.CreateTechnicalPersonRequest.DealerId alone is used. When a\ntechnician with the same name and phone already exists, it is linked to these dealers and\nits id is returned instead of creating a duplicate.",
+            "nullable": true
+          },
           "password": {
             "type": "string",
             "nullable": true
@@ -139843,6 +139852,29 @@
         },
         "additionalProperties": false
       },
+      "TechnicalPersonDealer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "monitoringCenterId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "isPrimary": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A dealer a technician serves."
+      },
       "TechnicalPersonDetail": {
         "type": "object",
         "properties": {
@@ -139880,6 +139912,7 @@
           },
           "dealerId": {
             "type": "string",
+            "description": "Primary dealer (the default dealer at login) when the caller can see it; otherwise the first\ndealer the caller can see. All visible dealers are in Armikom.Api.Contracts.Admin.TechnicalPersonDetail.Dealers.",
             "format": "uuid",
             "nullable": true
           },
@@ -139889,8 +139922,16 @@
           },
           "monitoringCenterId": {
             "type": "string",
-            "description": "The dealer's monitoring center — a technician belongs to one through its dealer.",
+            "description": "Monitoring center of Armikom.Api.Contracts.Admin.TechnicalPersonDetail.DealerId.",
             "format": "uuid",
+            "nullable": true
+          },
+          "dealers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TechnicalPersonDealer"
+            },
+            "description": "Every dealer this technician serves that the caller can see. Links to dealers of other\nmonitoring centres are never returned.",
             "nullable": true
           },
           "hasPassword": {
@@ -139898,7 +139939,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "A field technician belonging to a dealer. The password is never returned —\nArmikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored."
+        "description": "A field technician serving one or more dealers (many-to-many, possibly across monitoring\ncentres). The password is never returned — Armikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored."
       },
       "TechnicalPersonItem": {
         "type": "object",
@@ -139921,7 +139962,17 @@
           },
           "dealerId": {
             "type": "string",
+            "description": "Primary dealer.",
             "format": "uuid",
+            "nullable": true
+          },
+          "dealerIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Every dealer (visible to the caller) this technician serves, primary included.",
             "nullable": true
           }
         },
@@ -142108,7 +142159,17 @@
           },
           "dealerId": {
             "type": "string",
+            "description": "Primary dealer. Linked automatically if not yet among the technician's dealers.",
             "format": "uuid",
+            "nullable": true
+          },
+          "dealerIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Replaces the technician's dealers that the caller can see; links to dealers of other\nmonitoring centres are kept. Omit to leave the links unchanged.",
             "nullable": true
           },
           "password": {

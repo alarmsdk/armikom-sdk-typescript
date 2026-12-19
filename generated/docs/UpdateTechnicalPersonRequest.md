@@ -15,6 +15,7 @@ Name | Type
 `active` | boolean
 `specialization` | string
 `dealerId` | string
+`dealerIds` | Array&lt;string&gt;
 `password` | string
 
 ## Example
@@ -32,6 +33,7 @@ const example = {
   "active": null,
   "specialization": null,
   "dealerId": null,
+  "dealerIds": null,
   "password": null,
 } satisfies UpdateTechnicalPersonRequest
 

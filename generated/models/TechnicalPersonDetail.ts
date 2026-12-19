@@ -13,9 +13,17 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TechnicalPersonDealer } from './TechnicalPersonDealer';
+import {
+    TechnicalPersonDealerFromJSON,
+    TechnicalPersonDealerFromJSONTyped,
+    TechnicalPersonDealerToJSON,
+    TechnicalPersonDealerToJSONTyped,
+} from './TechnicalPersonDealer';
+
 /**
- * A field technician belonging to a dealer. The password is never returned —
- * Armikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored.
+ * A field technician serving one or more dealers (many-to-many, possibly across monitoring
+ * centres). The password is never returned — Armikom.Api.Contracts.Admin.TechnicalPersonDetail.HasPassword reports whether one is stored.
  * @export
  * @interface TechnicalPersonDetail
  */
@@ -69,7 +77,8 @@ export interface TechnicalPersonDetail {
      */
     specialization?: string | null;
     /**
-     * 
+     * Primary dealer (the default dealer at login) when the caller can see it; otherwise the first
+     * dealer the caller can see. All visible dealers are in Armikom.Api.Contracts.Admin.TechnicalPersonDetail.Dealers.
      * @type {string}
      * @memberof TechnicalPersonDetail
      */
@@ -81,11 +90,18 @@ export interface TechnicalPersonDetail {
      */
     dealerName?: string | null;
     /**
-     * The dealer's monitoring center — a technician belongs to one through its dealer.
+     * Monitoring center of Armikom.Api.Contracts.Admin.TechnicalPersonDetail.DealerId.
      * @type {string}
      * @memberof TechnicalPersonDetail
      */
     monitoringCenterId?: string | null;
+    /**
+     * Every dealer this technician serves that the caller can see. Links to dealers of other
+     * monitoring centres are never returned.
+     * @type {Array<TechnicalPersonDealer>}
+     * @memberof TechnicalPersonDetail
+     */
+    dealers?: Array<TechnicalPersonDealer> | null;
     /**
      * 
      * @type {boolean}
@@ -122,6 +138,7 @@ export function TechnicalPersonDetailFromJSONTyped(json: any, ignoreDiscriminato
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
         'dealerName': json['dealerName'] === undefined ? undefined : json['dealerName'] === null ? null : json['dealerName'],
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
+        'dealers': json['dealers'] === undefined ? undefined : json['dealers'] === null ? null : ((json['dealers'] as Array<any>).map(TechnicalPersonDealerFromJSON)),
         'hasPassword': json['hasPassword'] == null ? undefined : json['hasPassword'],
     };
 }
@@ -148,6 +165,7 @@ export function TechnicalPersonDetailToJSONTyped(value?: TechnicalPersonDetail |
         'dealerId': value['dealerId'],
         'dealerName': value['dealerName'],
         'monitoringCenterId': value['monitoringCenterId'],
+        'dealers': value['dealers'] == null ? undefined : ((value['dealers'] as Array<any>).map(TechnicalPersonDealerToJSON)),
         'hasPassword': value['hasPassword'],
     };
 }
