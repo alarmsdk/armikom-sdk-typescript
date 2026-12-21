@@ -59,6 +59,26 @@ import {
     ReorderContactsRequestToJSON,
 } from '../models/ReorderContactsRequest';
 import {
+    type SideContactBatchRequest,
+    SideContactBatchRequestFromJSON,
+    SideContactBatchRequestToJSON,
+} from '../models/SideContactBatchRequest';
+import {
+    type SideSubResourceBatchResponse,
+    SideSubResourceBatchResponseFromJSON,
+    SideSubResourceBatchResponseToJSON,
+} from '../models/SideSubResourceBatchResponse';
+import {
+    type SideUserBatchRequest,
+    SideUserBatchRequestFromJSON,
+    SideUserBatchRequestToJSON,
+} from '../models/SideUserBatchRequest';
+import {
+    type SideZoneBatchRequest,
+    SideZoneBatchRequestFromJSON,
+    SideZoneBatchRequestToJSON,
+} from '../models/SideZoneBatchRequest';
+import {
     type SubResourceWriteResponse,
     SubResourceWriteResponseFromJSON,
     SubResourceWriteResponseToJSON,
@@ -83,6 +103,27 @@ import {
     UpdateSideZoneRequestFromJSON,
     UpdateSideZoneRequestToJSON,
 } from '../models/UpdateSideZoneRequest';
+
+export interface SubscriberSubResourcesApiBatchSaveSideContactsRequest {
+    sideId: string;
+    sideContactBatchRequest: SideContactBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscriberSubResourcesApiBatchSaveSideUsersRequest {
+    sideId: string;
+    sideUserBatchRequest: SideUserBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscriberSubResourcesApiBatchSaveSideZonesRequest {
+    sideId: string;
+    sideZoneBatchRequest: SideZoneBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
 
 export interface SubscriberSubResourcesApiBulkCreateSideZonesRequest {
     sideId: string;
@@ -201,6 +242,225 @@ export interface SubscriberSubResourcesApiUpdateSideZoneOperationRequest {
  * 
  */
 export class SubscriberSubResourcesApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for batchSaveSideContacts without sending the request
+     */
+    async batchSaveSideContactsRequestOpts(requestParameters: SubscriberSubResourcesApiBatchSaveSideContactsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling batchSaveSideContacts().'
+            );
+        }
+
+        if (requestParameters['sideContactBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideContactBatchRequest',
+                'Required parameter "sideContactBatchRequest" was null or undefined when calling batchSaveSideContacts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/contacts/batch`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideContactBatchRequestToJSON(requestParameters['sideContactBatchRequest']),
+        };
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. The order of `rows` is the call order: `rowNo` becomes 1..n in that order; stored contacts not listed keep their relative order after them. A caller without `sides:secrets` that sends `password: null` keeps the stored code (D76). Recorded in the audit trail as `sides:contacts-batch`.
+     * Save a subscriber\'s contacts in one batch
+     */
+    async batchSaveSideContactsRaw(requestParameters: SubscriberSubResourcesApiBatchSaveSideContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSubResourceBatchResponse>> {
+        const requestOptions = await this.batchSaveSideContactsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideSubResourceBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. The order of `rows` is the call order: `rowNo` becomes 1..n in that order; stored contacts not listed keep their relative order after them. A caller without `sides:secrets` that sends `password: null` keeps the stored code (D76). Recorded in the audit trail as `sides:contacts-batch`.
+     * Save a subscriber\'s contacts in one batch
+     */
+    async batchSaveSideContacts(requestParameters: SubscriberSubResourcesApiBatchSaveSideContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSubResourceBatchResponse> {
+        const response = await this.batchSaveSideContactsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for batchSaveSideUsers without sending the request
+     */
+    async batchSaveSideUsersRequestOpts(requestParameters: SubscriberSubResourcesApiBatchSaveSideUsersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling batchSaveSideUsers().'
+            );
+        }
+
+        if (requestParameters['sideUserBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideUserBatchRequest',
+                'Required parameter "sideUserBatchRequest" was null or undefined when calling batchSaveSideUsers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/users/batch`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideUserBatchRequestToJSON(requestParameters['sideUserBatchRequest']),
+        };
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. `rows` may list only changed and new users. A `userNo` used twice in the final state is 409 SIDE_USER.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as `sides:users-batch`.
+     * Save a subscriber\'s users in one batch
+     */
+    async batchSaveSideUsersRaw(requestParameters: SubscriberSubResourcesApiBatchSaveSideUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSubResourceBatchResponse>> {
+        const requestOptions = await this.batchSaveSideUsersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideSubResourceBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. `rows` may list only changed and new users. A `userNo` used twice in the final state is 409 SIDE_USER.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as `sides:users-batch`.
+     * Save a subscriber\'s users in one batch
+     */
+    async batchSaveSideUsers(requestParameters: SubscriberSubResourcesApiBatchSaveSideUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSubResourceBatchResponse> {
+        const response = await this.batchSaveSideUsersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for batchSaveSideZones without sending the request
+     */
+    async batchSaveSideZonesRequestOpts(requestParameters: SubscriberSubResourcesApiBatchSaveSideZonesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling batchSaveSideZones().'
+            );
+        }
+
+        if (requestParameters['sideZoneBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideZoneBatchRequest',
+                'Required parameter "sideZoneBatchRequest" was null or undefined when calling batchSaveSideZones().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/zones/batch`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideZoneBatchRequestToJSON(requestParameters['sideZoneBatchRequest']),
+        };
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. `rows` may list only changed and new zones. `zoneType` is 0..5. A `zoneNo` used twice in the final state is 409 SIDE_ZONE.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as `sides:zones-batch`.
+     * Save a subscriber\'s zones in one batch
+     */
+    async batchSaveSideZonesRaw(requestParameters: SubscriberSubResourcesApiBatchSaveSideZonesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSubResourceBatchResponse>> {
+        const requestOptions = await this.batchSaveSideZonesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideSubResourceBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * AR-97 grid edit mode: one all-or-nothing save of the panel. `rows` with `id: null` are created, rows with an id are patched (a field left out keeps its stored value, `null` clears it), `deletedIds` are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\'s `errors` is keyed `rows[<index>].<field>` / `deletedIds[<index>]` (`params.cellCodes` gives each key\'s error code); the first error decides status and `code`. At most 1000 rows and 1000 deleted ids. `rows` may list only changed and new zones. `zoneType` is 0..5. A `zoneNo` used twice in the final state is 409 SIDE_ZONE.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as `sides:zones-batch`.
+     * Save a subscriber\'s zones in one batch
+     */
+    async batchSaveSideZones(requestParameters: SubscriberSubResourcesApiBatchSaveSideZonesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSubResourceBatchResponse> {
+        const response = await this.batchSaveSideZonesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for bulkCreateSideZones without sending the request
