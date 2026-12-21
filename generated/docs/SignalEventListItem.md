@@ -15,6 +15,7 @@ Name | Type
 `zone` | string
 `signalDateTime` | Date
 `receiverName` | string
+`callerPhone` | string
 `monitoringCenterName` | string
 `action` | string
 `sideId` | string
@@ -40,6 +41,7 @@ const example = {
   "zone": null,
   "signalDateTime": null,
   "receiverName": null,
+  "callerPhone": null,
   "monitoringCenterName": null,
   "action": null,
   "sideId": null,

@@ -74,6 +74,13 @@ export interface SignalEventListItem {
      */
     receiverName?: string | null;
     /**
+     * The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).
+     * Null for IP/GPRS signals.
+     * @type {string}
+     * @memberof SignalEventListItem
+     */
+    callerPhone?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof SignalEventListItem
@@ -149,6 +156,7 @@ export function SignalEventListItemFromJSONTyped(json: any, ignoreDiscriminator:
         'zone': json['zone'] === undefined ? undefined : json['zone'] === null ? null : json['zone'],
         'signalDateTime': json['signalDateTime'] === undefined ? undefined : json['signalDateTime'] === null ? null : (new Date(json['signalDateTime'])),
         'receiverName': json['receiverName'] === undefined ? undefined : json['receiverName'] === null ? null : json['receiverName'],
+        'callerPhone': json['callerPhone'] === undefined ? undefined : json['callerPhone'] === null ? null : json['callerPhone'],
         'monitoringCenterName': json['monitoringCenterName'] === undefined ? undefined : json['monitoringCenterName'] === null ? null : json['monitoringCenterName'],
         'action': json['action'] === undefined ? undefined : json['action'] === null ? null : json['action'],
         'sideId': json['sideId'] === undefined ? undefined : json['sideId'] === null ? null : json['sideId'],
@@ -180,6 +188,7 @@ export function SignalEventListItemToJSONTyped(value?: SignalEventListItem | nul
         'zone': value['zone'],
         'signalDateTime': value['signalDateTime'] == null ? value['signalDateTime'] : value['signalDateTime'].toISOString(),
         'receiverName': value['receiverName'],
+        'callerPhone': value['callerPhone'],
         'monitoringCenterName': value['monitoringCenterName'],
         'action': value['action'],
         'sideId': value['sideId'],

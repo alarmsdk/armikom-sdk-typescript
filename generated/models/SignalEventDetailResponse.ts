@@ -117,6 +117,13 @@ export interface SignalEventDetailResponse {
      */
     lineNo?: number | null;
     /**
+     * The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).
+     * Null for IP/GPRS signals.
+     * @type {string}
+     * @memberof SignalEventDetailResponse
+     */
+    callerPhone?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof SignalEventDetailResponse
@@ -224,6 +231,7 @@ export function SignalEventDetailResponseFromJSONTyped(json: any, ignoreDiscrimi
         'sound': json['sound'] === undefined ? undefined : json['sound'] === null ? null : json['sound'],
         'receiverNo': json['receiverNo'] === undefined ? undefined : json['receiverNo'] === null ? null : json['receiverNo'],
         'lineNo': json['lineNo'] === undefined ? undefined : json['lineNo'] === null ? null : json['lineNo'],
+        'callerPhone': json['callerPhone'] === undefined ? undefined : json['callerPhone'] === null ? null : json['callerPhone'],
         'receiverName': json['receiverName'] === undefined ? undefined : json['receiverName'] === null ? null : json['receiverName'],
         'monitoringCenterName': json['monitoringCenterName'] === undefined ? undefined : json['monitoringCenterName'] === null ? null : json['monitoringCenterName'],
         'signalTypeName': json['signalTypeName'] === undefined ? undefined : json['signalTypeName'] === null ? null : json['signalTypeName'],
@@ -260,6 +268,7 @@ export function SignalEventDetailResponseToJSONTyped(value?: SignalEventDetailRe
         'sound': value['sound'],
         'receiverNo': value['receiverNo'],
         'lineNo': value['lineNo'],
+        'callerPhone': value['callerPhone'],
         'receiverName': value['receiverName'],
         'monitoringCenterName': value['monitoringCenterName'],
         'signalTypeName': value['signalTypeName'],

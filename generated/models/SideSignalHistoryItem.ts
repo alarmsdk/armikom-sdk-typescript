@@ -50,6 +50,13 @@ export interface SideSignalHistoryItem {
      */
     receiverName?: string | null;
     /**
+     * The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).
+     * Null for IP/GPRS signals.
+     * @type {string}
+     * @memberof SideSignalHistoryItem
+     */
+    callerPhone?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof SideSignalHistoryItem
@@ -97,6 +104,7 @@ export function SideSignalHistoryItemFromJSONTyped(json: any, ignoreDiscriminato
         'zone': json['zone'] === undefined ? undefined : json['zone'] === null ? null : json['zone'],
         'signalDateTime': json['signalDateTime'] === undefined ? undefined : json['signalDateTime'] === null ? null : (new Date(json['signalDateTime'])),
         'receiverName': json['receiverName'] === undefined ? undefined : json['receiverName'] === null ? null : json['receiverName'],
+        'callerPhone': json['callerPhone'] === undefined ? undefined : json['callerPhone'] === null ? null : json['callerPhone'],
         'action': json['action'] === undefined ? undefined : json['action'] === null ? null : json['action'],
         'signalDescription': json['signalDescription'] === undefined ? undefined : json['signalDescription'] === null ? null : json['signalDescription'],
         'backColor': json['backColor'] === undefined ? undefined : json['backColor'] === null ? null : json['backColor'],
@@ -120,6 +128,7 @@ export function SideSignalHistoryItemToJSONTyped(value?: SideSignalHistoryItem |
         'zone': value['zone'],
         'signalDateTime': value['signalDateTime'] == null ? value['signalDateTime'] : value['signalDateTime'].toISOString(),
         'receiverName': value['receiverName'],
+        'callerPhone': value['callerPhone'],
         'action': value['action'],
         'signalDescription': value['signalDescription'],
         'backColor': value['backColor'],

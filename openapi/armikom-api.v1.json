@@ -136684,6 +136684,11 @@
             "type": "string",
             "nullable": true
           },
+          "callerPhone": {
+            "type": "string",
+            "description": "The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).\nNull for IP/GPRS signals.",
+            "nullable": true
+          },
           "action": {
             "type": "string",
             "nullable": true
@@ -137310,6 +137315,11 @@
             "format": "int32",
             "nullable": true
           },
+          "callerPhone": {
+            "type": "string",
+            "description": "The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).\nNull for IP/GPRS signals.",
+            "nullable": true
+          },
           "receiverName": {
             "type": "string",
             "nullable": true
@@ -137421,6 +137431,11 @@
           },
           "receiverName": {
             "type": "string",
+            "nullable": true
+          },
+          "callerPhone": {
+            "type": "string",
+            "description": "The phone number the panel called from, when a PSTN receiver reported it (caller-ID line).\nNull for IP/GPRS signals.",
             "nullable": true
           },
           "monitoringCenterName": {

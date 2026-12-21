@@ -11,6 +11,7 @@ Name | Type
 `zone` | string
 `signalDateTime` | Date
 `receiverName` | string
+`callerPhone` | string
 `action` | string
 `signalDescription` | string
 `backColor` | string
@@ -28,6 +29,7 @@ const example = {
   "zone": null,
   "signalDateTime": null,
   "receiverName": null,
+  "callerPhone": null,
   "action": null,
   "signalDescription": null,
   "backColor": null,

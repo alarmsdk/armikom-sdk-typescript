@@ -15,6 +15,7 @@ Name | Type
 `sound` | string
 `receiverNo` | number
 `lineNo` | number
+`callerPhone` | string
 `receiverName` | string
 `monitoringCenterName` | string
 `signalTypeName` | string
@@ -45,6 +46,7 @@ const example = {
   "sound": null,
   "receiverNo": null,
   "lineNo": null,
+  "callerPhone": null,
   "receiverName": null,
   "monitoringCenterName": null,
   "signalTypeName": null,
