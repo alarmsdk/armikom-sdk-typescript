@@ -56,8 +56,9 @@ export interface UpdateMobileAgreementRequest {
      */
     sortOrder?: number | null;
     /**
-     * true bumps the version: every user is asked again at their next login (mandatory:
-     * also when the app resumes). Leave it off for typo fixes.
+     * A change of title, content or url always creates a new version (the old text is kept), so
+     * every user is asked again at their next login (mandatory: also when the app resumes).
+     * true does the same without a text change, e.g. when an optional agreement becomes mandatory.
      * @type {boolean}
      * @memberof UpdateMobileAgreementRequest
      */

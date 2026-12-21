@@ -76,7 +76,8 @@ export interface MobileAgreementDetail {
      */
     sortOrder?: number;
     /**
-     * Current version; answers to older versions no longer count.
+     * Current version. It moves on whenever title, content or url changes (or a re-acceptance is
+     * required); answers to older versions no longer count, and the old texts are kept.
      * @type {number}
      * @memberof MobileAgreementDetail
      */

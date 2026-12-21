@@ -119,6 +119,11 @@ import {
     MobileAgreementDetailToJSON,
 } from '../models/MobileAgreementDetail';
 import {
+    type MobileAgreementVersionItem,
+    MobileAgreementVersionItemFromJSON,
+    MobileAgreementVersionItemToJSON,
+} from '../models/MobileAgreementVersionItem';
+import {
     type MonitoringCenterDetail,
     MonitoringCenterDetailFromJSON,
     MonitoringCenterDetailToJSON,
@@ -640,6 +645,11 @@ export interface AdministrationApiListMessageTemplatesRequest {
 }
 
 export interface AdministrationApiListMobileAgreementConsentsRequest {
+    id: string;
+    xCorrelationId?: string;
+}
+
+export interface AdministrationApiListMobileAgreementVersionsRequest {
     id: string;
     xCorrelationId?: string;
 }
@@ -4339,6 +4349,65 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for listMobileAgreementVersions without sending the request
+     */
+    async listMobileAgreementVersionsRequestOpts(requestParameters: AdministrationApiListMobileAgreementVersionsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling listMobileAgreementVersions().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/mobile-agreements/{id}/versions`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Newest first. acceptedCount/declinedCount count answers to that version.
+     * List the texts of a mobile agreement\'s versions
+     */
+    async listMobileAgreementVersionsRaw(requestParameters: AdministrationApiListMobileAgreementVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<MobileAgreementVersionItem>>> {
+        const requestOptions = await this.listMobileAgreementVersionsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(MobileAgreementVersionItemFromJSON));
+    }
+
+    /**
+     * Newest first. acceptedCount/declinedCount count answers to that version.
+     * List the texts of a mobile agreement\'s versions
+     */
+    async listMobileAgreementVersions(requestParameters: AdministrationApiListMobileAgreementVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<MobileAgreementVersionItem>> {
+        const response = await this.listMobileAgreementVersionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listMobileAgreements without sending the request
      */
     async listMobileAgreementsRequestOpts(requestParameters: AdministrationApiListMobileAgreementsRequest): Promise<runtime.RequestOpts> {
@@ -5661,7 +5730,7 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Omitted fields keep their value. requireReacceptance=true bumps the version so every user is asked again.
+     * Omitted fields keep their value. A change of title, content or url creates a new version and keeps the old text; requireReacceptance=true creates one without a text change. Every user is asked again for a new version.
      * Update a mobile agreement
      */
     async updateMobileAgreementRaw(requestParameters: AdministrationApiUpdateMobileAgreementOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminWriteResponse>> {
@@ -5672,7 +5741,7 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Omitted fields keep their value. requireReacceptance=true bumps the version so every user is asked again.
+     * Omitted fields keep their value. A change of title, content or url creates a new version and keeps the old text; requireReacceptance=true creates one without a text change. Every user is asked again for a new version.
      * Update a mobile agreement
      */
     async updateMobileAgreement(requestParameters: AdministrationApiUpdateMobileAgreementOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminWriteResponse> {
