@@ -8,6 +8,8 @@ Bulk change of the subscription end date (`Side.EndDate`) of selected subscriber
 Name | Type
 ------------ | -------------
 `sideIds` | Array&lt;string&gt;
+`filter` | [SideBatchFilterRequest](SideBatchFilterRequest.md)
+`expectedCount` | number
 `mode` | string
 `date` | Date
 `months` | number
@@ -21,6 +23,8 @@ import type { SideEndDateBatchRequest } from ''
 // TODO: Update the object below with actual values
 const example = {
   "sideIds": null,
+  "filter": null,
+  "expectedCount": null,
   "mode": null,
   "date": null,
   "months": null,

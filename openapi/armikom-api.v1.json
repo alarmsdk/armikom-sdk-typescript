@@ -135841,7 +135841,16 @@
               "type": "string",
               "format": "uuid"
             },
-            "description": "The subscribers to change. 1 to 1000 ids; duplicates are ignored.",
+            "description": "The subscribers to change: 1 to 1000 ids, duplicates ignored. Exactly one of\nArmikom.Api.Contracts.Sides.SideEndDateBatchRequest.SideIds and Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Filter must be given.",
+            "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SideBatchFilterRequest"
+          },
+          "expectedCount": {
+            "type": "integer",
+            "description": "The row count the operator confirmed. Required with Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Filter; when the filter now\nmatches another number, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back.",
+            "format": "int32",
             "nullable": true
           },
           "mode": {
@@ -135878,6 +135887,11 @@
             "type": "integer",
             "format": "int32"
           },
+          "changedCount": {
+            "type": "integer",
+            "description": "Subscribers whose end date changes (preview) or changed (apply).",
+            "format": "int32"
+          },
           "updatedCount": {
             "type": "integer",
             "description": "Subscribers whose end date was written. Always 0 for a preview.",
@@ -135893,14 +135907,23 @@
             "items": {
               "$ref": "#/components/schemas/SideEndDateBatchItem"
             },
+            "description": "The first 200 subscribers by SideNo, PartNo. See Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.ItemsTruncated.",
             "nullable": true
+          },
+          "itemsTruncated": {
+            "type": "boolean",
+            "description": "True when more than 200 subscribers were processed and Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.Items is cut off."
           },
           "failures": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SideBatchUpdateFailure"
             },
+            "description": "The first 200 failures. See Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.FailuresTruncated.",
             "nullable": true
+          },
+          "failuresTruncated": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

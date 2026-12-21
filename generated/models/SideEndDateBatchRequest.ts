@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SideBatchFilterRequest } from './SideBatchFilterRequest';
+import {
+    SideBatchFilterRequestFromJSON,
+    SideBatchFilterRequestFromJSONTyped,
+    SideBatchFilterRequestToJSON,
+    SideBatchFilterRequestToJSONTyped,
+} from './SideBatchFilterRequest';
+
 /**
  * Bulk change of the subscription end date (`Side.EndDate`) of selected subscribers.
  * @export
@@ -20,11 +28,25 @@ import { mapValues } from '../runtime';
  */
 export interface SideEndDateBatchRequest {
     /**
-     * The subscribers to change. 1 to 1000 ids; duplicates are ignored.
+     * The subscribers to change: 1 to 1000 ids, duplicates ignored. Exactly one of
+     * Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.SideIds and Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Filter must be given.
      * @type {Array<string>}
      * @memberof SideEndDateBatchRequest
      */
     sideIds?: Array<string> | null;
+    /**
+     * 
+     * @type {SideBatchFilterRequest}
+     * @memberof SideEndDateBatchRequest
+     */
+    filter?: SideBatchFilterRequest;
+    /**
+     * The row count the operator confirmed. Required with Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Filter; when the filter now
+     * matches another number, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back.
+     * @type {number}
+     * @memberof SideEndDateBatchRequest
+     */
+    expectedCount?: number | null;
     /**
      * `set` writes Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Date; `extend` adds Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Months / Armikom.Api.Contracts.Sides.SideEndDateBatchRequest.Years.
      * @type {string}
@@ -69,6 +91,8 @@ export function SideEndDateBatchRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'sideIds': json['sideIds'] === undefined ? undefined : json['sideIds'] === null ? null : json['sideIds'],
+        'filter': json['filter'] == null ? undefined : SideBatchFilterRequestFromJSON(json['filter']),
+        'expectedCount': json['expectedCount'] === undefined ? undefined : json['expectedCount'] === null ? null : json['expectedCount'],
         'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : json['mode'],
         'date': json['date'] === undefined ? undefined : json['date'] === null ? null : (new Date(json['date'])),
         'months': json['months'] === undefined ? undefined : json['months'] === null ? null : json['months'],
@@ -88,6 +112,8 @@ export function SideEndDateBatchRequestToJSONTyped(value?: SideEndDateBatchReque
     return {
         
         'sideIds': value['sideIds'],
+        'filter': SideBatchFilterRequestToJSON(value['filter']),
+        'expectedCount': value['expectedCount'],
         'mode': value['mode'],
         'date': value['date'] == null ? value['date'] : value['date'].toISOString(),
         'months': value['months'],

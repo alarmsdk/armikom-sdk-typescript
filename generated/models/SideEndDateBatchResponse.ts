@@ -41,6 +41,12 @@ export interface SideEndDateBatchResponse {
      */
     requestedCount?: number;
     /**
+     * Subscribers whose end date changes (preview) or changed (apply).
+     * @type {number}
+     * @memberof SideEndDateBatchResponse
+     */
+    changedCount?: number;
+    /**
      * Subscribers whose end date was written. Always 0 for a preview.
      * @type {number}
      * @memberof SideEndDateBatchResponse
@@ -53,17 +59,29 @@ export interface SideEndDateBatchResponse {
      */
     unchangedCount?: number;
     /**
-     * 
+     * The first 200 subscribers by SideNo, PartNo. See Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.ItemsTruncated.
      * @type {Array<SideEndDateBatchItem>}
      * @memberof SideEndDateBatchResponse
      */
     items?: Array<SideEndDateBatchItem> | null;
     /**
-     * 
+     * True when more than 200 subscribers were processed and Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.Items is cut off.
+     * @type {boolean}
+     * @memberof SideEndDateBatchResponse
+     */
+    itemsTruncated?: boolean;
+    /**
+     * The first 200 failures. See Armikom.Api.Contracts.Sides.SideEndDateBatchResponse.FailuresTruncated.
      * @type {Array<SideBatchUpdateFailure>}
      * @memberof SideEndDateBatchResponse
      */
     failures?: Array<SideBatchUpdateFailure> | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SideEndDateBatchResponse
+     */
+    failuresTruncated?: boolean;
 }
 
 /**
@@ -84,10 +102,13 @@ export function SideEndDateBatchResponseFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'requestedCount': json['requestedCount'] == null ? undefined : json['requestedCount'],
+        'changedCount': json['changedCount'] == null ? undefined : json['changedCount'],
         'updatedCount': json['updatedCount'] == null ? undefined : json['updatedCount'],
         'unchangedCount': json['unchangedCount'] == null ? undefined : json['unchangedCount'],
         'items': json['items'] === undefined ? undefined : json['items'] === null ? null : ((json['items'] as Array<any>).map(SideEndDateBatchItemFromJSON)),
+        'itemsTruncated': json['itemsTruncated'] == null ? undefined : json['itemsTruncated'],
         'failures': json['failures'] === undefined ? undefined : json['failures'] === null ? null : ((json['failures'] as Array<any>).map(SideBatchUpdateFailureFromJSON)),
+        'failuresTruncated': json['failuresTruncated'] == null ? undefined : json['failuresTruncated'],
     };
 }
 
@@ -103,10 +124,13 @@ export function SideEndDateBatchResponseToJSONTyped(value?: SideEndDateBatchResp
     return {
         
         'requestedCount': value['requestedCount'],
+        'changedCount': value['changedCount'],
         'updatedCount': value['updatedCount'],
         'unchangedCount': value['unchangedCount'],
         'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(SideEndDateBatchItemToJSON)),
+        'itemsTruncated': value['itemsTruncated'],
         'failures': value['failures'] == null ? undefined : ((value['failures'] as Array<any>).map(SideBatchUpdateFailureToJSON)),
+        'failuresTruncated': value['failuresTruncated'],
     };
 }
 
