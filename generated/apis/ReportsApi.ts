@@ -118,6 +118,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Owner or system administrator with `reports:author`, or `reports:manage-all`.
      * Delete a saved report
      */
     async deleteReportDefinitionRaw(requestParameters: ReportsApiDeleteReportDefinitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -128,6 +129,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Owner or system administrator with `reports:author`, or `reports:manage-all`.
      * Delete a saved report
      */
     async deleteReportDefinition(requestParameters: ReportsApiDeleteReportDefinitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -286,7 +288,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * The caller\'s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\'s centre (`tenantAware`). SQL is never returned.
+     * The caller\'s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\'s centre (`tenantAware`). With `reports:manage-all` (operators not limited to a centre or dealer) every user\'s reports, private ones included; use `isOwner` and `visibility` to tell them apart. SQL is never returned.
      * List the saved reports the caller can run
      */
     async listReportDefinitionsRaw(requestParameters: ReportsApiListReportDefinitionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ReportDefinitionDto>>> {
@@ -297,7 +299,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * The caller\'s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\'s centre (`tenantAware`). SQL is never returned.
+     * The caller\'s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\'s centre (`tenantAware`). With `reports:manage-all` (operators not limited to a centre or dealer) every user\'s reports, private ones included; use `isOwner` and `visibility` to tell them apart. SQL is never returned.
      * List the saved reports the caller can run
      */
     async listReportDefinitions(requestParameters: ReportsApiListReportDefinitionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ReportDefinitionDto>> {
@@ -421,7 +423,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Owner or system administrator, with `reports:author`. To change the query, ask the assistant and save again.
+     * Owner or system administrator with `reports:author`, or `reports:manage-all`; the owner does not change. To change the query, ask the assistant and save again.
      * Rename a saved report or change its visibility
      */
     async updateReportDefinitionRaw(requestParameters: ReportsApiUpdateReportDefinitionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportDefinitionDto>> {
@@ -432,7 +434,7 @@ export class ReportsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Owner or system administrator, with `reports:author`. To change the query, ask the assistant and save again.
+     * Owner or system administrator with `reports:author`, or `reports:manage-all`; the owner does not change. To change the query, ask the assistant and save again.
      * Rename a saved report or change its visibility
      */
     async updateReportDefinition(requestParameters: ReportsApiUpdateReportDefinitionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportDefinitionDto> {

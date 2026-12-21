@@ -19,6 +19,8 @@ All URIs are relative to *http://localhost*
 
 Delete a saved report
 
+Owner or system administrator with &#x60;reports:author&#x60;, or &#x60;reports:manage-all&#x60;.
+
 ### Example
 
 ```ts
@@ -251,7 +253,7 @@ example().catch(console.error);
 
 List the saved reports the caller can run
 
-The caller\&#39;s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\&#39;s centre (&#x60;tenantAware&#x60;). SQL is never returned.
+The caller\&#39;s own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller\&#39;s centre (&#x60;tenantAware&#x60;). With &#x60;reports:manage-all&#x60; (operators not limited to a centre or dealer) every user\&#39;s reports, private ones included; use &#x60;isOwner&#x60; and &#x60;visibility&#x60; to tell them apart. SQL is never returned.
 
 ### Example
 
@@ -408,7 +410,7 @@ example().catch(console.error);
 
 Rename a saved report or change its visibility
 
-Owner or system administrator, with &#x60;reports:author&#x60;. To change the query, ask the assistant and save again.
+Owner or system administrator with &#x60;reports:author&#x60;, or &#x60;reports:manage-all&#x60;; the owner does not change. To change the query, ask the assistant and save again.
 
 ### Example
 

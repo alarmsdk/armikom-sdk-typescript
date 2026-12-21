@@ -74085,7 +74085,7 @@
           "Reports"
         ],
         "summary": "List the saved reports the caller can run",
-        "description": "The caller's own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller's centre (`tenantAware`). SQL is never returned.",
+        "description": "The caller's own reports plus shared ones. A user restricted to one monitoring centre sees only shared reports whose SQL filters on the caller's centre (`tenantAware`). With `reports:manage-all` (operators not limited to a centre or dealer) every user's reports, private ones included; use `isOwner` and `visibility` to tell them apart. SQL is never returned.",
         "operationId": "ListReportDefinitions",
         "parameters": [
           {
@@ -74306,7 +74306,7 @@
           "Reports"
         ],
         "summary": "Rename a saved report or change its visibility",
-        "description": "Owner or system administrator, with `reports:author`. To change the query, ask the assistant and save again.",
+        "description": "Owner or system administrator with `reports:author`, or `reports:manage-all`; the owner does not change. To change the query, ask the assistant and save again.",
         "operationId": "UpdateReportDefinition",
         "parameters": [
           {
@@ -74608,6 +74608,7 @@
           "Reports"
         ],
         "summary": "Delete a saved report",
+        "description": "Owner or system administrator with `reports:author`, or `reports:manage-all`.",
         "operationId": "DeleteReportDefinition",
         "parameters": [
           {
