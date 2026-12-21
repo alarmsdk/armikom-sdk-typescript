@@ -17,6 +17,7 @@ Name | Type
 `notes` | string
 `notificationText` | string
 `overriddenFields` | Array&lt;string&gt;
+`alarmCategories` | [Array&lt;EffectiveSignalTypeCategory&gt;](EffectiveSignalTypeCategory.md)
 
 ## Example
 
@@ -36,6 +37,7 @@ const example = {
   "notes": null,
   "notificationText": null,
   "overriddenFields": null,
+  "alarmCategories": null,
 } satisfies EffectiveSignalTypeItem
 
 console.log(example)

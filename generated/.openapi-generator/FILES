@@ -249,6 +249,7 @@ docs/DialResponse.md
 docs/DistrictDetail.md
 docs/EffectiveMessageTemplate.md
 docs/EffectiveSideHolidayItem.md
+docs/EffectiveSignalTypeCategory.md
 docs/EffectiveSignalTypeItem.md
 docs/EmailMetrics.md
 docs/EmergencyPhoneDetail.md
@@ -903,6 +904,7 @@ models/DialResponse.ts
 models/DistrictDetail.ts
 models/EffectiveMessageTemplate.ts
 models/EffectiveSideHolidayItem.ts
+models/EffectiveSignalTypeCategory.ts
 models/EffectiveSignalTypeItem.ts
 models/EmailMetrics.ts
 models/EmergencyPhoneDetail.ts

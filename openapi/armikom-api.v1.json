@@ -128212,6 +128212,20 @@
         "additionalProperties": false,
         "description": "One day the Engine treats as a holiday for a subscriber: either the subscriber's own\n`SideHoliday` row or a reference `Holiday` inherited through\n`Side → SideType → HolidayType` (G-80)."
       },
+      "EffectiveSignalTypeCategory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "EffectiveSignalTypeItem": {
         "type": "object",
         "properties": {
@@ -128258,6 +128272,13 @@
             "type": "array",
             "items": {
               "type": "string"
+            },
+            "nullable": true
+          },
+          "alarmCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EffectiveSignalTypeCategory"
             },
             "nullable": true
           }

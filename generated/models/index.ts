@@ -174,6 +174,7 @@ export * from './DialResponse';
 export * from './DistrictDetail';
 export * from './EffectiveMessageTemplate';
 export * from './EffectiveSideHolidayItem';
+export * from './EffectiveSignalTypeCategory';
 export * from './EffectiveSignalTypeItem';
 export * from './EmailMetrics';
 export * from './EmergencyPhoneDetail';

@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { EffectiveSignalTypeCategory } from './EffectiveSignalTypeCategory';
+import {
+    EffectiveSignalTypeCategoryFromJSON,
+    EffectiveSignalTypeCategoryFromJSONTyped,
+    EffectiveSignalTypeCategoryToJSON,
+    EffectiveSignalTypeCategoryToJSONTyped,
+} from './EffectiveSignalTypeCategory';
+
 /**
  * 
  * @export
@@ -85,6 +93,12 @@ export interface EffectiveSignalTypeItem {
      * @memberof EffectiveSignalTypeItem
      */
     overriddenFields?: Array<string> | null;
+    /**
+     * 
+     * @type {Array<EffectiveSignalTypeCategory>}
+     * @memberof EffectiveSignalTypeItem
+     */
+    alarmCategories?: Array<EffectiveSignalTypeCategory> | null;
 }
 
 /**
@@ -115,6 +129,7 @@ export function EffectiveSignalTypeItemFromJSONTyped(json: any, ignoreDiscrimina
         'notes': json['notes'] === undefined ? undefined : json['notes'] === null ? null : json['notes'],
         'notificationText': json['notificationText'] === undefined ? undefined : json['notificationText'] === null ? null : json['notificationText'],
         'overriddenFields': json['overriddenFields'] === undefined ? undefined : json['overriddenFields'] === null ? null : json['overriddenFields'],
+        'alarmCategories': json['alarmCategories'] === undefined ? undefined : json['alarmCategories'] === null ? null : ((json['alarmCategories'] as Array<any>).map(EffectiveSignalTypeCategoryFromJSON)),
     };
 }
 
@@ -140,6 +155,7 @@ export function EffectiveSignalTypeItemToJSONTyped(value?: EffectiveSignalTypeIt
         'notes': value['notes'],
         'notificationText': value['notificationText'],
         'overriddenFields': value['overriddenFields'],
+        'alarmCategories': value['alarmCategories'] == null ? undefined : ((value['alarmCategories'] as Array<any>).map(EffectiveSignalTypeCategoryToJSON)),
     };
 }
 
