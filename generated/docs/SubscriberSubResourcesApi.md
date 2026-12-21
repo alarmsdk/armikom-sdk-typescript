@@ -4,6 +4,9 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**batchSaveSideContacts**](SubscriberSubResourcesApi.md#batchsavesidecontacts) | **POST** /v1/sides/{sideId}/contacts/batch | Save a subscriber\&#39;s contacts in one batch |
+| [**batchSaveSideUsers**](SubscriberSubResourcesApi.md#batchsavesideusers) | **POST** /v1/sides/{sideId}/users/batch | Save a subscriber\&#39;s users in one batch |
+| [**batchSaveSideZones**](SubscriberSubResourcesApi.md#batchsavesidezones) | **POST** /v1/sides/{sideId}/zones/batch | Save a subscriber\&#39;s zones in one batch |
 | [**bulkCreateSideZones**](SubscriberSubResourcesApi.md#bulkcreatesidezones) | **POST** /v1/sides/{sideId}/zones/bulk | Create multiple zones in a single transaction |
 | [**createSideContact**](SubscriberSubResourcesApi.md#createsidecontactoperation) | **POST** /v1/sides/{sideId}/contacts | Create a contact for a subscriber |
 | [**createSideDocument**](SubscriberSubResourcesApi.md#createsidedocument) | **POST** /v1/sides/{sideId}/documents | Upload a document for a subscriber |
@@ -22,6 +25,260 @@ All URIs are relative to *http://localhost*
 | [**updateSideUser**](SubscriberSubResourcesApi.md#updatesideuseroperation) | **PUT** /v1/sides/{sideId}/users/{id} | Update a user |
 | [**updateSideZone**](SubscriberSubResourcesApi.md#updatesidezoneoperation) | **PUT** /v1/sides/{sideId}/zones/{id} | Update a zone |
 
+
+
+## batchSaveSideContacts
+
+> SideSubResourceBatchResponse batchSaveSideContacts(sideId, sideContactBatchRequest, xCorrelationId, idempotencyKey)
+
+Save a subscriber\&#39;s contacts in one batch
+
+AR-97 grid edit mode: one all-or-nothing save of the panel. &#x60;rows&#x60; with &#x60;id: null&#x60; are created, rows with an id are patched (a field left out keeps its stored value, &#x60;null&#x60; clears it), &#x60;deletedIds&#x60; are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\&#39;s &#x60;errors&#x60; is keyed &#x60;rows[&lt;index&gt;].&lt;field&gt;&#x60; / &#x60;deletedIds[&lt;index&gt;]&#x60; (&#x60;params.cellCodes&#x60; gives each key\&#39;s error code); the first error decides status and &#x60;code&#x60;. At most 1000 rows and 1000 deleted ids. The order of &#x60;rows&#x60; is the call order: &#x60;rowNo&#x60; becomes 1..n in that order; stored contacts not listed keep their relative order after them. A caller without &#x60;sides:secrets&#x60; that sends &#x60;password: null&#x60; keeps the stored code (D76). Recorded in the audit trail as &#x60;sides:contacts-batch&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { BatchSaveSideContactsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SideContactBatchRequest
+    sideContactBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies BatchSaveSideContactsRequest;
+
+  try {
+    const data = await api.batchSaveSideContacts(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **sideContactBatchRequest** | [SideContactBatchRequest](SideContactBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideSubResourceBatchResponse**](SideSubResourceBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## batchSaveSideUsers
+
+> SideSubResourceBatchResponse batchSaveSideUsers(sideId, sideUserBatchRequest, xCorrelationId, idempotencyKey)
+
+Save a subscriber\&#39;s users in one batch
+
+AR-97 grid edit mode: one all-or-nothing save of the panel. &#x60;rows&#x60; with &#x60;id: null&#x60; are created, rows with an id are patched (a field left out keeps its stored value, &#x60;null&#x60; clears it), &#x60;deletedIds&#x60; are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\&#39;s &#x60;errors&#x60; is keyed &#x60;rows[&lt;index&gt;].&lt;field&gt;&#x60; / &#x60;deletedIds[&lt;index&gt;]&#x60; (&#x60;params.cellCodes&#x60; gives each key\&#39;s error code); the first error decides status and &#x60;code&#x60;. At most 1000 rows and 1000 deleted ids. &#x60;rows&#x60; may list only changed and new users. A &#x60;userNo&#x60; used twice in the final state is 409 SIDE_USER.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as &#x60;sides:users-batch&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { BatchSaveSideUsersRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SideUserBatchRequest
+    sideUserBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies BatchSaveSideUsersRequest;
+
+  try {
+    const data = await api.batchSaveSideUsers(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **sideUserBatchRequest** | [SideUserBatchRequest](SideUserBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideSubResourceBatchResponse**](SideSubResourceBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## batchSaveSideZones
+
+> SideSubResourceBatchResponse batchSaveSideZones(sideId, sideZoneBatchRequest, xCorrelationId, idempotencyKey)
+
+Save a subscriber\&#39;s zones in one batch
+
+AR-97 grid edit mode: one all-or-nothing save of the panel. &#x60;rows&#x60; with &#x60;id: null&#x60; are created, rows with an id are patched (a field left out keeps its stored value, &#x60;null&#x60; clears it), &#x60;deletedIds&#x60; are deleted as by the single DELETE. Everything is validated against the final state first (so two numbers can be swapped in one save); on any error nothing is written and the problem\&#39;s &#x60;errors&#x60; is keyed &#x60;rows[&lt;index&gt;].&lt;field&gt;&#x60; / &#x60;deletedIds[&lt;index&gt;]&#x60; (&#x60;params.cellCodes&#x60; gives each key\&#39;s error code); the first error decides status and &#x60;code&#x60;. At most 1000 rows and 1000 deleted ids. &#x60;rows&#x60; may list only changed and new zones. &#x60;zoneType&#x60; is 0..5. A &#x60;zoneNo&#x60; used twice in the final state is 409 SIDE_ZONE.DUPLICATE_NO, reported only for rows that set that number in this save. Recorded in the audit trail as &#x60;sides:zones-batch&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { BatchSaveSideZonesRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SideZoneBatchRequest
+    sideZoneBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies BatchSaveSideZonesRequest;
+
+  try {
+    const data = await api.batchSaveSideZones(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **sideZoneBatchRequest** | [SideZoneBatchRequest](SideZoneBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideSubResourceBatchResponse**](SideSubResourceBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## bulkCreateSideZones

@@ -501,6 +501,8 @@ docs/SideBatchUpdateChanges.md
 docs/SideBatchUpdateFailure.md
 docs/SideBatchUpdateRequest.md
 docs/SideBatchUpdateResponse.md
+docs/SideContactBatchRequest.md
+docs/SideContactBatchRow.md
 docs/SideContactItem.md
 docs/SideControlItem.md
 docs/SideDataIssueItem.md
@@ -545,8 +547,13 @@ docs/SideSignalTypeItem.md
 docs/SideSmsConfigItem.md
 docs/SideStatusReportRequest.md
 docs/SideStatusResponse.md
+docs/SideSubResourceBatchResponse.md
+docs/SideUserBatchRequest.md
+docs/SideUserBatchRow.md
 docs/SideUserItem.md
 docs/SideWriteResponse.md
+docs/SideZoneBatchRequest.md
+docs/SideZoneBatchRow.md
 docs/SideZoneItem.md
 docs/SidesApi.md
 docs/SignalBlockListItem.md
@@ -1133,6 +1140,8 @@ models/SideBatchUpdateChanges.ts
 models/SideBatchUpdateFailure.ts
 models/SideBatchUpdateRequest.ts
 models/SideBatchUpdateResponse.ts
+models/SideContactBatchRequest.ts
+models/SideContactBatchRow.ts
 models/SideContactItem.ts
 models/SideControlItem.ts
 models/SideDataIssueItem.ts
@@ -1177,8 +1186,13 @@ models/SideSignalTypeItem.ts
 models/SideSmsConfigItem.ts
 models/SideStatusReportRequest.ts
 models/SideStatusResponse.ts
+models/SideSubResourceBatchResponse.ts
+models/SideUserBatchRequest.ts
+models/SideUserBatchRow.ts
 models/SideUserItem.ts
 models/SideWriteResponse.ts
+models/SideZoneBatchRequest.ts
+models/SideZoneBatchRow.ts
 models/SideZoneItem.ts
 models/SignalBlockListItem.ts
 models/SignalBlockListItemPagedResult.ts
