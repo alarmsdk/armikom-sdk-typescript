@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**activateSide**](SubscribersApi.md#activatesideoperation) | **POST** /v1/sides/{sideId}/activate | Set a subscriber to active |
+| [**applySideEndDateBatch**](SubscribersApi.md#applysideenddatebatch) | **POST** /v1/sides/end-date-batch | Bulk change of subscription end dates |
 | [**approveSide**](SubscribersApi.md#approvesideoperation) | **POST** /v1/sides/{sideId}/approve | Approve a subscriber |
 | [**batchUpdateSides**](SubscribersApi.md#batchupdatesides) | **POST** /v1/sides/batch-update | Set the same field values on many subscribers at once |
 | [**changeSideNo**](SubscribersApi.md#changesidenooperation) | **POST** /v1/sides/{sideId}/change-side-no | Move a subscriber to a free number |
@@ -33,6 +34,7 @@ All URIs are relative to *http://localhost*
 | [**getSides**](SubscribersApi.md#getsides) | **GET** /v1/sides | List subscribers with filtering, sorting and pagination |
 | [**getUnapprovedSides**](SubscribersApi.md#getunapprovedsides) | **GET** /v1/sides/unapproved | List unapproved active subscribers |
 | [**listDeletedSides**](SubscribersApi.md#listdeletedsides) | **GET** /v1/sides/deleted | List deleted subscribers |
+| [**previewSideEndDateBatch**](SubscribersApi.md#previewsideenddatebatch) | **POST** /v1/sides/end-date-batch/preview | Preview a bulk change of subscription end dates |
 | [**restoreSide**](SubscribersApi.md#restoreside) | **POST** /v1/sides/{sideId}/restore | Restore a deleted subscriber |
 | [**sendSidePanelCommand**](SubscribersApi.md#sendsidepanelcommand) | **POST** /v1/sides/{sideId}/panel-command | Arm, home-arm or disarm the subscriber\&#39;s panel |
 | [**updateSide**](SubscribersApi.md#updatesideoperation) | **PUT** /v1/sides/{sideId} | Update an existing subscriber |
@@ -119,6 +121,86 @@ example().catch(console.error);
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## applySideEndDateBatch
+
+> SideEndDateBatchResponse applySideEndDateBatch(sideEndDateBatchRequest, xCorrelationId, idempotencyKey)
+
+Bulk change of subscription end dates
+
+Same computation as the preview, saved in one transaction. Only &#x60;EndDate&#x60; changes: no other field, no active/passive change, no notifications. At most 1000 subscribers per call. Recorded in the audit trail as &#x60;sides:end-date-batch&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { ApplySideEndDateBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideEndDateBatchRequest
+    sideEndDateBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies ApplySideEndDateBatchRequest;
+
+  try {
+    const data = await api.applySideEndDateBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideEndDateBatchRequest** | [SideEndDateBatchRequest](SideEndDateBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideEndDateBatchResponse**](SideEndDateBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -2516,6 +2598,86 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## previewSideEndDateBatch
+
+> SideEndDateBatchResponse previewSideEndDateBatch(sideEndDateBatchRequest, xCorrelationId, idempotencyKey)
+
+Preview a bulk change of subscription end dates
+
+Computes the new &#x60;EndDate&#x60; of each selected subscriber without saving. &#x60;mode&#x60; is &#x60;set&#x60; (writes &#x60;date&#x60;) or &#x60;extend&#x60; (adds &#x60;years&#x60; / &#x60;months&#x60; to the current end date, or to today when it is empty or already past). Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in &#x60;failures[]&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { PreviewSideEndDateBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideEndDateBatchRequest
+    sideEndDateBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies PreviewSideEndDateBatchRequest;
+
+  try {
+    const data = await api.previewSideEndDateBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideEndDateBatchRequest** | [SideEndDateBatchRequest](SideEndDateBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideEndDateBatchResponse**](SideEndDateBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

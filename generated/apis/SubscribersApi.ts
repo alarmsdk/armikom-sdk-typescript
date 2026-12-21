@@ -109,6 +109,16 @@ import {
     SideDocumentItemToJSON,
 } from '../models/SideDocumentItem';
 import {
+    type SideEndDateBatchRequest,
+    SideEndDateBatchRequestFromJSON,
+    SideEndDateBatchRequestToJSON,
+} from '../models/SideEndDateBatchRequest';
+import {
+    type SideEndDateBatchResponse,
+    SideEndDateBatchResponseFromJSON,
+    SideEndDateBatchResponseToJSON,
+} from '../models/SideEndDateBatchResponse';
+import {
     type SideHolidayItem,
     SideHolidayItemFromJSON,
     SideHolidayItemToJSON,
@@ -194,6 +204,12 @@ export interface SubscribersApiActivateSideOperationRequest {
     xCorrelationId?: string;
     idempotencyKey?: string;
     activateSideRequest?: ActivateSideRequest;
+}
+
+export interface SubscribersApiApplySideEndDateBatchRequest {
+    sideEndDateBatchRequest: SideEndDateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface SubscribersApiApproveSideOperationRequest {
@@ -422,6 +438,12 @@ export interface SubscribersApiListDeletedSidesRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscribersApiPreviewSideEndDateBatchRequest {
+    sideEndDateBatchRequest: SideEndDateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscribersApiRestoreSideRequest {
     sideId: string;
     xCorrelationId?: string;
@@ -509,6 +531,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async activateSide(requestParameters: SubscribersApiActivateSideOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideStatusResponse> {
         const response = await this.activateSideRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applySideEndDateBatch without sending the request
+     */
+    async applySideEndDateBatchRequestOpts(requestParameters: SubscribersApiApplySideEndDateBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideEndDateBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideEndDateBatchRequest',
+                'Required parameter "sideEndDateBatchRequest" was null or undefined when calling applySideEndDateBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/end-date-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideEndDateBatchRequestToJSON(requestParameters['sideEndDateBatchRequest']),
+        };
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. Only `EndDate` changes: no other field, no active/passive change, no notifications. At most 1000 subscribers per call. Recorded in the audit trail as `sides:end-date-batch`.
+     * Bulk change of subscription end dates
+     */
+    async applySideEndDateBatchRaw(requestParameters: SubscribersApiApplySideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideEndDateBatchResponse>> {
+        const requestOptions = await this.applySideEndDateBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideEndDateBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. Only `EndDate` changes: no other field, no active/passive change, no notifications. At most 1000 subscribers per call. Recorded in the audit trail as `sides:end-date-batch`.
+     * Bulk change of subscription end dates
+     */
+    async applySideEndDateBatch(requestParameters: SubscribersApiApplySideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
+        const response = await this.applySideEndDateBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2507,6 +2594,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async listDeletedSides(requestParameters: SubscribersApiListDeletedSidesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeletedSideListItemPagedResult> {
         const response = await this.listDeletedSidesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideEndDateBatch without sending the request
+     */
+    async previewSideEndDateBatchRequestOpts(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideEndDateBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideEndDateBatchRequest',
+                'Required parameter "sideEndDateBatchRequest" was null or undefined when calling previewSideEndDateBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/end-date-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideEndDateBatchRequestToJSON(requestParameters['sideEndDateBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes the new `EndDate` of each selected subscriber without saving. `mode` is `set` (writes `date`) or `extend` (adds `years` / `months` to the current end date, or to today when it is empty or already past). Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview a bulk change of subscription end dates
+     */
+    async previewSideEndDateBatchRaw(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideEndDateBatchResponse>> {
+        const requestOptions = await this.previewSideEndDateBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideEndDateBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes the new `EndDate` of each selected subscriber without saving. `mode` is `set` (writes `date`) or `extend` (adds `years` / `months` to the current end date, or to today when it is empty or already past). Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview a bulk change of subscription end dates
+     */
+    async previewSideEndDateBatch(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
+        const response = await this.previewSideEndDateBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
