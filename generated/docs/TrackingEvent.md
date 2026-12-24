@@ -17,6 +17,8 @@ Name | Type
 `endedAt` | Date
 `signalStatus` | string
 `notSentReason` | string
+`sentAt` | Date
+`late` | boolean
 `test` | boolean
 `assetName` | string
 `plate` | string
@@ -50,6 +52,8 @@ const example = {
   "endedAt": null,
   "signalStatus": null,
   "notSentReason": null,
+  "sentAt": null,
+  "late": null,
   "test": null,
   "assetName": null,
   "plate": null,

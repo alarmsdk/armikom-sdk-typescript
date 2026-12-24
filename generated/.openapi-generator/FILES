@@ -720,6 +720,7 @@ docs/TrackingHeatmapCell.md
 docs/TrackingHeatmapRequest.md
 docs/TrackingIdleReport.md
 docs/TrackingIdleReportRow.md
+docs/TrackingImpersonator.md
 docs/TrackingLivePosition.md
 docs/TrackingLivePositions.md
 docs/TrackingLocation.md
@@ -1444,6 +1445,7 @@ models/TrackingHeatmapCell.ts
 models/TrackingHeatmapRequest.ts
 models/TrackingIdleReport.ts
 models/TrackingIdleReportRow.ts
+models/TrackingImpersonator.ts
 models/TrackingLivePosition.ts
 models/TrackingLivePositions.ts
 models/TrackingLocation.ts

@@ -34,6 +34,13 @@ export interface TrackingCommand {
      */
     id?: string;
     /**
+     * The `Idempotency-Key` the command was sent with, also for a refused one. After a lost answer this is the only
+     * safe way to find out what became of it: an older command can have the same kind and reason.
+     * @type {string}
+     * @memberof TrackingCommand
+     */
+    idempotencyKey?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof TrackingCommand
@@ -81,7 +88,7 @@ export interface TrackingCommand {
      */
     refusedReason?: string | null;
     /**
-     * Technical answer of the device connection.
+     * Technical answer of the device connection. Only for an operator with `tracking:live`: a device can put anything into it.
      * @type {string}
      * @memberof TrackingCommand
      */
@@ -142,6 +149,7 @@ export function TrackingCommandFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'id': json['id'] == null ? undefined : json['id'],
+        'idempotencyKey': json['idempotencyKey'] === undefined ? undefined : json['idempotencyKey'] === null ? null : json['idempotencyKey'],
         'assetId': json['assetId'] == null ? undefined : json['assetId'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : json['kind'],
         'status': json['status'] === undefined ? undefined : json['status'] === null ? null : json['status'],
@@ -171,6 +179,7 @@ export function TrackingCommandToJSONTyped(value?: TrackingCommand | null, ignor
     return {
         
         'id': value['id'],
+        'idempotencyKey': value['idempotencyKey'],
         'assetId': value['assetId'],
         'kind': value['kind'],
         'status': value['status'],

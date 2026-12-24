@@ -10,6 +10,7 @@ Name | Type
 `id` | string
 `type` | string
 `name` | string
+`impersonator` | [TrackingImpersonator](TrackingImpersonator.md)
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "id": null,
   "type": null,
   "name": null,
+  "impersonator": null,
 } satisfies TrackingActor
 
 console.log(example)

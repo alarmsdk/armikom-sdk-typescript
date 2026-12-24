@@ -92,6 +92,18 @@ export interface TrackingEvent {
      */
     notSentReason?: string | null;
     /**
+     * When it was sent as a signal.
+     * @type {Date}
+     * @memberof TrackingEvent
+     */
+    sentAt?: Date | null;
+    /**
+     * It was sent more than five minutes after it happened, for example because the device had no reception. Say so in an alarm.
+     * @type {boolean}
+     * @memberof TrackingEvent
+     */
+    late?: boolean;
+    /**
      * It happened while the vehicle was in service mode.
      * @type {boolean}
      * @memberof TrackingEvent
@@ -210,6 +222,8 @@ export function TrackingEventFromJSONTyped(json: any, ignoreDiscriminator: boole
         'endedAt': json['endedAt'] === undefined ? undefined : json['endedAt'] === null ? null : (new Date(json['endedAt'])),
         'signalStatus': json['signalStatus'] === undefined ? undefined : json['signalStatus'] === null ? null : json['signalStatus'],
         'notSentReason': json['notSentReason'] === undefined ? undefined : json['notSentReason'] === null ? null : json['notSentReason'],
+        'sentAt': json['sentAt'] === undefined ? undefined : json['sentAt'] === null ? null : (new Date(json['sentAt'])),
+        'late': json['late'] == null ? undefined : json['late'],
         'test': json['test'] == null ? undefined : json['test'],
         'assetName': json['assetName'] === undefined ? undefined : json['assetName'] === null ? null : json['assetName'],
         'plate': json['plate'] === undefined ? undefined : json['plate'] === null ? null : json['plate'],
@@ -249,6 +263,8 @@ export function TrackingEventToJSONTyped(value?: TrackingEvent | null, ignoreDis
         'endedAt': value['endedAt'] == null ? value['endedAt'] : value['endedAt'].toISOString(),
         'signalStatus': value['signalStatus'],
         'notSentReason': value['notSentReason'],
+        'sentAt': value['sentAt'] == null ? value['sentAt'] : value['sentAt'].toISOString(),
+        'late': value['late'],
         'test': value['test'],
         'assetName': value['assetName'],
         'plate': value['plate'],

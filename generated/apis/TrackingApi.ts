@@ -3449,7 +3449,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. The connection shares the limit of GET /v1/stream (429 STREAM.TOO_MANY_CONNECTIONS) and ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
+     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
      * Live positions as Server-Sent Events
      */
     async getTrackingStreamRaw(requestParameters: TrackingApiGetTrackingStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingLivePositions>> {
@@ -3460,7 +3460,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. The connection shares the limit of GET /v1/stream (429 STREAM.TOO_MANY_CONNECTIONS) and ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
+     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
      * Live positions as Server-Sent Events
      */
     async getTrackingStream(requestParameters: TrackingApiGetTrackingStreamRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingLivePositions> {

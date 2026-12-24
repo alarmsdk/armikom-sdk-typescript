@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `id` | string
+`idempotencyKey` | string
 `assetId` | string
 `kind` | string
 `status` | string
@@ -30,6 +31,7 @@ import type { TrackingCommand } from ''
 // TODO: Update the object below with actual values
 const example = {
   "id": null,
+  "idempotencyKey": null,
   "assetId": null,
   "kind": null,
   "status": null,

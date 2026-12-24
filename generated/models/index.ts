@@ -595,6 +595,7 @@ export * from './TrackingHeatmapCell';
 export * from './TrackingHeatmapRequest';
 export * from './TrackingIdleReport';
 export * from './TrackingIdleReportRow';
+export * from './TrackingImpersonator';
 export * from './TrackingLivePosition';
 export * from './TrackingLivePositions';
 export * from './TrackingLocation';

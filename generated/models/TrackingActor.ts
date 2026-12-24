@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TrackingImpersonator } from './TrackingImpersonator';
+import {
+    TrackingImpersonatorFromJSON,
+    TrackingImpersonatorFromJSONTyped,
+    TrackingImpersonatorToJSON,
+    TrackingImpersonatorToJSONTyped,
+} from './TrackingImpersonator';
+
 /**
  * Who did something.
  * @export
@@ -37,6 +45,12 @@ export interface TrackingActor {
      * @memberof TrackingActor
      */
     name?: string | null;
+    /**
+     * 
+     * @type {TrackingImpersonator}
+     * @memberof TrackingActor
+     */
+    impersonator?: TrackingImpersonator;
 }
 
 /**
@@ -59,6 +73,7 @@ export function TrackingActorFromJSONTyped(json: any, ignoreDiscriminator: boole
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'impersonator': json['impersonator'] == null ? undefined : TrackingImpersonatorFromJSON(json['impersonator']),
     };
 }
 
@@ -76,6 +91,7 @@ export function TrackingActorToJSONTyped(value?: TrackingActor | null, ignoreDis
         'id': value['id'],
         'type': value['type'],
         'name': value['name'],
+        'impersonator': TrackingImpersonatorToJSON(value['impersonator']),
     };
 }
 

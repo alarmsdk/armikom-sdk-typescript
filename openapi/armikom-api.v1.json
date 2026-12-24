@@ -139272,7 +139272,7 @@
           "Tracking"
         ],
         "summary": "Live positions as Server-Sent Events",
-        "description": "Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. The connection shares the limit of GET /v1/stream (429 STREAM.TOO_MANY_CONNECTIONS) and ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.",
+        "description": "Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.",
         "operationId": "GetTrackingStream",
         "parameters": [
           {
@@ -168018,6 +168018,9 @@
           "name": {
             "type": "string",
             "nullable": true
+          },
+          "impersonator": {
+            "$ref": "#/components/schemas/TrackingImpersonator"
           }
         },
         "additionalProperties": false,
@@ -168802,6 +168805,11 @@
             "type": "string",
             "format": "uuid"
           },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "The `Idempotency-Key` the command was sent with, also for a refused one. After a lost answer this is the only\nsafe way to find out what became of it: an older command can have the same kind and reason.",
+            "nullable": true
+          },
           "assetId": {
             "type": "string",
             "format": "uuid"
@@ -168835,7 +168843,7 @@
           },
           "detail": {
             "type": "string",
-            "description": "Technical answer of the device connection.",
+            "description": "Technical answer of the device connection. Only for an operator with `tracking:live`: a device can put anything into it.",
             "nullable": true
           },
           "requestedBy": {
@@ -169356,6 +169364,16 @@
             "type": "string",
             "description": "`no_code`, `kind_off`, `cooldown`, `too_old`, `side_off`, `side_deleted`,\n            `service_mode`. More can be added.",
             "nullable": true
+          },
+          "sentAt": {
+            "type": "string",
+            "description": "When it was sent as a signal.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "late": {
+            "type": "boolean",
+            "description": "It was sent more than five minutes after it happened, for example because the device had no reception. Say so in an alarm."
           },
           "test": {
             "type": "boolean",
@@ -170353,6 +170371,21 @@
           }
         },
         "additionalProperties": false
+      },
+      "TrackingImpersonator": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An administrator who acted as somebody else."
       },
       "TrackingLivePosition": {
         "type": "object",
