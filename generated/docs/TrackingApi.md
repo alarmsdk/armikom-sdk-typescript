@@ -47,6 +47,8 @@ All URIs are relative to *http://localhost*
 | [**getTrackingTripsReport**](TrackingApi.md#gettrackingtripsreport) | **GET** /v1/tracking/reports/trips | Report: Trips |
 | [**getTrackingZonesReport**](TrackingApi.md#gettrackingzonesreport) | **GET** /v1/tracking/reports/zones | Report: Visits to zones |
 | [**importTrackingGeofences**](TrackingApi.md#importtrackinggeofences) | **POST** /v1/tracking/geofences/import | Create zones from a GeoJSON or KML file |
+| [**listTrackingAppUserChanges**](TrackingApi.md#listtrackingappuserchanges) | **GET** /v1/tracking/sides/{sideId}/app-users/{userId}/history | Who changed an app user\&#39;s rights, newest first |
+| [**listTrackingAppUsers**](TrackingApi.md#listtrackingappusers) | **GET** /v1/tracking/sides/{sideId}/app-users | App users of a subscriber and what they may do with its vehicles |
 | [**listTrackingAssetDrivers**](TrackingApi.md#listtrackingassetdrivers) | **GET** /v1/tracking/assets/{assetId}/drivers | Who drove a vehicle, newest first |
 | [**listTrackingAssets**](TrackingApi.md#listtrackingassets) | **GET** /v1/tracking/assets | Vehicles with their state, without coordinates |
 | [**listTrackingCommands**](TrackingApi.md#listtrackingcommands) | **GET** /v1/tracking/assets/{assetId}/commands | Commands of a vehicle, refused attempts included, newest first |
@@ -63,6 +65,7 @@ All URIs are relative to *http://localhost*
 | [**reverseTrackingAddress**](TrackingApi.md#reversetrackingaddress) | **POST** /v1/tracking/map/reverse | The address of a point |
 | [**searchTrackingAddress**](TrackingApi.md#searchtrackingaddress) | **POST** /v1/tracking/map/search | Search an address on our own address server |
 | [**sendTrackingCommand**](TrackingApi.md#sendtrackingcommand) | **POST** /v1/tracking/assets/{assetId}/commands | Stop or release a vehicle\&#39;s engine |
+| [**setTrackingAppUser**](TrackingApi.md#settrackingappuser) | **PUT** /v1/tracking/sides/{sideId}/app-users/{userId} | Give an app user the right to see, and to stop, a subscriber\&#39;s vehicles, or take it back |
 | [**setTrackingAssetDriver**](TrackingApi.md#settrackingassetdriver) | **PUT** /v1/tracking/assets/{assetId}/driver | Set or clear a vehicle\&#39;s current driver |
 | [**startTrackingServiceMode**](TrackingApi.md#starttrackingservicemode) | **PUT** /v1/tracking/assets/{assetId}/service-mode | Start a vehicle\&#39;s service mode, or change its end |
 | [**updateTrackingAsset**](TrackingApi.md#updatetrackingasset) | **PUT** /v1/tracking/assets/{assetId} | Replace a vehicle\&#39;s data |
@@ -3750,6 +3753,169 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## listTrackingAppUserChanges
+
+> TrackingAppUserChangePagedResult listTrackingAppUserChanges(sideId, userId, limit, cursor, xCorrelationId)
+
+Who changed an app user\&#39;s rights, newest first
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ListTrackingAppUserChangesRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    userId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number (optional)
+    limit: 56,
+    // string (optional)
+    cursor: cursor_example,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListTrackingAppUserChangesRequest;
+
+  try {
+    const data = await api.listTrackingAppUserChanges(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **userId** | `string` |  | [Defaults to `undefined`] |
+| **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingAppUserChangePagedResult**](TrackingAppUserChangePagedResult.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listTrackingAppUsers
+
+> Array&lt;TrackingAppUser&gt; listTrackingAppUsers(sideId, xCorrelationId)
+
+App users of a subscriber and what they may do with its vehicles
+
+Every app user linked to the subscriber. Both rights are off until an operator sets them.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ListTrackingAppUsersRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListTrackingAppUsersRequest;
+
+  try {
+    const data = await api.listTrackingAppUsers(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;TrackingAppUser&gt;**](TrackingAppUser.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listTrackingAssetDrivers
 
 > TrackingDriverAssignmentPagedResult listTrackingAssetDrivers(assetId, limit, cursor, xCorrelationId)
@@ -5169,6 +5335,91 @@ example().catch(console.error);
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **429** | Too Many Requests |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## setTrackingAppUser
+
+> TrackingAppUser setTrackingAppUser(sideId, userId, trackingAppUserRequest, xCorrelationId)
+
+Give an app user the right to see, and to stop, a subscriber\&#39;s vehicles, or take it back
+
+404 for a user who is not linked to the subscriber. A right ends with the link.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { SetTrackingAppUserRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    userId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // TrackingAppUserRequest
+    trackingAppUserRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies SetTrackingAppUserRequest;
+
+  try {
+    const data = await api.setTrackingAppUser(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **userId** | `string` |  | [Defaults to `undefined`] |
+| **trackingAppUserRequest** | [TrackingAppUserRequest](TrackingAppUserRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingAppUser**](TrackingAppUser.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

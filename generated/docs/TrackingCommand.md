@@ -13,12 +13,14 @@ Name | Type
 `_final` | boolean
 `reason` | string
 `refusedCode` | string
+`refusedReason` | string
 `detail` | string
 `requestedBy` | [TrackingActor](TrackingActor.md)
 `requestedAt` | Date
 `expiresAt` | Date
 `sentAt` | Date
 `completedAt` | Date
+`confirmedAt` | Date
 
 ## Example
 
@@ -34,12 +36,14 @@ const example = {
   "_final": null,
   "reason": null,
   "refusedCode": null,
+  "refusedReason": null,
   "detail": null,
   "requestedBy": null,
   "requestedAt": null,
   "expiresAt": null,
   "sentAt": null,
   "completedAt": null,
+  "confirmedAt": null,
 } satisfies TrackingCommand
 
 console.log(example)

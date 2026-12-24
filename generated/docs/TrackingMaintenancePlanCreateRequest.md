@@ -9,6 +9,9 @@ Name | Type
 ------------ | -------------
 `name` | string
 `intervalM` | number
+`intervalDays` | number
+`dueDate` | string
+`warnBeforeDays` | number
 `warnBeforeM` | number
 `lastServiceOdometerM` | number
 `note` | string
@@ -24,6 +27,9 @@ import type { TrackingMaintenancePlanCreateRequest } from ''
 const example = {
   "name": null,
   "intervalM": null,
+  "intervalDays": null,
+  "dueDate": null,
+  "warnBeforeDays": null,
   "warnBeforeM": null,
   "lastServiceOdometerM": null,
   "note": null,

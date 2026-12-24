@@ -54,13 +54,31 @@ export interface TrackingMaintenancePlan {
      * @type {number}
      * @memberof TrackingMaintenancePlan
      */
-    intervalM?: number;
+    intervalM?: number | null;
     /**
      * 
      * @type {number}
      * @memberof TrackingMaintenancePlan
      */
-    warnBeforeM?: number;
+    warnBeforeM?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof TrackingMaintenancePlan
+     */
+    intervalDays?: number | null;
+    /**
+     * `yyyy-MM-dd`.
+     * @type {string}
+     * @memberof TrackingMaintenancePlan
+     */
+    dueDate?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof TrackingMaintenancePlan
+     */
+    warnBeforeDays?: number | null;
     /**
      * 
      * @type {number}
@@ -98,17 +116,29 @@ export interface TrackingMaintenancePlan {
      */
     currentOdometerM?: number | null;
     /**
-     * 
+     * Null for a plan by date only.
      * @type {number}
      * @memberof TrackingMaintenancePlan
      */
-    dueAtOdometerM?: number;
+    dueAtOdometerM?: number | null;
     /**
      * Negative when overdue.
      * @type {number}
      * @memberof TrackingMaintenancePlan
      */
     remainingM?: number | null;
+    /**
+     * Negative when overdue.
+     * @type {number}
+     * @memberof TrackingMaintenancePlan
+     */
+    remainingDays?: number | null;
+    /**
+     * `distance` or `date`: what makes the plan due, or due soon.
+     * @type {string}
+     * @memberof TrackingMaintenancePlan
+     */
+    dueBy?: string | null;
     /**
      * 
      * @type {Date}
@@ -145,16 +175,21 @@ export function TrackingMaintenancePlanFromJSONTyped(json: any, ignoreDiscrimina
         'assetName': json['assetName'] === undefined ? undefined : json['assetName'] === null ? null : json['assetName'],
         'plate': json['plate'] === undefined ? undefined : json['plate'] === null ? null : json['plate'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'intervalM': json['intervalM'] == null ? undefined : json['intervalM'],
-        'warnBeforeM': json['warnBeforeM'] == null ? undefined : json['warnBeforeM'],
+        'intervalM': json['intervalM'] === undefined ? undefined : json['intervalM'] === null ? null : json['intervalM'],
+        'warnBeforeM': json['warnBeforeM'] === undefined ? undefined : json['warnBeforeM'] === null ? null : json['warnBeforeM'],
+        'intervalDays': json['intervalDays'] === undefined ? undefined : json['intervalDays'] === null ? null : json['intervalDays'],
+        'dueDate': json['dueDate'] === undefined ? undefined : json['dueDate'] === null ? null : json['dueDate'],
+        'warnBeforeDays': json['warnBeforeDays'] === undefined ? undefined : json['warnBeforeDays'] === null ? null : json['warnBeforeDays'],
         'lastServiceOdometerM': json['lastServiceOdometerM'] === undefined ? undefined : json['lastServiceOdometerM'] === null ? null : json['lastServiceOdometerM'],
         'lastServiceAt': json['lastServiceAt'] === undefined ? undefined : json['lastServiceAt'] === null ? null : (new Date(json['lastServiceAt'])),
         'note': json['note'] === undefined ? undefined : json['note'] === null ? null : json['note'],
         'active': json['active'] == null ? undefined : json['active'],
         'status': json['status'] === undefined ? undefined : json['status'] === null ? null : json['status'],
         'currentOdometerM': json['currentOdometerM'] === undefined ? undefined : json['currentOdometerM'] === null ? null : json['currentOdometerM'],
-        'dueAtOdometerM': json['dueAtOdometerM'] == null ? undefined : json['dueAtOdometerM'],
+        'dueAtOdometerM': json['dueAtOdometerM'] === undefined ? undefined : json['dueAtOdometerM'] === null ? null : json['dueAtOdometerM'],
         'remainingM': json['remainingM'] === undefined ? undefined : json['remainingM'] === null ? null : json['remainingM'],
+        'remainingDays': json['remainingDays'] === undefined ? undefined : json['remainingDays'] === null ? null : json['remainingDays'],
+        'dueBy': json['dueBy'] === undefined ? undefined : json['dueBy'] === null ? null : json['dueBy'],
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
         'updatedAt': json['updatedAt'] == null ? undefined : (new Date(json['updatedAt'])),
     };
@@ -178,6 +213,9 @@ export function TrackingMaintenancePlanToJSONTyped(value?: TrackingMaintenancePl
         'name': value['name'],
         'intervalM': value['intervalM'],
         'warnBeforeM': value['warnBeforeM'],
+        'intervalDays': value['intervalDays'],
+        'dueDate': value['dueDate'],
+        'warnBeforeDays': value['warnBeforeDays'],
         'lastServiceOdometerM': value['lastServiceOdometerM'],
         'lastServiceAt': value['lastServiceAt'] == null ? value['lastServiceAt'] : value['lastServiceAt'].toISOString(),
         'note': value['note'],
@@ -186,6 +224,8 @@ export function TrackingMaintenancePlanToJSONTyped(value?: TrackingMaintenancePl
         'currentOdometerM': value['currentOdometerM'],
         'dueAtOdometerM': value['dueAtOdometerM'],
         'remainingM': value['remainingM'],
+        'remainingDays': value['remainingDays'],
+        'dueBy': value['dueBy'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
     };

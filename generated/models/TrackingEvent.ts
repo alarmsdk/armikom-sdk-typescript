@@ -86,7 +86,7 @@ export interface TrackingEvent {
     signalStatus?: string | null;
     /**
      * `no_code`, `kind_off`, `cooldown`, `too_old`, `side_off`, `side_deleted`,
-     *             `service_mode` or `no_receiver`. More can be added.
+     *             `service_mode`. More can be added.
      * @type {string}
      * @memberof TrackingEvent
      */

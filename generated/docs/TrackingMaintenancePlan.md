@@ -13,6 +13,9 @@ Name | Type
 `name` | string
 `intervalM` | number
 `warnBeforeM` | number
+`intervalDays` | number
+`dueDate` | string
+`warnBeforeDays` | number
 `lastServiceOdometerM` | number
 `lastServiceAt` | Date
 `note` | string
@@ -21,6 +24,8 @@ Name | Type
 `currentOdometerM` | number
 `dueAtOdometerM` | number
 `remainingM` | number
+`remainingDays` | number
+`dueBy` | string
 `createdAt` | Date
 `updatedAt` | Date
 
@@ -38,6 +43,9 @@ const example = {
   "name": null,
   "intervalM": null,
   "warnBeforeM": null,
+  "intervalDays": null,
+  "dueDate": null,
+  "warnBeforeDays": null,
   "lastServiceOdometerM": null,
   "lastServiceAt": null,
   "note": null,
@@ -46,6 +54,8 @@ const example = {
   "currentOdometerM": null,
   "dueAtOdometerM": null,
   "remainingM": null,
+  "remainingDays": null,
+  "dueBy": null,
   "createdAt": null,
   "updatedAt": null,
 } satisfies TrackingMaintenancePlan

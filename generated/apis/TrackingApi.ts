@@ -34,6 +34,21 @@ import {
     TrackingAddressesToJSON,
 } from '../models/TrackingAddresses';
 import {
+    type TrackingAppUser,
+    TrackingAppUserFromJSON,
+    TrackingAppUserToJSON,
+} from '../models/TrackingAppUser';
+import {
+    type TrackingAppUserChangePagedResult,
+    TrackingAppUserChangePagedResultFromJSON,
+    TrackingAppUserChangePagedResultToJSON,
+} from '../models/TrackingAppUserChangePagedResult';
+import {
+    type TrackingAppUserRequest,
+    TrackingAppUserRequestFromJSON,
+    TrackingAppUserRequestToJSON,
+} from '../models/TrackingAppUserRequest';
+import {
     type TrackingAsset,
     TrackingAssetFromJSON,
     TrackingAssetToJSON,
@@ -660,6 +675,19 @@ export interface TrackingApiImportTrackingGeofencesRequest {
     idempotencyKey?: string;
 }
 
+export interface TrackingApiListTrackingAppUserChangesRequest {
+    sideId: string;
+    userId: string;
+    limit?: number;
+    cursor?: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiListTrackingAppUsersRequest {
+    sideId: string;
+    xCorrelationId?: string;
+}
+
 export interface TrackingApiListTrackingAssetDriversRequest {
     assetId: string;
     limit?: number;
@@ -795,6 +823,13 @@ export interface TrackingApiSendTrackingCommandRequest {
     assetId: string;
     idempotencyKey: string;
     trackingCommandRequest: TrackingCommandRequest;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiSetTrackingAppUserRequest {
+    sideId: string;
+    userId: string;
+    trackingAppUserRequest: TrackingAppUserRequest;
     xCorrelationId?: string;
 }
 
@@ -3756,6 +3791,138 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for listTrackingAppUserChanges without sending the request
+     */
+    async listTrackingAppUserChangesRequestOpts(requestParameters: TrackingApiListTrackingAppUserChangesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling listTrackingAppUserChanges().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling listTrackingAppUserChanges().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/sides/{sideId}/app-users/{userId}/history`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Who changed an app user\'s rights, newest first
+     */
+    async listTrackingAppUserChangesRaw(requestParameters: TrackingApiListTrackingAppUserChangesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAppUserChangePagedResult>> {
+        const requestOptions = await this.listTrackingAppUserChangesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingAppUserChangePagedResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Who changed an app user\'s rights, newest first
+     */
+    async listTrackingAppUserChanges(requestParameters: TrackingApiListTrackingAppUserChangesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAppUserChangePagedResult> {
+        const response = await this.listTrackingAppUserChangesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listTrackingAppUsers without sending the request
+     */
+    async listTrackingAppUsersRequestOpts(requestParameters: TrackingApiListTrackingAppUsersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling listTrackingAppUsers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/sides/{sideId}/app-users`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Every app user linked to the subscriber. Both rights are off until an operator sets them.
+     * App users of a subscriber and what they may do with its vehicles
+     */
+    async listTrackingAppUsersRaw(requestParameters: TrackingApiListTrackingAppUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<TrackingAppUser>>> {
+        const requestOptions = await this.listTrackingAppUsersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(TrackingAppUserFromJSON));
+    }
+
+    /**
+     * Every app user linked to the subscriber. Both rights are off until an operator sets them.
+     * App users of a subscriber and what they may do with its vehicles
+     */
+    async listTrackingAppUsers(requestParameters: TrackingApiListTrackingAppUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<TrackingAppUser>> {
+        const response = await this.listTrackingAppUsersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listTrackingAssetDrivers without sending the request
      */
     async listTrackingAssetDriversRequestOpts(requestParameters: TrackingApiListTrackingAssetDriversRequest): Promise<runtime.RequestOpts> {
@@ -4903,6 +5070,83 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async sendTrackingCommand(requestParameters: TrackingApiSendTrackingCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingCommand> {
         const response = await this.sendTrackingCommandRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setTrackingAppUser without sending the request
+     */
+    async setTrackingAppUserRequestOpts(requestParameters: TrackingApiSetTrackingAppUserRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling setTrackingAppUser().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling setTrackingAppUser().'
+            );
+        }
+
+        if (requestParameters['trackingAppUserRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingAppUserRequest',
+                'Required parameter "trackingAppUserRequest" was null or undefined when calling setTrackingAppUser().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/sides/{sideId}/app-users/{userId}`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingAppUserRequestToJSON(requestParameters['trackingAppUserRequest']),
+        };
+    }
+
+    /**
+     * 404 for a user who is not linked to the subscriber. A right ends with the link.
+     * Give an app user the right to see, and to stop, a subscriber\'s vehicles, or take it back
+     */
+    async setTrackingAppUserRaw(requestParameters: TrackingApiSetTrackingAppUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAppUser>> {
+        const requestOptions = await this.setTrackingAppUserRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingAppUserFromJSON(jsonValue));
+    }
+
+    /**
+     * 404 for a user who is not linked to the subscriber. A right ends with the link.
+     * Give an app user the right to see, and to stop, a subscriber\'s vehicles, or take it back
+     */
+    async setTrackingAppUser(requestParameters: TrackingApiSetTrackingAppUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAppUser> {
+        const response = await this.setTrackingAppUserRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -1,7 +1,7 @@
 
 # TrackingMaintenancePlanUpdateRequest
 
-Body of `PUT /v1/tracking/maintenance-plans/{planId}`. Every field is replaced.
+Body of `PUT /v1/tracking/maintenance-plans/{planId}`. Every field is replaced. Due by distance (Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.IntervalM), by date (Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.IntervalDays or Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.DueDate), or by whichever comes first; at least one of the three is needed.
 
 ## Properties
 
@@ -9,6 +9,9 @@ Name | Type
 ------------ | -------------
 `name` | string
 `intervalM` | number
+`intervalDays` | number
+`dueDate` | string
+`warnBeforeDays` | number
 `warnBeforeM` | number
 `lastServiceOdometerM` | number
 `note` | string
@@ -23,6 +26,9 @@ import type { TrackingMaintenancePlanUpdateRequest } from ''
 const example = {
   "name": null,
   "intervalM": null,
+  "intervalDays": null,
+  "dueDate": null,
+  "warnBeforeDays": null,
   "warnBeforeM": null,
   "lastServiceOdometerM": null,
   "note": null,

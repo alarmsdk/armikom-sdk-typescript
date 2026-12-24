@@ -44,14 +44,20 @@ export interface TrackingEngineStopCapability {
      */
     assetEnabled?: boolean;
     /**
+     * The caller has the right: `tracking:command`, or for an app user the grant of an operator.
+     * @type {boolean}
+     * @memberof TrackingEngineStopCapability
+     */
+    userEnabled?: boolean;
+    /**
      * The vehicle has a device that can carry out a command. When false, do not offer the button.
      * @type {boolean}
      * @memberof TrackingEngineStopCapability
      */
     supported?: boolean;
     /**
-     * Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `no_device`, `no_contact`, `protocol`, `udp` or
-     * `traccar_not_configured`. More can be added.
+     * Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `no_device`, `no_contact`, `protocol`, `udp`,
+     * `traccar_not_configured` or `traccar_unavailable`. More can be added.
      * @type {string}
      * @memberof TrackingEngineStopCapability
      */
@@ -79,6 +85,7 @@ export function TrackingEngineStopCapabilityFromJSONTyped(json: any, ignoreDiscr
         'installationEnabled': json['installationEnabled'] == null ? undefined : json['installationEnabled'],
         'sideEnabled': json['sideEnabled'] == null ? undefined : json['sideEnabled'],
         'assetEnabled': json['assetEnabled'] == null ? undefined : json['assetEnabled'],
+        'userEnabled': json['userEnabled'] == null ? undefined : json['userEnabled'],
         'supported': json['supported'] == null ? undefined : json['supported'],
         'unsupportedReason': json['unsupportedReason'] === undefined ? undefined : json['unsupportedReason'] === null ? null : json['unsupportedReason'],
     };
@@ -99,6 +106,7 @@ export function TrackingEngineStopCapabilityToJSONTyped(value?: TrackingEngineSt
         'installationEnabled': value['installationEnabled'],
         'sideEnabled': value['sideEnabled'],
         'assetEnabled': value['assetEnabled'],
+        'userEnabled': value['userEnabled'],
         'supported': value['supported'],
         'unsupportedReason': value['unsupportedReason'],
     };

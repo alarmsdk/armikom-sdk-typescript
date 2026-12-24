@@ -666,6 +666,10 @@ docs/TrackingAddressReverseRequest.md
 docs/TrackingAddressSearchRequest.md
 docs/TrackingAddresses.md
 docs/TrackingApi.md
+docs/TrackingAppUser.md
+docs/TrackingAppUserChange.md
+docs/TrackingAppUserChangePagedResult.md
+docs/TrackingAppUserRequest.md
 docs/TrackingAsset.md
 docs/TrackingAssetCreateRequest.md
 docs/TrackingAssetDevice.md
@@ -1386,6 +1390,10 @@ models/TrackingAddress.ts
 models/TrackingAddressReverseRequest.ts
 models/TrackingAddressSearchRequest.ts
 models/TrackingAddresses.ts
+models/TrackingAppUser.ts
+models/TrackingAppUserChange.ts
+models/TrackingAppUserChangePagedResult.ts
+models/TrackingAppUserRequest.ts
 models/TrackingAsset.ts
 models/TrackingAssetCreateRequest.ts
 models/TrackingAssetDevice.ts

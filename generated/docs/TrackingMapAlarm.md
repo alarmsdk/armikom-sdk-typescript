@@ -15,6 +15,9 @@ Name | Type
 `eventDate` | Date
 `signalName` | string
 `priority` | number
+`frontColor` | string
+`backColor` | string
+`isVehicle` | boolean
 `assetId` | string
 `trackingEventId` | string
 `lat` | number
@@ -35,6 +38,9 @@ const example = {
   "eventDate": null,
   "signalName": null,
   "priority": null,
+  "frontColor": null,
+  "backColor": null,
+  "isVehicle": null,
   "assetId": null,
   "trackingEventId": null,
   "lat": null,

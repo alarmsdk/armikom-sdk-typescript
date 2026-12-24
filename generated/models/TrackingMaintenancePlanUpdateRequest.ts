@@ -14,7 +14,9 @@
 
 import { mapValues } from '../runtime';
 /**
- * Body of `PUT /v1/tracking/maintenance-plans/{planId}`. Every field is replaced.
+ * Body of `PUT /v1/tracking/maintenance-plans/{planId}`. Every field is replaced. Due by distance
+ * (Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.IntervalM), by date (Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.IntervalDays or Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.DueDate), or by whichever comes
+ * first; at least one of the three is needed.
  * @export
  * @interface TrackingMaintenancePlanUpdateRequest
  */
@@ -30,7 +32,26 @@ export interface TrackingMaintenancePlanUpdateRequest {
      * @type {number}
      * @memberof TrackingMaintenancePlanUpdateRequest
      */
-    intervalM?: number;
+    intervalM?: number | null;
+    /**
+     * Days between two services, 1 to 3,650.
+     * @type {number}
+     * @memberof TrackingMaintenancePlanUpdateRequest
+     */
+    intervalDays?: number | null;
+    /**
+     * The next due day, `yyyy-MM-dd`, for example of an inspection. Without it the day follows from the last service
+     * and Armikom.Api.Contracts.Tracking.TrackingMaintenancePlanUpdateRequest.IntervalDays.
+     * @type {string}
+     * @memberof TrackingMaintenancePlanUpdateRequest
+     */
+    dueDate?: string | null;
+    /**
+     * The plan is `due_soon` this many days before it is due, 0 to 365. Default 14.
+     * @type {number}
+     * @memberof TrackingMaintenancePlanUpdateRequest
+     */
+    warnBeforeDays?: number | null;
     /**
      * The plan is `due_soon` this many metres before it is due. Default 500,000.
      * @type {number}
@@ -75,7 +96,10 @@ export function TrackingMaintenancePlanUpdateRequestFromJSONTyped(json: any, ign
     return {
         
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'intervalM': json['intervalM'] == null ? undefined : json['intervalM'],
+        'intervalM': json['intervalM'] === undefined ? undefined : json['intervalM'] === null ? null : json['intervalM'],
+        'intervalDays': json['intervalDays'] === undefined ? undefined : json['intervalDays'] === null ? null : json['intervalDays'],
+        'dueDate': json['dueDate'] === undefined ? undefined : json['dueDate'] === null ? null : json['dueDate'],
+        'warnBeforeDays': json['warnBeforeDays'] === undefined ? undefined : json['warnBeforeDays'] === null ? null : json['warnBeforeDays'],
         'warnBeforeM': json['warnBeforeM'] === undefined ? undefined : json['warnBeforeM'] === null ? null : json['warnBeforeM'],
         'lastServiceOdometerM': json['lastServiceOdometerM'] === undefined ? undefined : json['lastServiceOdometerM'] === null ? null : json['lastServiceOdometerM'],
         'note': json['note'] === undefined ? undefined : json['note'] === null ? null : json['note'],
@@ -96,6 +120,9 @@ export function TrackingMaintenancePlanUpdateRequestToJSONTyped(value?: Tracking
         
         'name': value['name'],
         'intervalM': value['intervalM'],
+        'intervalDays': value['intervalDays'],
+        'dueDate': value['dueDate'],
+        'warnBeforeDays': value['warnBeforeDays'],
         'warnBeforeM': value['warnBeforeM'],
         'lastServiceOdometerM': value['lastServiceOdometerM'],
         'note': value['note'],

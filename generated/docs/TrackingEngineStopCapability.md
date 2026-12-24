@@ -11,6 +11,7 @@ Name | Type
 `installationEnabled` | boolean
 `sideEnabled` | boolean
 `assetEnabled` | boolean
+`userEnabled` | boolean
 `supported` | boolean
 `unsupportedReason` | string
 
@@ -25,6 +26,7 @@ const example = {
   "installationEnabled": null,
   "sideEnabled": null,
   "assetEnabled": null,
+  "userEnabled": null,
   "supported": null,
   "unsupportedReason": null,
 } satisfies TrackingEngineStopCapability

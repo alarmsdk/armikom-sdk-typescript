@@ -46,7 +46,8 @@ export interface TrackingCommand {
      */
     kind?: string | null;
     /**
-     * `requested`, `sent` (handed to the device connection), `acked` (the device confirmed),
+     * `requested`, `sent` (handed to the device connection), `acked` (a reply came that says
+     *             it worked; show it as "acknowledged", not as "stopped", because a reply does not prove who sent it),
      *             `failed`, `expired` or `refused`. `sent` with Armikom.Api.Contracts.Tracking.TrackingCommand.Final true means the device
      *             never answered: the result is unknown and the engine may have stopped, so never show it as failed.
      *             `expired`: most likely never delivered, but not certainly, so do not show it as surely not carried out.
@@ -72,6 +73,13 @@ export interface TrackingCommand {
      * @memberof TrackingCommand
      */
     refusedCode?: string | null;
+    /**
+     * The word that says more about Armikom.Api.Contracts.Tracking.TrackingCommand.RefusedCode, the same as `params.reason` or `params.level` of
+     * the refusal, for example `speed`, `ignition_on`, `stored_records` or `side`. Null when there is none.
+     * @type {string}
+     * @memberof TrackingCommand
+     */
+    refusedReason?: string | null;
     /**
      * Technical answer of the device connection.
      * @type {string}
@@ -108,6 +116,12 @@ export interface TrackingCommand {
      * @memberof TrackingCommand
      */
     completedAt?: Date | null;
+    /**
+     * The device's own data showed the result. Only then, or when the vehicle's state says so, is the engine stopped.
+     * @type {Date}
+     * @memberof TrackingCommand
+     */
+    confirmedAt?: Date | null;
 }
 
 /**
@@ -134,12 +148,14 @@ export function TrackingCommandFromJSONTyped(json: any, ignoreDiscriminator: boo
         '_final': json['final'] == null ? undefined : json['final'],
         'reason': json['reason'] === undefined ? undefined : json['reason'] === null ? null : json['reason'],
         'refusedCode': json['refusedCode'] === undefined ? undefined : json['refusedCode'] === null ? null : json['refusedCode'],
+        'refusedReason': json['refusedReason'] === undefined ? undefined : json['refusedReason'] === null ? null : json['refusedReason'],
         'detail': json['detail'] === undefined ? undefined : json['detail'] === null ? null : json['detail'],
         'requestedBy': json['requestedBy'] == null ? undefined : TrackingActorFromJSON(json['requestedBy']),
         'requestedAt': json['requestedAt'] == null ? undefined : (new Date(json['requestedAt'])),
         'expiresAt': json['expiresAt'] == null ? undefined : (new Date(json['expiresAt'])),
         'sentAt': json['sentAt'] === undefined ? undefined : json['sentAt'] === null ? null : (new Date(json['sentAt'])),
         'completedAt': json['completedAt'] === undefined ? undefined : json['completedAt'] === null ? null : (new Date(json['completedAt'])),
+        'confirmedAt': json['confirmedAt'] === undefined ? undefined : json['confirmedAt'] === null ? null : (new Date(json['confirmedAt'])),
     };
 }
 
@@ -161,12 +177,14 @@ export function TrackingCommandToJSONTyped(value?: TrackingCommand | null, ignor
         'final': value['_final'],
         'reason': value['reason'],
         'refusedCode': value['refusedCode'],
+        'refusedReason': value['refusedReason'],
         'detail': value['detail'],
         'requestedBy': TrackingActorToJSON(value['requestedBy']),
         'requestedAt': value['requestedAt'] == null ? value['requestedAt'] : value['requestedAt'].toISOString(),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : value['expiresAt'].toISOString(),
         'sentAt': value['sentAt'] == null ? value['sentAt'] : value['sentAt'].toISOString(),
         'completedAt': value['completedAt'] == null ? value['completedAt'] : value['completedAt'].toISOString(),
+        'confirmedAt': value['confirmedAt'] == null ? value['confirmedAt'] : value['confirmedAt'].toISOString(),
     };
 }
 

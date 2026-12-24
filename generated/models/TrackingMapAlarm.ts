@@ -68,6 +68,25 @@ export interface TrackingMapAlarm {
      */
     priority?: number | null;
     /**
+     * Colours of the signal type as in `GET /v1/alarm-events`.
+     * @type {string}
+     * @memberof TrackingMapAlarm
+     */
+    frontColor?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof TrackingMapAlarm
+     */
+    backColor?: string | null;
+    /**
+     * The alarm came from a vehicle. Known from the signal itself, so it holds without the tracking service: with a
+     * null Armikom.Api.Contracts.Tracking.TrackingMapAlarm.AssetId it means that nobody could say which vehicle, not that there is none.
+     * @type {boolean}
+     * @memberof TrackingMapAlarm
+     */
+    isVehicle?: boolean;
+    /**
      * For an alarm of a vehicle: which one. Left out when the caller has no `tracking:read`, and when the
      * tracking service does not answer.
      * @type {string}
@@ -119,6 +138,9 @@ export function TrackingMapAlarmFromJSONTyped(json: any, ignoreDiscriminator: bo
         'eventDate': json['eventDate'] === undefined ? undefined : json['eventDate'] === null ? null : (new Date(json['eventDate'])),
         'signalName': json['signalName'] === undefined ? undefined : json['signalName'] === null ? null : json['signalName'],
         'priority': json['priority'] === undefined ? undefined : json['priority'] === null ? null : json['priority'],
+        'frontColor': json['frontColor'] === undefined ? undefined : json['frontColor'] === null ? null : json['frontColor'],
+        'backColor': json['backColor'] === undefined ? undefined : json['backColor'] === null ? null : json['backColor'],
+        'isVehicle': json['isVehicle'] == null ? undefined : json['isVehicle'],
         'assetId': json['assetId'] === undefined ? undefined : json['assetId'] === null ? null : json['assetId'],
         'trackingEventId': json['trackingEventId'] === undefined ? undefined : json['trackingEventId'] === null ? null : json['trackingEventId'],
         'lat': json['lat'] === undefined ? undefined : json['lat'] === null ? null : json['lat'],
@@ -145,6 +167,9 @@ export function TrackingMapAlarmToJSONTyped(value?: TrackingMapAlarm | null, ign
         'eventDate': value['eventDate'] == null ? value['eventDate'] : value['eventDate'].toISOString(),
         'signalName': value['signalName'],
         'priority': value['priority'],
+        'frontColor': value['frontColor'],
+        'backColor': value['backColor'],
+        'isVehicle': value['isVehicle'],
         'assetId': value['assetId'],
         'trackingEventId': value['trackingEventId'],
         'lat': value['lat'],
