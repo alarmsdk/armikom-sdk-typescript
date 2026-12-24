@@ -21,6 +21,7 @@ Name | Type
 `readOnlyFields` | Array&lt;string&gt;
 `customerScope` | [Array&lt;OperatorCustomerAssignment&gt;](OperatorCustomerAssignment.md)
 `remoteArmEnabled` | boolean
+`vehicleTrackingEnabled` | boolean
 `canImpersonate` | boolean
 `impersonatedBy` | [ImpersonatorInfo](ImpersonatorInfo.md)
 
@@ -46,6 +47,7 @@ const example = {
   "readOnlyFields": null,
   "customerScope": null,
   "remoteArmEnabled": null,
+  "vehicleTrackingEnabled": null,
   "canImpersonate": null,
   "impersonatedBy": null,
 } satisfies UserInfoResponse

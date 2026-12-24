@@ -1,0 +1,65 @@
+
+# TrackingAssetCreateRequest
+
+Body of `POST /v1/tracking/assets`.
+
+## Properties
+
+Name | Type
+------------ | -------------
+`kind` | string
+`number` | number
+`name` | string
+`plate` | string
+`make` | string
+`model` | string
+`year` | number
+`color` | string
+`note` | string
+`deviceId` | string
+`speedLimitKmh` | number
+`fuelTankL` | number
+`engineStopEnabled` | boolean
+`patrol` | boolean
+`odometerM` | number
+`sideId` | string
+
+## Example
+
+```typescript
+import type { TrackingAssetCreateRequest } from ''
+
+// TODO: Update the object below with actual values
+const example = {
+  "kind": null,
+  "number": null,
+  "name": null,
+  "plate": null,
+  "make": null,
+  "model": null,
+  "year": null,
+  "color": null,
+  "note": null,
+  "deviceId": null,
+  "speedLimitKmh": null,
+  "fuelTankL": null,
+  "engineStopEnabled": null,
+  "patrol": null,
+  "odometerM": null,
+  "sideId": null,
+} satisfies TrackingAssetCreateRequest
+
+console.log(example)
+
+// Convert the instance to a JSON string
+const exampleJSON: string = JSON.stringify(example)
+console.log(exampleJSON)
+
+// Parse the JSON string back to an object
+const exampleParsed = JSON.parse(exampleJSON) as TrackingAssetCreateRequest
+console.log(exampleParsed)
+```
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
