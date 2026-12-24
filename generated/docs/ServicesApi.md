@@ -8,7 +8,7 @@ All URIs are relative to *http://localhost*
 | [**completeService**](ServicesApi.md#completeservice) | **POST** /v1/services/{id}/complete | Complete a field service — raises ASF + completion notifications |
 | [**createService**](ServicesApi.md#createservice) | **POST** /v1/sides/{sideId}/services | Create a field service record — raises ASS signal + notifications |
 | [**getServiceById**](ServicesApi.md#getservicebyid) | **GET** /v1/services/{id} | Get a field service record by ID |
-| [**listServices**](ServicesApi.md#listservices) | **GET** /v1/services | List field service records (capped; check hasMore) |
+| [**listServices**](ServicesApi.md#listservices) | **GET** /v1/services | List field service records with cursor/offset pagination |
 | [**listServicesForSide**](ServicesApi.md#listservicesforside) | **GET** /v1/sides/{sideId}/services | List field service records for a subscriber |
 | [**submitServiceFeedback**](ServicesApi.md#submitservicefeedback) | **POST** /v1/services/{id}/feedback | Submit customer feedback for a completed service (mobile only) |
 | [**updateService**](ServicesApi.md#updateservice) | **PATCH** /v1/services/{id} | Update field service fields (status transitions use dedicated endpoints) |
@@ -335,9 +335,11 @@ example().catch(console.error);
 
 ## listServices
 
-> SideServiceListEnvelope listServices(sideId, status, isActive, dealerId, from, to, limit, xCorrelationId)
+> SideServiceListEnvelope listServices(sideId, status, isActive, dealerId, from, to, limit, cursor, offset, xCorrelationId)
 
-List field service records (capped; check hasMore)
+List field service records with cursor/offset pagination
+
+Newest first (record date, then id). Pages like &#x60;/v1/sides&#x60;: pass the returned &#x60;cursor&#x60; to get the next page until &#x60;hasMore&#x60; is false (or use &#x60;offset&#x60;). &#x60;limit&#x60; defaults to 200, max 500. &#x60;totalCount&#x60; counts every row matching the filter in the caller\&#39;s scope. Dealers see only services on their own subscribers.
 
 ### Example
 
@@ -371,6 +373,10 @@ async function example() {
     to: 2013-10-20T19:20:30+01:00,
     // number (optional)
     limit: 56,
+    // string (optional)
+    cursor: cursor_example,
+    // number (optional)
+    offset: 56,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies ListServicesRequest;
@@ -399,6 +405,8 @@ example().catch(console.error);
 | **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
 | **to** | `Date` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **offset** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type

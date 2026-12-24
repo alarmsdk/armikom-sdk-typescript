@@ -97,7 +97,10 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 583 -> 584: test e-mail through a centre's saved mail settings — SendMonitoringCenterTestMail (D109, 359 paths, api-v1.105).
   // 584 -> 586: bulk subscription end date — PreviewSideEndDateBatch, ApplySideEndDateBatch (AR-98, api-v1.108).
   // 586 -> 589: grid batch save for subscriber contacts/users/zones — BatchSaveSideContacts, BatchSaveSideUsers, BatchSaveSideZones (AR-97, 364 paths, api-v1.110).
-  assert.equal(ids.size, 589, 'operation count moved off the pinned contract');
+  // 589 -> 651: the single-API branch (dealer app, customer app v2, native panel control, D111-D114: 33) and the
+  //   Armikom Panel (D117: 29, 417 paths). Branch feat/armikom-panel, NOT a frozen tag yet: the contract CI's pin
+  //   check stays red until Armikom.Api freezes api-v1.N and this repo is re-pinned to it.
+  assert.equal(ids.size, 651, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }

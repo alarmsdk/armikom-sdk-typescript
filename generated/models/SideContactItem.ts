@@ -56,7 +56,8 @@ export interface SideContactItem {
      */
     phone3?: string | null;
     /**
-     * The contact's verbal code. Null unless the caller holds `sides:secrets` (D76).
+     * The contact's verbal code. Null unless the caller holds `sides:secrets` (D76) or, for a
+     * mobile user on its own subscriber, `sides:contact-codes` (D113).
      * @type {string}
      * @memberof SideContactItem
      */

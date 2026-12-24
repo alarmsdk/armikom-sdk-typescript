@@ -6,6 +6,7 @@ All URIs are relative to *http://localhost*
 |------------- | ------------- | -------------|
 | [**createServicePhoto**](ServicePhotosApi.md#createservicephoto) | **POST** /v1/services/{id}/photos | Upload a photo/document for a service record — content type is detected by magic bytes |
 | [**deleteServicePhoto**](ServicePhotosApi.md#deleteservicephoto) | **DELETE** /v1/service-photos/{photoId} | Delete a service photo/document and its binary data |
+| [**getServicePhotoContentForService**](ServicePhotosApi.md#getservicephotocontentforservice) | **GET** /v1/services/{id}/photos/{photoId}/content | Download one photo/document of a service record |
 | [**listServicePhotos**](ServicePhotosApi.md#listservicephotos) | **GET** /v1/services/{id}/photos | List photo/document metadata for a service record (never returns binary data) |
 | [**replaceServicePhotoContent**](ServicePhotosApi.md#replaceservicephotocontent) | **PUT** /v1/service-photos/{photoId}/content | Replace the content of a service photo/document — content type is detected by magic bytes |
 
@@ -169,6 +170,89 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getServicePhotoContentForService
+
+> getServicePhotoContentForService(id, photoId, download, xCorrelationId)
+
+Download one photo/document of a service record
+
+The bytes of a photo listed by GET /v1/services/{id}/photos, for anyone who may read the service (a mobile user: its linked subscribers\&#39; services). Images and PDF are served inline, anything else as application/octet-stream; &#x60;?download&#x3D;true&#x60; forces an attachment.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ServicePhotosApi,
+} from '';
+import type { GetServicePhotoContentForServiceRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ServicePhotosApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    photoId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // boolean (optional)
+    download: true,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetServicePhotoContentForServiceRequest;
+
+  try {
+    const data = await api.getServicePhotoContentForService(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **photoId** | `string` |  | [Defaults to `undefined`] |
+| **download** | `boolean` |  | [Optional] [Defaults to `false`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |

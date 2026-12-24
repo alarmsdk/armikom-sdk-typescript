@@ -323,7 +323,7 @@ example().catch(console.error);
 
 List customers with filtering, sorting and pagination
 
-Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-name,sideCount&#x60;).
+Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-name,sideCount&#x60;). A dealer (or the service key with &#x60;X-Dealer-Id&#x60;) sees only customers of its own subscribers, and &#x60;sideCount&#x60; counts only those subscribers (D111).
 
 ### Example
 

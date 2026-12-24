@@ -61,6 +61,32 @@ export interface LoginRequest {
      * @memberof LoginRequest
      */
     platform?: string | null;
+    /**
+     * D111, `type=dealer` only: the dealer to sign in for, when the technician serves several
+     * (`DealerTechnicalPerson`). Must be one of the technician's dealers, else 403
+     * `AUTH.DEALER_NOT_LINKED`. Omitted: the primary dealer (`TechnicalPerson.Dealer`).
+     * @type {string}
+     * @memberof LoginRequest
+     */
+    dealerId?: string | null;
+    /**
+     * D112, mobile only: stored on the device row (`MobileUserDevice`).
+     * @type {string}
+     * @memberof LoginRequest
+     */
+    deviceType?: string | null;
+    /**
+     * D112, mobile only.
+     * @type {string}
+     * @memberof LoginRequest
+     */
+    osVersion?: string | null;
+    /**
+     * D112, mobile only.
+     * @type {string}
+     * @memberof LoginRequest
+     */
+    appVersion?: string | null;
 }
 
 /**
@@ -87,6 +113,10 @@ export function LoginRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'fcmToken': json['fcmToken'] === undefined ? undefined : json['fcmToken'] === null ? null : json['fcmToken'],
         'deviceName': json['deviceName'] === undefined ? undefined : json['deviceName'] === null ? null : json['deviceName'],
         'platform': json['platform'] === undefined ? undefined : json['platform'] === null ? null : json['platform'],
+        'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
+        'deviceType': json['deviceType'] === undefined ? undefined : json['deviceType'] === null ? null : json['deviceType'],
+        'osVersion': json['osVersion'] === undefined ? undefined : json['osVersion'] === null ? null : json['osVersion'],
+        'appVersion': json['appVersion'] === undefined ? undefined : json['appVersion'] === null ? null : json['appVersion'],
     };
 }
 
@@ -108,6 +138,10 @@ export function LoginRequestToJSONTyped(value?: LoginRequest | null, ignoreDiscr
         'fcmToken': value['fcmToken'],
         'deviceName': value['deviceName'],
         'platform': value['platform'],
+        'dealerId': value['dealerId'],
+        'deviceType': value['deviceType'],
+        'osVersion': value['osVersion'],
+        'appVersion': value['appVersion'],
     };
 }
 

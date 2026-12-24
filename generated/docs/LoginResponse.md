@@ -11,6 +11,8 @@ Name | Type
 `expiresAt` | Date
 `shiftRestricted` | boolean
 `user` | [UserInfo](UserInfo.md)
+`firebaseToken` | string
+`firebase` | [MobileFirebaseConfig](MobileFirebaseConfig.md)
 
 ## Example
 
@@ -24,6 +26,8 @@ const example = {
   "expiresAt": null,
   "shiftRestricted": null,
   "user": null,
+  "firebaseToken": null,
+  "firebase": null,
 } satisfies LoginResponse
 
 console.log(example)

@@ -79,6 +79,14 @@ export interface DealerStatisticsResponse {
      * @memberof DealerStatisticsResponse
      */
     communicationRestoredSides?: number;
+    /**
+     * D111: active subscribers with no signal for 7 days or never (`Side.LastSignalDate`) —
+     * dealer-web's "no signal" card. Armikom.Api.Contracts.Statistics.DealerStatisticsResponse.NoSignalSides counts subscribers that raised the
+     * NTS (no-signal timeout) event in the last 7 days. Drill-down: `by-status?type=no-recent-signal`.
+     * @type {number}
+     * @memberof DealerStatisticsResponse
+     */
+    noRecentSignalSides?: number;
 }
 
 /**
@@ -108,6 +116,7 @@ export function DealerStatisticsResponseFromJSONTyped(json: any, ignoreDiscrimin
         'noSignalSides': json['noSignalSides'] == null ? undefined : json['noSignalSides'],
         'communicationLostSides': json['communicationLostSides'] == null ? undefined : json['communicationLostSides'],
         'communicationRestoredSides': json['communicationRestoredSides'] == null ? undefined : json['communicationRestoredSides'],
+        'noRecentSignalSides': json['noRecentSignalSides'] == null ? undefined : json['noRecentSignalSides'],
     };
 }
 
@@ -132,6 +141,7 @@ export function DealerStatisticsResponseToJSONTyped(value?: DealerStatisticsResp
         'noSignalSides': value['noSignalSides'],
         'communicationLostSides': value['communicationLostSides'],
         'communicationRestoredSides': value['communicationRestoredSides'],
+        'noRecentSignalSides': value['noRecentSignalSides'],
     };
 }
 

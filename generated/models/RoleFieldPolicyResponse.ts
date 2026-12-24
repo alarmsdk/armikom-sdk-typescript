@@ -49,6 +49,13 @@ export interface RoleFieldPolicyResponse {
      * @memberof RoleFieldPolicyResponse
      */
     updatedBy?: string | null;
+    /**
+     * True when nothing is saved for this role and the lists show the built-in default
+     * (today only the mobile virtual role has one, D113). Saving replaces the default.
+     * @type {boolean}
+     * @memberof RoleFieldPolicyResponse
+     */
+    isDefault?: boolean;
 }
 
 /**
@@ -73,6 +80,7 @@ export function RoleFieldPolicyResponseFromJSONTyped(json: any, ignoreDiscrimina
         'readOnly': json['readOnly'] === undefined ? undefined : json['readOnly'] === null ? null : json['readOnly'],
         'updatedAt': json['updatedAt'] === undefined ? undefined : json['updatedAt'] === null ? null : (new Date(json['updatedAt'])),
         'updatedBy': json['updatedBy'] === undefined ? undefined : json['updatedBy'] === null ? null : json['updatedBy'],
+        'isDefault': json['isDefault'] == null ? undefined : json['isDefault'],
     };
 }
 
@@ -92,6 +100,7 @@ export function RoleFieldPolicyResponseToJSONTyped(value?: RoleFieldPolicyRespon
         'readOnly': value['readOnly'],
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
         'updatedBy': value['updatedBy'],
+        'isDefault': value['isDefault'],
     };
 }
 

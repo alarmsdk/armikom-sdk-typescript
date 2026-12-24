@@ -49,6 +49,24 @@ export interface SideInvoiceItem {
      * @memberof SideInvoiceItem
      */
     paid?: boolean;
+    /**
+     * The agreement the invoice belongs to (D113: the mobile app's payment list shows it).
+     * @type {Date}
+     * @memberof SideInvoiceItem
+     */
+    agreementStartDate?: Date | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof SideInvoiceItem
+     */
+    agreementEndDate?: Date | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof SideInvoiceItem
+     */
+    agreementAmount?: number | null;
 }
 
 /**
@@ -73,6 +91,9 @@ export function SideInvoiceItemFromJSONTyped(json: any, ignoreDiscriminator: boo
         'date': json['date'] === undefined ? undefined : json['date'] === null ? null : (new Date(json['date'])),
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
         'paid': json['paid'] == null ? undefined : json['paid'],
+        'agreementStartDate': json['agreementStartDate'] === undefined ? undefined : json['agreementStartDate'] === null ? null : (new Date(json['agreementStartDate'])),
+        'agreementEndDate': json['agreementEndDate'] === undefined ? undefined : json['agreementEndDate'] === null ? null : (new Date(json['agreementEndDate'])),
+        'agreementAmount': json['agreementAmount'] === undefined ? undefined : json['agreementAmount'] === null ? null : json['agreementAmount'],
     };
 }
 
@@ -92,6 +113,9 @@ export function SideInvoiceItemToJSONTyped(value?: SideInvoiceItem | null, ignor
         'date': value['date'] == null ? value['date'] : value['date'].toISOString(),
         'amount': value['amount'],
         'paid': value['paid'],
+        'agreementStartDate': value['agreementStartDate'] == null ? value['agreementStartDate'] : value['agreementStartDate'].toISOString(),
+        'agreementEndDate': value['agreementEndDate'] == null ? value['agreementEndDate'] : value['agreementEndDate'].toISOString(),
+        'agreementAmount': value['agreementAmount'],
     };
 }
 

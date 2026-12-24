@@ -16,6 +16,7 @@ Name | Type
 `noSignalSides` | number
 `communicationLostSides` | number
 `communicationRestoredSides` | number
+`noRecentSignalSides` | number
 
 ## Example
 
@@ -34,6 +35,7 @@ const example = {
   "noSignalSides": null,
   "communicationLostSides": null,
   "communicationRestoredSides": null,
+  "noRecentSignalSides": null,
 } satisfies DealerStatisticsResponse
 
 console.log(example)

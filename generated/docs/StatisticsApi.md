@@ -89,7 +89,7 @@ example().catch(console.error);
 
 Drill-down list of dealer subscribers by status category
 
-Returns a list of subscriber details filtered by status type. Valid types: no-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
+Returns a list of subscriber details filtered by status type. Valid types: no-signal, no-recent-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
 
 ### Example
 
@@ -166,7 +166,7 @@ example().catch(console.error);
 
 Statistics for the authenticated dealer\&#39;s subscribers
 
-Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, and communication lost/restored side counts. Dealer ID is derived from the token (R4).
+Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, active sides silent for 7 days (&#x60;noRecentSignalSides&#x60;, D111), and communication lost/restored side counts. Dealer ID is derived from the token (R4).
 
 ### Example
 

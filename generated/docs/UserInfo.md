@@ -13,6 +13,10 @@ Name | Type
 `dealerId` | string
 `extension` | string
 `scopes` | Array&lt;string&gt;
+`email` | string
+`dealerName` | string
+`dealers` | [Array&lt;DealerOption&gt;](DealerOption.md)
+`canManageSides` | boolean
 
 ## Example
 
@@ -28,6 +32,10 @@ const example = {
   "dealerId": null,
   "extension": null,
   "scopes": null,
+  "email": null,
+  "dealerName": null,
+  "dealers": null,
+  "canManageSides": null,
 } satisfies UserInfo
 
 console.log(example)

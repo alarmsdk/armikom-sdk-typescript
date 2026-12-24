@@ -84,6 +84,21 @@ export interface UserInfoResponse {
      */
     dealerName?: string | null;
     /**
+     * D111, dealers only: the technician's e-mail (the sign-in name).
+     * @type {string}
+     * @memberof UserInfoResponse
+     */
+    email?: string | null;
+    /**
+     * D111, dealers only: the dealer's monitoring centre lets dealers add, edit and delete
+     * subscribers (centre option `dealer.sideManagement`; missing or unreadable = true).
+     * When false every subscriber write answers 403 `DEALER.SIDE_MANAGEMENT_DISABLED`.
+     * Null for other principals.
+     * @type {boolean}
+     * @memberof UserInfoResponse
+     */
+    canManageSides?: boolean | null;
+    /**
      * 
      * @type {string}
      * @memberof UserInfoResponse
@@ -148,6 +163,18 @@ export interface UserInfoResponse {
      * @memberof UserInfoResponse
      */
     impersonatedBy?: ImpersonatorInfo;
+    /**
+     * D112, mobile only: the `MobileUser` id (same as Armikom.Api.Contracts.Auth.UserInfoResponse.Id); null for everyone else.
+     * @type {string}
+     * @memberof UserInfoResponse
+     */
+    mobileUserId?: string | null;
+    /**
+     * D112, mobile only: the phone number the user signs in with; null for everyone else.
+     * @type {string}
+     * @memberof UserInfoResponse
+     */
+    phone?: string | null;
 }
 
 /**
@@ -174,6 +201,8 @@ export function UserInfoResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
         'monitoringCenterName': json['monitoringCenterName'] === undefined ? undefined : json['monitoringCenterName'] === null ? null : json['monitoringCenterName'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
         'dealerName': json['dealerName'] === undefined ? undefined : json['dealerName'] === null ? null : json['dealerName'],
+        'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
+        'canManageSides': json['canManageSides'] === undefined ? undefined : json['canManageSides'] === null ? null : json['canManageSides'],
         'extension': json['extension'] === undefined ? undefined : json['extension'] === null ? null : json['extension'],
         'scopes': json['scopes'] === undefined ? undefined : json['scopes'] === null ? null : json['scopes'],
         'allowedAlarmCategories': json['allowedAlarmCategories'] === undefined ? undefined : json['allowedAlarmCategories'] === null ? null : ((json['allowedAlarmCategories'] as Array<any>).map(AlarmCategoryAssignmentFromJSON)),
@@ -184,6 +213,8 @@ export function UserInfoResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
         'remoteArmEnabled': json['remoteArmEnabled'] == null ? undefined : json['remoteArmEnabled'],
         'canImpersonate': json['canImpersonate'] == null ? undefined : json['canImpersonate'],
         'impersonatedBy': json['impersonatedBy'] == null ? undefined : ImpersonatorInfoFromJSON(json['impersonatedBy']),
+        'mobileUserId': json['mobileUserId'] === undefined ? undefined : json['mobileUserId'] === null ? null : json['mobileUserId'],
+        'phone': json['phone'] === undefined ? undefined : json['phone'] === null ? null : json['phone'],
     };
 }
 
@@ -205,6 +236,8 @@ export function UserInfoResponseToJSONTyped(value?: UserInfoResponse | null, ign
         'monitoringCenterName': value['monitoringCenterName'],
         'dealerId': value['dealerId'],
         'dealerName': value['dealerName'],
+        'email': value['email'],
+        'canManageSides': value['canManageSides'],
         'extension': value['extension'],
         'scopes': value['scopes'],
         'allowedAlarmCategories': value['allowedAlarmCategories'] == null ? undefined : ((value['allowedAlarmCategories'] as Array<any>).map(AlarmCategoryAssignmentToJSON)),
@@ -215,6 +248,8 @@ export function UserInfoResponseToJSONTyped(value?: UserInfoResponse | null, ign
         'remoteArmEnabled': value['remoteArmEnabled'],
         'canImpersonate': value['canImpersonate'],
         'impersonatedBy': ImpersonatorInfoToJSON(value['impersonatedBy']),
+        'mobileUserId': value['mobileUserId'],
+        'phone': value['phone'],
     };
 }
 

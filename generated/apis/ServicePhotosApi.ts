@@ -38,6 +38,13 @@ export interface ServicePhotosApiDeleteServicePhotoRequest {
     xCorrelationId?: string;
 }
 
+export interface ServicePhotosApiGetServicePhotoContentForServiceRequest {
+    id: string;
+    photoId: string;
+    download?: boolean;
+    xCorrelationId?: string;
+}
+
 export interface ServicePhotosApiListServicePhotosRequest {
     id: string;
     xCorrelationId?: string;
@@ -209,6 +216,76 @@ export class ServicePhotosApi extends runtime.BaseAPI {
      */
     async deleteServicePhoto(requestParameters: ServicePhotosApiDeleteServicePhotoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteServicePhotoRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for getServicePhotoContentForService without sending the request
+     */
+    async getServicePhotoContentForServiceRequestOpts(requestParameters: ServicePhotosApiGetServicePhotoContentForServiceRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getServicePhotoContentForService().'
+            );
+        }
+
+        if (requestParameters['photoId'] == null) {
+            throw new runtime.RequiredError(
+                'photoId',
+                'Required parameter "photoId" was null or undefined when calling getServicePhotoContentForService().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['download'] != null) {
+            queryParameters['download'] = requestParameters['download'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/services/{id}/photos/{photoId}/content`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{photoId}', encodeURIComponent(String(requestParameters['photoId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The bytes of a photo listed by GET /v1/services/{id}/photos, for anyone who may read the service (a mobile user: its linked subscribers\' services). Images and PDF are served inline, anything else as application/octet-stream; `?download=true` forces an attachment.
+     * Download one photo/document of a service record
+     */
+    async getServicePhotoContentForServiceRaw(requestParameters: ServicePhotosApiGetServicePhotoContentForServiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.getServicePhotoContentForServiceRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * The bytes of a photo listed by GET /v1/services/{id}/photos, for anyone who may read the service (a mobile user: its linked subscribers\' services). Images and PDF are served inline, anything else as application/octet-stream; `?download=true` forces an attachment.
+     * Download one photo/document of a service record
+     */
+    async getServicePhotoContentForService(requestParameters: ServicePhotosApiGetServicePhotoContentForServiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.getServicePhotoContentForServiceRaw(requestParameters, initOverrides);
     }
 
     /**

@@ -385,7 +385,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via `sort` parameter (e.g. `-name,sideCount`).
+     * Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via `sort` parameter (e.g. `-name,sideCount`). A dealer (or the service key with `X-Dealer-Id`) sees only customers of its own subscribers, and `sideCount` counts only those subscribers (D111).
      * List customers with filtering, sorting and pagination
      */
     async listCustomersRaw(requestParameters: CustomersApiListCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomerListItemPagedResult>> {
@@ -396,7 +396,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via `sort` parameter (e.g. `-name,sideCount`).
+     * Returns a paginated list of customers. Default sort is by name ascending. Supports multi-field sort via `sort` parameter (e.g. `-name,sideCount`). A dealer (or the service key with `X-Dealer-Id`) sees only customers of its own subscribers, and `sideCount` counts only those subscribers (D111).
      * List customers with filtering, sorting and pagination
      */
     async listCustomers(requestParameters: CustomersApiListCustomersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomerListItemPagedResult> {

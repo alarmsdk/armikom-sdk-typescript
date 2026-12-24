@@ -26,6 +26,13 @@ export interface NextSideNoResponse {
      */
     sideNo?: number;
     /**
+     * D111: where the number came from — `dealer-pool` (a dealer token with unused reserved
+     * numbers) or `range` (the centre's next free number).
+     * @type {string}
+     * @memberof NextSideNoResponse
+     */
+    source?: string | null;
+    /**
      * 
      * @type {Array<string>}
      * @memberof NextSideNoResponse
@@ -51,6 +58,7 @@ export function NextSideNoResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'sideNo': json['sideNo'] == null ? undefined : json['sideNo'],
+        'source': json['source'] === undefined ? undefined : json['source'] === null ? null : json['source'],
         'sideEffects': json['sideEffects'] === undefined ? undefined : json['sideEffects'] === null ? null : json['sideEffects'],
     };
 }
@@ -67,6 +75,7 @@ export function NextSideNoResponseToJSONTyped(value?: NextSideNoResponse | null,
     return {
         
         'sideNo': value['sideNo'],
+        'source': value['source'],
         'sideEffects': value['sideEffects'],
     };
 }

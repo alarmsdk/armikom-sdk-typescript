@@ -432,11 +432,11 @@ example().catch(console.error);
 
 ## getLiveSignals
 
-> Array&lt;LiveSignalItem&gt; getLiveSignals(xCorrelationId)
+> Array&lt;LiveSignalItem&gt; getLiveSignals(minutesBack, sideId, xCorrelationId)
 
 Get the most recent live signals
 
-Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description.
+Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description. &#x60;minutesBack&#x60; (1–1440) keeps only signals of the last N minutes; &#x60;sideId&#x60; only one subscriber\&#39;s (a subscriber the caller cannot see returns an empty list). A dealer token sees only its own subscribers.
 
 ### Example
 
@@ -456,6 +456,10 @@ async function example() {
   const api = new SignalEventsApi(config);
 
   const body = {
+    // number (optional)
+    minutesBack: 56,
+    // string (optional)
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies GetLiveSignalsRequest;
@@ -477,6 +481,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **minutesBack** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **sideId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type

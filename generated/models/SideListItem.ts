@@ -241,6 +241,55 @@ export interface SideListItem {
      * @memberof SideListItem
      */
     lastSignalDate?: Date | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideListItem
+     */
+    sideTypeId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideListItem
+     */
+    cityId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SideListItem
+     */
+    districtId?: string | null;
+    /**
+     * Last arm state reported by the panel (stored on the subscriber, not a live panel query).
+     * @type {string}
+     * @memberof SideListItem
+     */
+    armType?: string | null;
+    /**
+     * Remote-management module (`EGPRSModule` as a number), or null when the subscriber has none.
+     * @type {number}
+     * @memberof SideListItem
+     */
+    gprsModule?: number | null;
+    /**
+     * True when Armikom.Api.Contracts.Sides.SideListItem.GprsModule is set: the app offers remote control only then.
+     * @type {boolean}
+     * @memberof SideListItem
+     */
+    isGprsEnabled?: boolean;
+    /**
+     * The subscriber's document id (`Side.DocumentId`).
+     * @type {string}
+     * @memberof SideListItem
+     */
+    documentId?: string | null;
+    /**
+     * "Brand - Model", or whichever of the two is set. Follows the `side.modelId` policy
+     * (a model names its brand); hide both brand and model to hide it from a role.
+     * @type {string}
+     * @memberof SideListItem
+     */
+    device?: string | null;
 }
 
 /**
@@ -297,6 +346,14 @@ export function SideListItemFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'endDate': json['endDate'] === undefined ? undefined : json['endDate'] === null ? null : (new Date(json['endDate'])),
         'passiveDate': json['passiveDate'] === undefined ? undefined : json['passiveDate'] === null ? null : (new Date(json['passiveDate'])),
         'lastSignalDate': json['lastSignalDate'] === undefined ? undefined : json['lastSignalDate'] === null ? null : (new Date(json['lastSignalDate'])),
+        'sideTypeId': json['sideTypeId'] === undefined ? undefined : json['sideTypeId'] === null ? null : json['sideTypeId'],
+        'cityId': json['cityId'] === undefined ? undefined : json['cityId'] === null ? null : json['cityId'],
+        'districtId': json['districtId'] === undefined ? undefined : json['districtId'] === null ? null : json['districtId'],
+        'armType': json['armType'] === undefined ? undefined : json['armType'] === null ? null : json['armType'],
+        'gprsModule': json['gprsModule'] === undefined ? undefined : json['gprsModule'] === null ? null : json['gprsModule'],
+        'isGprsEnabled': json['isGprsEnabled'] == null ? undefined : json['isGprsEnabled'],
+        'documentId': json['documentId'] === undefined ? undefined : json['documentId'] === null ? null : json['documentId'],
+        'device': json['device'] === undefined ? undefined : json['device'] === null ? null : json['device'],
     };
 }
 
@@ -348,6 +405,14 @@ export function SideListItemToJSONTyped(value?: SideListItem | null, ignoreDiscr
         'endDate': value['endDate'] == null ? value['endDate'] : value['endDate'].toISOString(),
         'passiveDate': value['passiveDate'] == null ? value['passiveDate'] : value['passiveDate'].toISOString(),
         'lastSignalDate': value['lastSignalDate'] == null ? value['lastSignalDate'] : value['lastSignalDate'].toISOString(),
+        'sideTypeId': value['sideTypeId'],
+        'cityId': value['cityId'],
+        'districtId': value['districtId'],
+        'armType': value['armType'],
+        'gprsModule': value['gprsModule'],
+        'isGprsEnabled': value['isGprsEnabled'],
+        'documentId': value['documentId'],
+        'device': value['device'],
     };
 }
 

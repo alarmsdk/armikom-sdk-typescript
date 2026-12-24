@@ -92,6 +92,8 @@ export interface ServicesApiListServicesRequest {
     from?: Date;
     to?: Date;
     limit?: number;
+    cursor?: string;
+    offset?: number;
     xCorrelationId?: string;
 }
 
@@ -412,6 +414,14 @@ export class ServicesApi extends runtime.BaseAPI {
             queryParameters['limit'] = requestParameters['limit'];
         }
 
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['xCorrelationId'] != null) {
@@ -438,7 +448,8 @@ export class ServicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List field service records (capped; check hasMore)
+     * Newest first (record date, then id). Pages like `/v1/sides`: pass the returned `cursor` to get the next page until `hasMore` is false (or use `offset`). `limit` defaults to 200, max 500. `totalCount` counts every row matching the filter in the caller\'s scope. Dealers see only services on their own subscribers.
+     * List field service records with cursor/offset pagination
      */
     async listServicesRaw(requestParameters: ServicesApiListServicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideServiceListEnvelope>> {
         const requestOptions = await this.listServicesRequestOpts(requestParameters);
@@ -448,7 +459,8 @@ export class ServicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List field service records (capped; check hasMore)
+     * Newest first (record date, then id). Pages like `/v1/sides`: pass the returned `cursor` to get the next page until `hasMore` is false (or use `offset`). `limit` defaults to 200, max 500. `totalCount` counts every row matching the filter in the caller\'s scope. Dealers see only services on their own subscribers.
+     * List field service records with cursor/offset pagination
      */
     async listServices(requestParameters: ServicesApiListServicesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideServiceListEnvelope> {
         const response = await this.listServicesRaw(requestParameters, initOverrides);

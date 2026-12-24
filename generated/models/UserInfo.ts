@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { DealerOption } from './DealerOption';
+import {
+    DealerOptionFromJSON,
+    DealerOptionFromJSONTyped,
+    DealerOptionToJSON,
+    DealerOptionToJSONTyped,
+} from './DealerOption';
+
 /**
  * 
  * @export
@@ -61,6 +69,32 @@ export interface UserInfo {
      * @memberof UserInfo
      */
     scopes?: Array<string> | null;
+    /**
+     * D111, dealers only: the technician's e-mail (the sign-in name).
+     * @type {string}
+     * @memberof UserInfo
+     */
+    email?: string | null;
+    /**
+     * D111, dealers only: name of the dealer this session acts for.
+     * @type {string}
+     * @memberof UserInfo
+     */
+    dealerName?: string | null;
+    /**
+     * D111, dealers only: every dealer the technician serves, across monitoring centres. More than
+     * one means the app offers a dealer picker (`POST /v1/auth/switch-dealer`). Null for others.
+     * @type {Array<DealerOption>}
+     * @memberof UserInfo
+     */
+    dealers?: Array<DealerOption> | null;
+    /**
+     * D111, dealers only: the dealer's monitoring centre lets dealers add, edit and delete
+     * subscribers (centre option `dealer.sideManagement`). Null for others.
+     * @type {boolean}
+     * @memberof UserInfo
+     */
+    canManageSides?: boolean | null;
 }
 
 /**
@@ -87,6 +121,10 @@ export function UserInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
         'extension': json['extension'] === undefined ? undefined : json['extension'] === null ? null : json['extension'],
         'scopes': json['scopes'] === undefined ? undefined : json['scopes'] === null ? null : json['scopes'],
+        'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
+        'dealerName': json['dealerName'] === undefined ? undefined : json['dealerName'] === null ? null : json['dealerName'],
+        'dealers': json['dealers'] === undefined ? undefined : json['dealers'] === null ? null : ((json['dealers'] as Array<any>).map(DealerOptionFromJSON)),
+        'canManageSides': json['canManageSides'] === undefined ? undefined : json['canManageSides'] === null ? null : json['canManageSides'],
     };
 }
 
@@ -108,6 +146,10 @@ export function UserInfoToJSONTyped(value?: UserInfo | null, ignoreDiscriminator
         'dealerId': value['dealerId'],
         'extension': value['extension'],
         'scopes': value['scopes'],
+        'email': value['email'],
+        'dealerName': value['dealerName'],
+        'dealers': value['dealers'] == null ? undefined : ((value['dealers'] as Array<any>).map(DealerOptionToJSON)),
+        'canManageSides': value['canManageSides'],
     };
 }
 

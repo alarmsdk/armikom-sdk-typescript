@@ -39,6 +39,19 @@ export interface SideServiceListEnvelope {
      * @memberof SideServiceListEnvelope
      */
     hasMore?: boolean;
+    /**
+     * Rows matching the filter in the caller's scope, before paging.
+     * @type {number}
+     * @memberof SideServiceListEnvelope
+     */
+    totalCount?: number | null;
+    /**
+     * Opaque cursor for the next page; null on the last page. Same encoding as
+     *             `PagedResult.cursor` on `/v1/sides`.
+     * @type {string}
+     * @memberof SideServiceListEnvelope
+     */
+    cursor?: string | null;
 }
 
 /**
@@ -60,6 +73,8 @@ export function SideServiceListEnvelopeFromJSONTyped(json: any, ignoreDiscrimina
         
         'items': json['items'] === undefined ? undefined : json['items'] === null ? null : ((json['items'] as Array<any>).map(SideServiceResponseFromJSON)),
         'hasMore': json['hasMore'] == null ? undefined : json['hasMore'],
+        'totalCount': json['totalCount'] === undefined ? undefined : json['totalCount'] === null ? null : json['totalCount'],
+        'cursor': json['cursor'] === undefined ? undefined : json['cursor'] === null ? null : json['cursor'],
     };
 }
 
@@ -76,6 +91,8 @@ export function SideServiceListEnvelopeToJSONTyped(value?: SideServiceListEnvelo
         
         'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(SideServiceResponseToJSON)),
         'hasMore': value['hasMore'],
+        'totalCount': value['totalCount'],
+        'cursor': value['cursor'],
     };
 }
 

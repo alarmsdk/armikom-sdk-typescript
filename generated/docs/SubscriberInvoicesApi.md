@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 
 List invoices for a subscriber
 
-Returns SideInvoice rows linked through the subscriber\&#39;s agreements. Invoices are created by the generate endpoint; this is the read view.
+Returns SideInvoice rows linked through the subscriber\&#39;s agreements. Invoices are created by the generate endpoint; this is the read view. Newest first. A mobile user reads its own subscriber\&#39;s invoices (the app\&#39;s payment list, D113).
 
 ### Example
 

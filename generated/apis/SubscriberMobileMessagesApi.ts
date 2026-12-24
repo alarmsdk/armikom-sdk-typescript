@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type MobileMessageItem,
+    MobileMessageItemFromJSON,
+    MobileMessageItemToJSON,
+} from '../models/MobileMessageItem';
+import {
     type MobileMessageItemPagedResult,
     MobileMessageItemPagedResultFromJSON,
     MobileMessageItemPagedResultToJSON,
@@ -23,6 +28,12 @@ import {
     PostActivity422ResponseFromJSON,
     PostActivity422ResponseToJSON,
 } from '../models/PostActivity422Response';
+
+export interface SubscriberMobileMessagesApiGetMobileMessageRequest {
+    sideId: string;
+    id: string;
+    xCorrelationId?: string;
+}
 
 export interface SubscriberMobileMessagesApiListMobileMessagesRequest {
     sideId: string;
@@ -34,10 +45,84 @@ export interface SubscriberMobileMessagesApiListMobileMessagesRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscriberMobileMessagesApiMarkMobileMessageSeenRequest {
+    sideId: string;
+    id: string;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 /**
  * 
  */
 export class SubscriberMobileMessagesApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for getMobileMessage without sending the request
+     */
+    async getMobileMessageRequestOpts(requestParameters: SubscriberMobileMessagesApiGetMobileMessageRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling getMobileMessage().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getMobileMessage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/mobile-messages/{id}`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A mobile user reaches only the messages sent to its own devices.
+     * One push notification message of a subscriber
+     */
+    async getMobileMessageRaw(requestParameters: SubscriberMobileMessagesApiGetMobileMessageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MobileMessageItem>> {
+        const requestOptions = await this.getMobileMessageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MobileMessageItemFromJSON(jsonValue));
+    }
+
+    /**
+     * A mobile user reaches only the messages sent to its own devices.
+     * One push notification message of a subscriber
+     */
+    async getMobileMessage(requestParameters: SubscriberMobileMessagesApiGetMobileMessageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MobileMessageItem> {
+        const response = await this.getMobileMessageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for listMobileMessages without sending the request
@@ -99,7 +184,7 @@ export class SubscriberMobileMessagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns MobileMessage rows created by the push notification pipeline. Read-only — rows cannot be created, updated or deleted through this endpoint.
+     * Returns MobileMessage rows created by the push notification pipeline, newest first. Operators and dealers see every message sent for the subscriber (one row per device). A mobile user sees its own inbox: only the messages sent to its own devices (D113). Read-only apart from POST .../{id}/seen.
      * List push notification messages sent to a subscriber\'s mobile users
      */
     async listMobileMessagesRaw(requestParameters: SubscriberMobileMessagesApiListMobileMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MobileMessageItemPagedResult>> {
@@ -110,12 +195,82 @@ export class SubscriberMobileMessagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns MobileMessage rows created by the push notification pipeline. Read-only — rows cannot be created, updated or deleted through this endpoint.
+     * Returns MobileMessage rows created by the push notification pipeline, newest first. Operators and dealers see every message sent for the subscriber (one row per device). A mobile user sees its own inbox: only the messages sent to its own devices (D113). Read-only apart from POST .../{id}/seen.
      * List push notification messages sent to a subscriber\'s mobile users
      */
     async listMobileMessages(requestParameters: SubscriberMobileMessagesApiListMobileMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MobileMessageItemPagedResult> {
         const response = await this.listMobileMessagesRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for markMobileMessageSeen without sending the request
+     */
+    async markMobileMessageSeenRequestOpts(requestParameters: SubscriberMobileMessagesApiMarkMobileMessageSeenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling markMobileMessageSeen().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling markMobileMessageSeen().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/mobile-messages/{id}/seen`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Stamps `seenDate` (UTC) the first time; later calls keep it. 204.
+     * Mark a message of the caller\'s inbox as seen (mobile only)
+     */
+    async markMobileMessageSeenRaw(requestParameters: SubscriberMobileMessagesApiMarkMobileMessageSeenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.markMobileMessageSeenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Stamps `seenDate` (UTC) the first time; later calls keep it. 204.
+     * Mark a message of the caller\'s inbox as seen (mobile only)
+     */
+    async markMobileMessageSeen(requestParameters: SubscriberMobileMessagesApiMarkMobileMessageSeenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.markMobileMessageSeenRaw(requestParameters, initOverrides);
     }
 
 }

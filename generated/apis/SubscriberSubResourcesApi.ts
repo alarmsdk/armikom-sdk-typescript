@@ -29,6 +29,11 @@ import {
     CreateSideContactRequestToJSON,
 } from '../models/CreateSideContactRequest';
 import {
+    type CreateSidePushConfigRequest,
+    CreateSidePushConfigRequestFromJSON,
+    CreateSidePushConfigRequestToJSON,
+} from '../models/CreateSidePushConfigRequest';
+import {
     type CreateSideSmsConfigRequest,
     CreateSideSmsConfigRequestFromJSON,
     CreateSideSmsConfigRequestToJSON,
@@ -64,6 +69,11 @@ import {
     SideContactBatchRequestToJSON,
 } from '../models/SideContactBatchRequest';
 import {
+    type SidePushConfigItem,
+    SidePushConfigItemFromJSON,
+    SidePushConfigItemToJSON,
+} from '../models/SidePushConfigItem';
+import {
     type SideSubResourceBatchResponse,
     SideSubResourceBatchResponseFromJSON,
     SideSubResourceBatchResponseToJSON,
@@ -88,6 +98,11 @@ import {
     UpdateSideContactRequestFromJSON,
     UpdateSideContactRequestToJSON,
 } from '../models/UpdateSideContactRequest';
+import {
+    type UpdateSidePushConfigRequest,
+    UpdateSidePushConfigRequestFromJSON,
+    UpdateSidePushConfigRequestToJSON,
+} from '../models/UpdateSidePushConfigRequest';
 import {
     type UpdateSideSmsConfigRequest,
     UpdateSideSmsConfigRequestFromJSON,
@@ -147,6 +162,13 @@ export interface SubscriberSubResourcesApiCreateSideDocumentRequest {
     idempotencyKey?: string;
 }
 
+export interface SubscriberSubResourcesApiCreateSidePushConfigOperationRequest {
+    sideId: string;
+    createSidePushConfigRequest: CreateSidePushConfigRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscriberSubResourcesApiCreateSideSmsConfigOperationRequest {
     sideId: string;
     createSideSmsConfigRequest: CreateSideSmsConfigRequest;
@@ -180,6 +202,12 @@ export interface SubscriberSubResourcesApiDeleteSideDocumentRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscriberSubResourcesApiDeleteSidePushConfigRequest {
+    sideId: string;
+    id: string;
+    xCorrelationId?: string;
+}
+
 export interface SubscriberSubResourcesApiDeleteSideSmsConfigRequest {
     sideId: string;
     id: string;
@@ -204,6 +232,11 @@ export interface SubscriberSubResourcesApiGetSideContactDeletePreviewRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscriberSubResourcesApiGetSidePushConfigRequest {
+    sideId: string;
+    xCorrelationId?: string;
+}
+
 export interface SubscriberSubResourcesApiReorderSideContactsRequest {
     sideId: string;
     reorderContactsRequest: ReorderContactsRequest;
@@ -214,6 +247,13 @@ export interface SubscriberSubResourcesApiUpdateSideContactOperationRequest {
     sideId: string;
     id: string;
     updateSideContactRequest: UpdateSideContactRequest;
+    xCorrelationId?: string;
+}
+
+export interface SubscriberSubResourcesApiUpdateSidePushConfigOperationRequest {
+    sideId: string;
+    id: string;
+    updateSidePushConfigRequest: UpdateSidePushConfigRequest;
     xCorrelationId?: string;
 }
 
@@ -702,6 +742,79 @@ export class SubscriberSubResourcesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createSidePushConfig without sending the request
+     */
+    async createSidePushConfigRequestOpts(requestParameters: SubscriberSubResourcesApiCreateSidePushConfigOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling createSidePushConfig().'
+            );
+        }
+
+        if (requestParameters['createSidePushConfigRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createSidePushConfigRequest',
+                'Required parameter "createSidePushConfigRequest" was null or undefined when calling createSidePushConfig().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/push-config`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateSidePushConfigRequestToJSON(requestParameters['createSidePushConfigRequest']),
+        };
+    }
+
+    /**
+     * `alarmCategoryId` is required and must exist; `active` defaults to true.
+     * Create a push notification rule
+     */
+    async createSidePushConfigRaw(requestParameters: SubscriberSubResourcesApiCreateSidePushConfigOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubResourceWriteResponse>> {
+        const requestOptions = await this.createSidePushConfigRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubResourceWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * `alarmCategoryId` is required and must exist; `active` defaults to true.
+     * Create a push notification rule
+     */
+    async createSidePushConfig(requestParameters: SubscriberSubResourcesApiCreateSidePushConfigOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubResourceWriteResponse> {
+        const response = await this.createSidePushConfigRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createSideSmsConfig without sending the request
      */
     async createSideSmsConfigRequestOpts(requestParameters: SubscriberSubResourcesApiCreateSideSmsConfigOperationRequest): Promise<runtime.RequestOpts> {
@@ -1047,6 +1160,70 @@ export class SubscriberSubResourcesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for deleteSidePushConfig without sending the request
+     */
+    async deleteSidePushConfigRequestOpts(requestParameters: SubscriberSubResourcesApiDeleteSidePushConfigRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling deleteSidePushConfig().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteSidePushConfig().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/push-config/{id}`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete a push notification rule
+     */
+    async deleteSidePushConfigRaw(requestParameters: SubscriberSubResourcesApiDeleteSidePushConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteSidePushConfigRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete a push notification rule
+     */
+    async deleteSidePushConfig(requestParameters: SubscriberSubResourcesApiDeleteSidePushConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteSidePushConfigRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for deleteSideSmsConfig without sending the request
      */
     async deleteSideSmsConfigRequestOpts(requestParameters: SubscriberSubResourcesApiDeleteSideSmsConfigRequest): Promise<runtime.RequestOpts> {
@@ -1306,6 +1483,65 @@ export class SubscriberSubResourcesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getSidePushConfig without sending the request
+     */
+    async getSidePushConfigRequestOpts(requestParameters: SubscriberSubResourcesApiGetSidePushConfigRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling getSidePushConfig().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/push-config`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Alarm categories whose signals are pushed to the subscriber\'s mobile app (`SideMobile`). Ordered by category name.
+     * List push notification rules for a subscriber
+     */
+    async getSidePushConfigRaw(requestParameters: SubscriberSubResourcesApiGetSidePushConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<SidePushConfigItem>>> {
+        const requestOptions = await this.getSidePushConfigRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SidePushConfigItemFromJSON));
+    }
+
+    /**
+     * Alarm categories whose signals are pushed to the subscriber\'s mobile app (`SideMobile`). Ordered by category name.
+     * List push notification rules for a subscriber
+     */
+    async getSidePushConfig(requestParameters: SubscriberSubResourcesApiGetSidePushConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SidePushConfigItem>> {
+        const response = await this.getSidePushConfigRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for reorderSideContacts without sending the request
      */
     async reorderSideContactsRequestOpts(requestParameters: SubscriberSubResourcesApiReorderSideContactsRequest): Promise<runtime.RequestOpts> {
@@ -1445,6 +1681,83 @@ export class SubscriberSubResourcesApi extends runtime.BaseAPI {
      */
     async updateSideContact(requestParameters: SubscriberSubResourcesApiUpdateSideContactOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubResourceWriteResponse> {
         const response = await this.updateSideContactRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateSidePushConfig without sending the request
+     */
+    async updateSidePushConfigRequestOpts(requestParameters: SubscriberSubResourcesApiUpdateSidePushConfigOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling updateSidePushConfig().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling updateSidePushConfig().'
+            );
+        }
+
+        if (requestParameters['updateSidePushConfigRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateSidePushConfigRequest',
+                'Required parameter "updateSidePushConfigRequest" was null or undefined when calling updateSidePushConfig().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/push-config/{id}`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateSidePushConfigRequestToJSON(requestParameters['updateSidePushConfigRequest']),
+        };
+    }
+
+    /**
+     * `alarmCategoryId` is required; an omitted `active` keeps the stored value.
+     * Update a push notification rule
+     */
+    async updateSidePushConfigRaw(requestParameters: SubscriberSubResourcesApiUpdateSidePushConfigOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubResourceWriteResponse>> {
+        const requestOptions = await this.updateSidePushConfigRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubResourceWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * `alarmCategoryId` is required; an omitted `active` keeps the stored value.
+     * Update a push notification rule
+     */
+    async updateSidePushConfig(requestParameters: SubscriberSubResourcesApiUpdateSidePushConfigOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubResourceWriteResponse> {
+        const response = await this.updateSidePushConfigRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

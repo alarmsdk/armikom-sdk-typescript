@@ -43,6 +43,14 @@ Name | Type
 `endDate` | Date
 `passiveDate` | Date
 `lastSignalDate` | Date
+`sideTypeId` | string
+`cityId` | string
+`districtId` | string
+`armType` | string
+`gprsModule` | number
+`isGprsEnabled` | boolean
+`documentId` | string
+`device` | string
 
 ## Example
 
@@ -88,6 +96,14 @@ const example = {
   "endDate": null,
   "passiveDate": null,
   "lastSignalDate": null,
+  "sideTypeId": null,
+  "cityId": null,
+  "districtId": null,
+  "armType": null,
+  "gprsModule": null,
+  "isGprsEnabled": null,
+  "documentId": null,
+  "device": null,
 } satisfies SideListItem
 
 console.log(example)

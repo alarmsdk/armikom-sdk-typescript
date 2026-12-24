@@ -8,6 +8,8 @@ Name | Type
 ------------ | -------------
 `items` | [Array&lt;SideServiceResponse&gt;](SideServiceResponse.md)
 `hasMore` | boolean
+`totalCount` | number
+`cursor` | string
 
 ## Example
 
@@ -18,6 +20,8 @@ import type { SideServiceListEnvelope } from ''
 const example = {
   "items": null,
   "hasMore": null,
+  "totalCount": null,
+  "cursor": null,
 } satisfies SideServiceListEnvelope
 
 console.log(example)

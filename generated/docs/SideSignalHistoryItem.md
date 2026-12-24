@@ -16,6 +16,7 @@ Name | Type
 `signalDescription` | string
 `backColor` | string
 `frontColor` | string
+`timeZone` | string
 
 ## Example
 
@@ -34,6 +35,7 @@ const example = {
   "signalDescription": null,
   "backColor": null,
   "frontColor": null,
+  "timeZone": null,
 } satisfies SideSignalHistoryItem
 
 console.log(example)

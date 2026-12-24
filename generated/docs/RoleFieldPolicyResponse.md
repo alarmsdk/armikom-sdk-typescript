@@ -12,6 +12,7 @@ Name | Type
 `readOnly` | Array&lt;string&gt;
 `updatedAt` | Date
 `updatedBy` | string
+`isDefault` | boolean
 
 ## Example
 
@@ -25,6 +26,7 @@ const example = {
   "readOnly": null,
   "updatedAt": null,
   "updatedBy": null,
+  "isDefault": null,
 } satisfies RoleFieldPolicyResponse
 
 console.log(example)

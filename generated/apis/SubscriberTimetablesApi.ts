@@ -29,6 +29,11 @@ import {
     SubResourceWriteResponseToJSON,
 } from '../models/SubResourceWriteResponse';
 import {
+    type TimeTableWriteItem,
+    TimeTableWriteItemFromJSON,
+    TimeTableWriteItemToJSON,
+} from '../models/TimeTableWriteItem';
+import {
     type UpdateSingleTimeTableRequest,
     UpdateSingleTimeTableRequestFromJSON,
     UpdateSingleTimeTableRequestToJSON,
@@ -38,6 +43,13 @@ import {
     UpsertTimeTableRequestFromJSON,
     UpsertTimeTableRequestToJSON,
 } from '../models/UpsertTimeTableRequest';
+
+export interface SubscriberTimetablesApiCreateSideTimeTableDayRequest {
+    sideId: string;
+    timeTableWriteItem: TimeTableWriteItem;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
 
 export interface SubscriberTimetablesApiDeleteSideTimeTableDayRequest {
     sideId: string;
@@ -62,6 +74,79 @@ export interface SubscriberTimetablesApiUpsertSideTimeTableRequest {
  * 
  */
 export class SubscriberTimetablesApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for createSideTimeTableDay without sending the request
+     */
+    async createSideTimeTableDayRequestOpts(requestParameters: SubscriberTimetablesApiCreateSideTimeTableDayRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling createSideTimeTableDay().'
+            );
+        }
+
+        if (requestParameters['timeTableWriteItem'] == null) {
+            throw new runtime.RequiredError(
+                'timeTableWriteItem',
+                'Required parameter "timeTableWriteItem" was null or undefined when calling createSideTimeTableDay().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/timetables`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TimeTableWriteItemToJSON(requestParameters['timeTableWriteItem']),
+        };
+    }
+
+    /**
+     * Adds one day to the weekly timetable (D113). A day that already has an entry is refused with 409 `TIMETABLE.DUPLICATE_DAY`: update it with PUT .../timetables/{id} instead. Times are subscriber wall-clock in HH:mm format; margins are decimal minutes.
+     * Add a single timetable day
+     */
+    async createSideTimeTableDayRaw(requestParameters: SubscriberTimetablesApiCreateSideTimeTableDayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubResourceWriteResponse>> {
+        const requestOptions = await this.createSideTimeTableDayRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubResourceWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Adds one day to the weekly timetable (D113). A day that already has an entry is refused with 409 `TIMETABLE.DUPLICATE_DAY`: update it with PUT .../timetables/{id} instead. Times are subscriber wall-clock in HH:mm format; margins are decimal minutes.
+     * Add a single timetable day
+     */
+    async createSideTimeTableDay(requestParameters: SubscriberTimetablesApiCreateSideTimeTableDayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubResourceWriteResponse> {
+        const response = await this.createSideTimeTableDayRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for deleteSideTimeTableDay without sending the request

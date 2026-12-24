@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `sideNo` | number
+`source` | string
 `sideEffects` | Array&lt;string&gt;
 
 ## Example
@@ -17,6 +18,7 @@ import type { NextSideNoResponse } from ''
 // TODO: Update the object below with actual values
 const example = {
   "sideNo": null,
+  "source": null,
   "sideEffects": null,
 } satisfies NextSideNoResponse
 

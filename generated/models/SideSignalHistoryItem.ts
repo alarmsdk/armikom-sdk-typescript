@@ -80,6 +80,13 @@ export interface SideSignalHistoryItem {
      * @memberof SideSignalHistoryItem
      */
     frontColor?: string | null;
+    /**
+     * The subscriber's resolved IANA/Windows time zone (subscriber, else customer, else monitoring
+     * centre); Armikom.Api.Contracts.Signals.SideSignalHistoryItem.SignalDateTime stays UTC. Set by the paged history (D113).
+     * @type {string}
+     * @memberof SideSignalHistoryItem
+     */
+    timeZone?: string | null;
 }
 
 /**
@@ -109,6 +116,7 @@ export function SideSignalHistoryItemFromJSONTyped(json: any, ignoreDiscriminato
         'signalDescription': json['signalDescription'] === undefined ? undefined : json['signalDescription'] === null ? null : json['signalDescription'],
         'backColor': json['backColor'] === undefined ? undefined : json['backColor'] === null ? null : json['backColor'],
         'frontColor': json['frontColor'] === undefined ? undefined : json['frontColor'] === null ? null : json['frontColor'],
+        'timeZone': json['timeZone'] === undefined ? undefined : json['timeZone'] === null ? null : json['timeZone'],
     };
 }
 
@@ -133,6 +141,7 @@ export function SideSignalHistoryItemToJSONTyped(value?: SideSignalHistoryItem |
         'signalDescription': value['signalDescription'],
         'backColor': value['backColor'],
         'frontColor': value['frontColor'],
+        'timeZone': value['timeZone'],
     };
 }
 

@@ -118,6 +118,8 @@ export interface SignalEventsApiExportSignalEventsRequest {
 }
 
 export interface SignalEventsApiGetLiveSignalsRequest {
+    minutesBack?: number;
+    sideId?: string;
     xCorrelationId?: string;
 }
 
@@ -538,6 +540,14 @@ export class SignalEventsApi extends runtime.BaseAPI {
     async getLiveSignalsRequestOpts(requestParameters: SignalEventsApiGetLiveSignalsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
+        if (requestParameters['minutesBack'] != null) {
+            queryParameters['minutesBack'] = requestParameters['minutesBack'];
+        }
+
+        if (requestParameters['sideId'] != null) {
+            queryParameters['sideId'] = requestParameters['sideId'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['xCorrelationId'] != null) {
@@ -564,7 +574,7 @@ export class SignalEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description.
+     * Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description. `minutesBack` (1–1440) keeps only signals of the last N minutes; `sideId` only one subscriber\'s (a subscriber the caller cannot see returns an empty list). A dealer token sees only its own subscribers.
      * Get the most recent live signals
      */
     async getLiveSignalsRaw(requestParameters: SignalEventsApiGetLiveSignalsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<LiveSignalItem>>> {
@@ -575,7 +585,7 @@ export class SignalEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description.
+     * Returns the last 50 signal events ordered by signal date descending. Excludes test signals (TST) and events with empty signal description. `minutesBack` (1–1440) keeps only signals of the last N minutes; `sideId` only one subscriber\'s (a subscriber the caller cannot see returns an empty list). A dealer token sees only its own subscribers.
      * Get the most recent live signals
      */
     async getLiveSignals(requestParameters: SignalEventsApiGetLiveSignalsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<LiveSignalItem>> {

@@ -329,7 +329,7 @@ export class SidesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Computes the first available SideNo in the monitoring center\'s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\'s SideNoStart/SideNoEnd if not specified.
+     * Computes the first available SideNo in the monitoring center\'s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\'s SideNoStart/SideNoEnd if not specified. D111: a dealer token always uses its own centre (`monitoringCenterId` must be its own or absent), counts every dealer\'s subscribers as used, and without `start`/`end` gets the lowest free number of its own reserved pool first (`source: dealer-pool`), else the centre\'s next free one (`source: range`).
      * Get the next available subscriber number for a monitoring center
      */
     async getNextSideNoRaw(requestParameters: SidesApiGetNextSideNoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NextSideNoResponse>> {
@@ -340,7 +340,7 @@ export class SidesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Computes the first available SideNo in the monitoring center\'s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\'s SideNoStart/SideNoEnd if not specified.
+     * Computes the first available SideNo in the monitoring center\'s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\'s SideNoStart/SideNoEnd if not specified. D111: a dealer token always uses its own centre (`monitoringCenterId` must be its own or absent), counts every dealer\'s subscribers as used, and without `start`/`end` gets the lowest free number of its own reserved pool first (`source: dealer-pool`), else the centre\'s next free one (`source: range`).
      * Get the next available subscriber number for a monitoring center
      */
     async getNextSideNo(requestParameters: SidesApiGetNextSideNoRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NextSideNoResponse> {

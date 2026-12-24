@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type DealerOption,
+    DealerOptionFromJSON,
+    DealerOptionToJSON,
+} from '../models/DealerOption';
+import {
+    type FirebaseTokenResponse,
+    FirebaseTokenResponseFromJSON,
+    FirebaseTokenResponseToJSON,
+} from '../models/FirebaseTokenResponse';
+import {
     type ImpersonateResponse,
     ImpersonateResponseFromJSON,
     ImpersonateResponseToJSON,
@@ -44,6 +54,21 @@ import {
     RefreshResponseToJSON,
 } from '../models/RefreshResponse';
 import {
+    type SwitchDealerRequest,
+    SwitchDealerRequestFromJSON,
+    SwitchDealerRequestToJSON,
+} from '../models/SwitchDealerRequest';
+import {
+    type UpdateFcmTokenRequest,
+    UpdateFcmTokenRequestFromJSON,
+    UpdateFcmTokenRequestToJSON,
+} from '../models/UpdateFcmTokenRequest';
+import {
+    type UpdateFcmTokenResponse,
+    UpdateFcmTokenResponseFromJSON,
+    UpdateFcmTokenResponseToJSON,
+} from '../models/UpdateFcmTokenResponse';
+import {
     type UserInfoResponse,
     UserInfoResponseFromJSON,
     UserInfoResponseToJSON,
@@ -53,10 +78,18 @@ export interface AuthenticationApiGetCurrentUserRequest {
     xCorrelationId?: string;
 }
 
+export interface AuthenticationApiGetMobileFirebaseTokenRequest {
+    xCorrelationId?: string;
+}
+
 export interface AuthenticationApiImpersonateUserRequest {
     userId: string;
     xCorrelationId?: string;
     idempotencyKey?: string;
+}
+
+export interface AuthenticationApiListMyDealersRequest {
+    xCorrelationId?: string;
 }
 
 export interface AuthenticationApiLoginOperationRequest {
@@ -67,6 +100,7 @@ export interface AuthenticationApiLoginOperationRequest {
 
 export interface AuthenticationApiLogoutRequest {
     refreshRequest: RefreshRequest;
+    deviceId?: string;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -75,6 +109,17 @@ export interface AuthenticationApiRefreshTokenRequest {
     refreshRequest: RefreshRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
+}
+
+export interface AuthenticationApiSwitchDealerOperationRequest {
+    switchDealerRequest: SwitchDealerRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface AuthenticationApiUpdateMobileFcmTokenRequest {
+    updateFcmTokenRequest: UpdateFcmTokenRequest;
+    xCorrelationId?: string;
 }
 
 /**
@@ -130,6 +175,57 @@ export class AuthenticationApi extends runtime.BaseAPI {
      */
     async getCurrentUser(requestParameters: AuthenticationApiGetCurrentUserRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserInfoResponse> {
         const response = await this.getCurrentUserRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMobileFirebaseToken without sending the request
+     */
+    async getMobileFirebaseTokenRequestOpts(requestParameters: AuthenticationApiGetMobileFirebaseTokenRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/auth/firebase-token`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A new custom token with up-to-date RTDB claims (`sideIds`), and the Firebase config of the user\'s centre. Call it when resuming a saved session or after the user\'s subscribers changed; sign-in already returns one. Token refresh does not.
+     * Issue a fresh Firebase custom token (mobile only)
+     */
+    async getMobileFirebaseTokenRaw(requestParameters: AuthenticationApiGetMobileFirebaseTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FirebaseTokenResponse>> {
+        const requestOptions = await this.getMobileFirebaseTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FirebaseTokenResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * A new custom token with up-to-date RTDB claims (`sideIds`), and the Firebase config of the user\'s centre. Call it when resuming a saved session or after the user\'s subscribers changed; sign-in already returns one. Token refresh does not.
+     * Issue a fresh Firebase custom token (mobile only)
+     */
+    async getMobileFirebaseToken(requestParameters: AuthenticationApiGetMobileFirebaseTokenRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FirebaseTokenResponse> {
+        const response = await this.getMobileFirebaseTokenRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -193,6 +289,57 @@ export class AuthenticationApi extends runtime.BaseAPI {
      */
     async impersonateUser(requestParameters: AuthenticationApiImpersonateUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImpersonateResponse> {
         const response = await this.impersonateUserRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listMyDealers without sending the request
+     */
+    async listMyDealersRequestOpts(requestParameters: AuthenticationApiListMyDealersRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/auth/dealers`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Every dealer the technician is linked to, across monitoring centres, sorted by name. `isPrimary` marks the default dealer at sign-in, `isCurrent` the dealer this token acts for. More than one entry means the app offers a dealer picker (`POST /v1/auth/switch-dealer`).
+     * Dealers the signed-in technician serves (dealer picker)
+     */
+    async listMyDealersRaw(requestParameters: AuthenticationApiListMyDealersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DealerOption>>> {
+        const requestOptions = await this.listMyDealersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(DealerOptionFromJSON));
+    }
+
+    /**
+     * Every dealer the technician is linked to, across monitoring centres, sorted by name. `isPrimary` marks the default dealer at sign-in, `isCurrent` the dealer this token acts for. More than one entry means the app offers a dealer picker (`POST /v1/auth/switch-dealer`).
+     * Dealers the signed-in technician serves (dealer picker)
+     */
+    async listMyDealers(requestParameters: AuthenticationApiListMyDealersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DealerOption>> {
+        const response = await this.listMyDealersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -266,6 +413,10 @@ export class AuthenticationApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
+        if (requestParameters['deviceId'] != null) {
+            queryParameters['deviceId'] = requestParameters['deviceId'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
@@ -299,7 +450,7 @@ export class AuthenticationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Revokes the specified refresh token, ending the session.
+     * Revokes the specified refresh token, ending the session. A mobile user may pass `?deviceId=`: that device of theirs stops receiving push notifications (D112).
      * Revoke refresh token
      */
     async logoutRaw(requestParameters: AuthenticationApiLogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -310,7 +461,7 @@ export class AuthenticationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Revokes the specified refresh token, ending the session.
+     * Revokes the specified refresh token, ending the session. A mobile user may pass `?deviceId=`: that device of theirs stops receiving push notifications (D112).
      * Revoke refresh token
      */
     async logout(requestParameters: AuthenticationApiLogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -371,6 +522,132 @@ export class AuthenticationApi extends runtime.BaseAPI {
      */
     async refreshToken(requestParameters: AuthenticationApiRefreshTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefreshResponse> {
         const response = await this.refreshTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for switchDealer without sending the request
+     */
+    async switchDealerRequestOpts(requestParameters: AuthenticationApiSwitchDealerOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['switchDealerRequest'] == null) {
+            throw new runtime.RequiredError(
+                'switchDealerRequest',
+                'Required parameter "switchDealerRequest" was null or undefined when calling switchDealer().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/auth/switch-dealer`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SwitchDealerRequestToJSON(requestParameters['switchDealerRequest']),
+        };
+    }
+
+    /**
+     * Returns a new access + refresh token pair acting for `dealerId` (its monitoring centre becomes the token\'s centre) and revokes the presented refresh token. 403 `AUTH.DEALER_NOT_LINKED` when the technician does not serve that dealer; 401 `AUTH.REFRESH_TOKEN_INVALID` when the refresh token is not a live token of this technician. The response has the same shape as sign-in.
+     * Re-issue the session for another dealer the technician serves
+     */
+    async switchDealerRaw(requestParameters: AuthenticationApiSwitchDealerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoginResponse>> {
+        const requestOptions = await this.switchDealerRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LoginResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns a new access + refresh token pair acting for `dealerId` (its monitoring centre becomes the token\'s centre) and revokes the presented refresh token. 403 `AUTH.DEALER_NOT_LINKED` when the technician does not serve that dealer; 401 `AUTH.REFRESH_TOKEN_INVALID` when the refresh token is not a live token of this technician. The response has the same shape as sign-in.
+     * Re-issue the session for another dealer the technician serves
+     */
+    async switchDealer(requestParameters: AuthenticationApiSwitchDealerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoginResponse> {
+        const response = await this.switchDealerRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateMobileFcmToken without sending the request
+     */
+    async updateMobileFcmTokenRequestOpts(requestParameters: AuthenticationApiUpdateMobileFcmTokenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['updateFcmTokenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateFcmTokenRequest',
+                'Required parameter "updateFcmTokenRequest" was null or undefined when calling updateMobileFcmToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/auth/devices/current/fcm-token`;
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateFcmTokenRequestToJSON(requestParameters['updateFcmTokenRequest']),
+        };
+    }
+
+    /**
+     * Called when the FCM token changes or arrives after sign-in (iOS delivers it late). The caller\'s device row is matched by `deviceId`, then by the token, and created when neither exists; fields not sent keep their value. Another user\'s device row moves to the caller only when both `deviceId` and the token match it. 409 MOBILE_DEVICE.FCM_TOKEN_IN_USE when the token is on another user\'s active device.
+     * Store a new push (FCM) token for the caller\'s device (mobile only)
+     */
+    async updateMobileFcmTokenRaw(requestParameters: AuthenticationApiUpdateMobileFcmTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateFcmTokenResponse>> {
+        const requestOptions = await this.updateMobileFcmTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateFcmTokenResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Called when the FCM token changes or arrives after sign-in (iOS delivers it late). The caller\'s device row is matched by `deviceId`, then by the token, and created when neither exists; fields not sent keep their value. Another user\'s device row moves to the caller only when both `deviceId` and the token match it. 409 MOBILE_DEVICE.FCM_TOKEN_IN_USE when the token is on another user\'s active device.
+     * Store a new push (FCM) token for the caller\'s device (mobile only)
+     */
+    async updateMobileFcmToken(requestParameters: AuthenticationApiUpdateMobileFcmTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateFcmTokenResponse> {
+        const response = await this.updateMobileFcmTokenRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

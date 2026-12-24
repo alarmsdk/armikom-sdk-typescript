@@ -116,7 +116,7 @@ export class SubscriberInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns SideInvoice rows linked through the subscriber\'s agreements. Invoices are created by the generate endpoint; this is the read view.
+     * Returns SideInvoice rows linked through the subscriber\'s agreements. Invoices are created by the generate endpoint; this is the read view. Newest first. A mobile user reads its own subscriber\'s invoices (the app\'s payment list, D113).
      * List invoices for a subscriber
      */
     async listSideInvoicesRaw(requestParameters: SubscriberInvoicesApiListSideInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideInvoiceItemPagedResult>> {
@@ -127,7 +127,7 @@ export class SubscriberInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns SideInvoice rows linked through the subscriber\'s agreements. Invoices are created by the generate endpoint; this is the read view.
+     * Returns SideInvoice rows linked through the subscriber\'s agreements. Invoices are created by the generate endpoint; this is the read view. Newest first. A mobile user reads its own subscriber\'s invoices (the app\'s payment list, D113).
      * List invoices for a subscriber
      */
     async listSideInvoices(requestParameters: SubscriberInvoicesApiListSideInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideInvoiceItemPagedResult> {

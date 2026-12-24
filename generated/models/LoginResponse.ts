@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { MobileFirebaseConfig } from './MobileFirebaseConfig';
+import {
+    MobileFirebaseConfigFromJSON,
+    MobileFirebaseConfigFromJSONTyped,
+    MobileFirebaseConfigToJSON,
+    MobileFirebaseConfigToJSONTyped,
+} from './MobileFirebaseConfig';
 import type { UserInfo } from './UserInfo';
 import {
     UserInfoFromJSON,
@@ -57,6 +64,20 @@ export interface LoginResponse {
      * @memberof LoginResponse
      */
     user?: UserInfo;
+    /**
+     * D112, mobile only: Firebase custom token for the Realtime Database (sign in with
+     * `signInWithCustomToken`). Null for operators and dealers, and when the deployment has no
+     * Firebase credentials for the user's project. Never log it.
+     * @type {string}
+     * @memberof LoginResponse
+     */
+    firebaseToken?: string | null;
+    /**
+     * 
+     * @type {MobileFirebaseConfig}
+     * @memberof LoginResponse
+     */
+    firebase?: MobileFirebaseConfig;
 }
 
 /**
@@ -81,6 +102,8 @@ export function LoginResponseFromJSONTyped(json: any, ignoreDiscriminator: boole
         'expiresAt': json['expiresAt'] == null ? undefined : (new Date(json['expiresAt'])),
         'shiftRestricted': json['shiftRestricted'] == null ? undefined : json['shiftRestricted'],
         'user': json['user'] == null ? undefined : UserInfoFromJSON(json['user']),
+        'firebaseToken': json['firebaseToken'] === undefined ? undefined : json['firebaseToken'] === null ? null : json['firebaseToken'],
+        'firebase': json['firebase'] == null ? undefined : MobileFirebaseConfigFromJSON(json['firebase']),
     };
 }
 
@@ -100,6 +123,8 @@ export function LoginResponseToJSONTyped(value?: LoginResponse | null, ignoreDis
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : value['expiresAt'].toISOString(),
         'shiftRestricted': value['shiftRestricted'],
         'user': UserInfoToJSON(value['user']),
+        'firebaseToken': value['firebaseToken'],
+        'firebase': MobileFirebaseConfigToJSON(value['firebase']),
     };
 }
 

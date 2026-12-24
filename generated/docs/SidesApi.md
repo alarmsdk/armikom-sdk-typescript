@@ -263,7 +263,7 @@ example().catch(console.error);
 
 Get the next available subscriber number for a monitoring center
 
-Computes the first available SideNo in the monitoring center\&#39;s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\&#39;s SideNoStart/SideNoEnd if not specified.
+Computes the first available SideNo in the monitoring center\&#39;s range by subtracting all used Side.SideNo and all reserved DealerSideNo.SideNo values. Range defaults to MC\&#39;s SideNoStart/SideNoEnd if not specified. D111: a dealer token always uses its own centre (&#x60;monitoringCenterId&#x60; must be its own or absent), counts every dealer\&#39;s subscribers as used, and without &#x60;start&#x60;/&#x60;end&#x60; gets the lowest free number of its own reserved pool first (&#x60;source: dealer-pool&#x60;), else the centre\&#39;s next free one (&#x60;source: range&#x60;).
 
 ### Example
 

@@ -10,17 +10,21 @@ All URIs are relative to *http://localhost*
 | [**bulkCreateSideZones**](SubscriberSubResourcesApi.md#bulkcreatesidezones) | **POST** /v1/sides/{sideId}/zones/bulk | Create multiple zones in a single transaction |
 | [**createSideContact**](SubscriberSubResourcesApi.md#createsidecontactoperation) | **POST** /v1/sides/{sideId}/contacts | Create a contact for a subscriber |
 | [**createSideDocument**](SubscriberSubResourcesApi.md#createsidedocument) | **POST** /v1/sides/{sideId}/documents | Upload a document for a subscriber |
+| [**createSidePushConfig**](SubscriberSubResourcesApi.md#createsidepushconfigoperation) | **POST** /v1/sides/{sideId}/push-config | Create a push notification rule |
 | [**createSideSmsConfig**](SubscriberSubResourcesApi.md#createsidesmsconfigoperation) | **POST** /v1/sides/{sideId}/sms-config | Create an SMS notification rule |
 | [**createSideUser**](SubscriberSubResourcesApi.md#createsideuseroperation) | **POST** /v1/sides/{sideId}/users | Create a user (key holder) for a subscriber |
 | [**createSideZone**](SubscriberSubResourcesApi.md#createsidezoneoperation) | **POST** /v1/sides/{sideId}/zones | Create a zone for a subscriber |
 | [**deleteSideContact**](SubscriberSubResourcesApi.md#deletesidecontact) | **DELETE** /v1/sides/{sideId}/contacts/{id} | Delete a contact |
 | [**deleteSideDocument**](SubscriberSubResourcesApi.md#deletesidedocument) | **DELETE** /v1/sides/{sideId}/documents/{id} | Delete a document and its file blob |
+| [**deleteSidePushConfig**](SubscriberSubResourcesApi.md#deletesidepushconfig) | **DELETE** /v1/sides/{sideId}/push-config/{id} | Delete a push notification rule |
 | [**deleteSideSmsConfig**](SubscriberSubResourcesApi.md#deletesidesmsconfig) | **DELETE** /v1/sides/{sideId}/sms-config/{id} | Delete an SMS notification rule |
 | [**deleteSideUser**](SubscriberSubResourcesApi.md#deletesideuser) | **DELETE** /v1/sides/{sideId}/users/{id} | Delete a user |
 | [**deleteSideZone**](SubscriberSubResourcesApi.md#deletesidezone) | **DELETE** /v1/sides/{sideId}/zones/{id} | Delete a zone |
 | [**getSideContactDeletePreview**](SubscriberSubResourcesApi.md#getsidecontactdeletepreview) | **GET** /v1/sides/{sideId}/contacts/{id}/delete-preview | Preview what deleting a contact affects |
+| [**getSidePushConfig**](SubscriberSubResourcesApi.md#getsidepushconfig) | **GET** /v1/sides/{sideId}/push-config | List push notification rules for a subscriber |
 | [**reorderSideContacts**](SubscriberSubResourcesApi.md#reordersidecontacts) | **PUT** /v1/sides/{sideId}/contacts/order | Reorder contacts atomically |
 | [**updateSideContact**](SubscriberSubResourcesApi.md#updatesidecontactoperation) | **PUT** /v1/sides/{sideId}/contacts/{id} | Update a contact |
+| [**updateSidePushConfig**](SubscriberSubResourcesApi.md#updatesidepushconfigoperation) | **PUT** /v1/sides/{sideId}/push-config/{id} | Update a push notification rule |
 | [**updateSideSmsConfig**](SubscriberSubResourcesApi.md#updatesidesmsconfigoperation) | **PUT** /v1/sides/{sideId}/sms-config/{id} | Update an SMS notification rule |
 | [**updateSideUser**](SubscriberSubResourcesApi.md#updatesideuseroperation) | **PUT** /v1/sides/{sideId}/users/{id} | Update a user |
 | [**updateSideZone**](SubscriberSubResourcesApi.md#updatesidezoneoperation) | **PUT** /v1/sides/{sideId}/zones/{id} | Update a zone |
@@ -535,6 +539,90 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## createSidePushConfig
+
+> SubResourceWriteResponse createSidePushConfig(sideId, createSidePushConfigRequest, xCorrelationId, idempotencyKey)
+
+Create a push notification rule
+
+&#x60;alarmCategoryId&#x60; is required and must exist; &#x60;active&#x60; defaults to true.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { CreateSidePushConfigOperationRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // CreateSidePushConfigRequest
+    createSidePushConfigRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies CreateSidePushConfigOperationRequest;
+
+  try {
+    const data = await api.createSidePushConfig(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **createSidePushConfigRequest** | [CreateSidePushConfigRequest](CreateSidePushConfigRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SubResourceWriteResponse**](SubResourceWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## createSideSmsConfig
 
 > SubResourceWriteResponse createSideSmsConfig(sideId, createSideSmsConfigRequest, xCorrelationId, idempotencyKey)
@@ -944,6 +1032,84 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## deleteSidePushConfig
+
+> deleteSidePushConfig(sideId, id, xCorrelationId)
+
+Delete a push notification rule
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { DeleteSidePushConfigRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies DeleteSidePushConfigRequest;
+
+  try {
+    const data = await api.deleteSidePushConfig(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## deleteSideSmsConfig
 
 > deleteSideSmsConfig(sideId, id, xCorrelationId)
@@ -1258,6 +1424,83 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getSidePushConfig
+
+> Array&lt;SidePushConfigItem&gt; getSidePushConfig(sideId, xCorrelationId)
+
+List push notification rules for a subscriber
+
+Alarm categories whose signals are pushed to the subscriber\&#39;s mobile app (&#x60;SideMobile&#x60;). Ordered by category name.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { GetSidePushConfigRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetSidePushConfigRequest;
+
+  try {
+    const data = await api.getSidePushConfig(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;SidePushConfigItem&gt;**](SidePushConfigItem.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## reorderSideContacts
 
 > reorderSideContacts(sideId, reorderContactsRequest, xCorrelationId)
@@ -1393,6 +1636,90 @@ example().catch(console.error);
 | **sideId** | `string` |  | [Defaults to `undefined`] |
 | **id** | `string` |  | [Defaults to `undefined`] |
 | **updateSideContactRequest** | [UpdateSideContactRequest](UpdateSideContactRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SubResourceWriteResponse**](SubResourceWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateSidePushConfig
+
+> SubResourceWriteResponse updateSidePushConfig(sideId, id, updateSidePushConfigRequest, xCorrelationId)
+
+Update a push notification rule
+
+&#x60;alarmCategoryId&#x60; is required; an omitted &#x60;active&#x60; keeps the stored value.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberSubResourcesApi,
+} from '';
+import type { UpdateSidePushConfigOperationRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberSubResourcesApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // UpdateSidePushConfigRequest
+    updateSidePushConfigRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies UpdateSidePushConfigOperationRequest;
+
+  try {
+    const data = await api.updateSidePushConfig(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **updateSidePushConfigRequest** | [UpdateSidePushConfigRequest](UpdateSidePushConfigRequest.md) |  | |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type

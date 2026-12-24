@@ -18,6 +18,7 @@ All URIs are relative to *http://localhost*
 | [**getSideById**](SubscribersApi.md#getsidebyid) | **GET** /v1/sides/{sideId} | Get subscriber detail by ID |
 | [**getSideContacts**](SubscribersApi.md#getsidecontacts) | **GET** /v1/sides/{sideId}/contacts | List contacts for a subscriber |
 | [**getSideControls**](SubscribersApi.md#getsidecontrols) | **GET** /v1/sides/{sideId}/controls | List control records for a subscriber |
+| [**getSideDealer**](SubscribersApi.md#getsidedealer) | **GET** /v1/sides/{sideId}/dealer | The dealer (installer) that serves a subscriber |
 | [**getSideDeletePreview**](SubscribersApi.md#getsidedeletepreview) | **GET** /v1/sides/{sideId}/delete-preview | Preview what deleting a subscriber affects |
 | [**getSideDocuments**](SubscribersApi.md#getsidedocuments) | **GET** /v1/sides/{sideId}/documents | List document metadata for a subscriber |
 | [**getSideEffectiveHolidays**](SubscribersApi.md#getsideeffectiveholidays) | **GET** /v1/sides/{sideId}/holidays/effective | List every holiday the Engine applies to a subscriber |
@@ -34,6 +35,7 @@ All URIs are relative to *http://localhost*
 | [**getSides**](SubscribersApi.md#getsides) | **GET** /v1/sides | List subscribers with filtering, sorting and pagination |
 | [**getUnapprovedSides**](SubscribersApi.md#getunapprovedsides) | **GET** /v1/sides/unapproved | List unapproved active subscribers |
 | [**listDeletedSides**](SubscribersApi.md#listdeletedsides) | **GET** /v1/sides/deleted | List deleted subscribers |
+| [**pairSideDevice**](SubscribersApi.md#pairsidedevice) | **POST** /v1/sides/{sideId}/pair-device | Pair a device with a subscriber (mobile only; placeholder) |
 | [**previewSideEndDateBatch**](SubscribersApi.md#previewsideenddatebatch) | **POST** /v1/sides/end-date-batch/preview | Preview a bulk change of subscription end dates |
 | [**restoreSide**](SubscribersApi.md#restoreside) | **POST** /v1/sides/{sideId}/restore | Restore a deleted subscriber |
 | [**sendSidePanelCommand**](SubscribersApi.md#sendsidepanelcommand) | **POST** /v1/sides/{sideId}/panel-command | Arm, home-arm or disarm the subscriber\&#39;s panel |
@@ -1171,6 +1173,83 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getSideDealer
+
+> SideDealerInfoResponse getSideDealer(sideId, xCorrelationId)
+
+The dealer (installer) that serves a subscriber
+
+Contact card of the subscriber\&#39;s dealer, with its related (parent) dealer in brief. &#x60;logo&#x60; is base64. 404 &#x60;SIDE_MOBILE.NO_DEALER&#x60; when no dealer is assigned.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { GetSideDealerRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetSideDealerRequest;
+
+  try {
+    const data = await api.getSideDealer(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideDealerInfoResponse**](SideDealerInfoResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getSideDeletePreview
 
 > DeletePreviewResponse getSideDeletePreview(sideId, xCorrelationId)
@@ -1705,11 +1784,11 @@ example().catch(console.error);
 
 ## getSideSignals
 
-> SideSignalHistoryItemPagedResult getSideSignals(id, page, pageSize, xCorrelationId)
+> SideSignalHistoryItemPagedResult getSideSignals(id, page, pageSize, from, to, zone, xCorrelationId)
 
 Get signal history for a subscriber
 
-Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via &#x60;page&#x60;/&#x60;pageSize&#x60; query parameters. When pagination params are omitted, returns at most 128 items as a flat array for backward compatibility.
+Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via &#x60;page&#x60;/&#x60;pageSize&#x60; query parameters. &#x60;from&#x60; / &#x60;to&#x60; (UTC, ISO 8601, inclusive; D111) and &#x60;zone&#x60; (exact zone; D113) narrow the history; &#x60;signalDateTime&#x60; is UTC and every item carries the subscriber\&#39;s resolved &#x60;timeZone&#x60;.
 
 ### Example
 
@@ -1735,6 +1814,12 @@ async function example() {
     page: 56,
     // number (optional)
     pageSize: 56,
+    // Date (optional)
+    from: 2013-10-20T19:20:30+01:00,
+    // Date (optional)
+    to: 2013-10-20T19:20:30+01:00,
+    // string (optional)
+    zone: zone_example,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies GetSideSignalsRequest;
@@ -1759,6 +1844,9 @@ example().catch(console.error);
 | **id** | `string` |  | [Defaults to `undefined`] |
 | **page** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **pageSize** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **to** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **zone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -2167,7 +2255,7 @@ example().catch(console.error);
 
 List subscribers with filtering, sorting and pagination
 
-Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-startDate,sideNo&#x60;). Advanced search: every id dimension (&#x60;brandId&#x60;, &#x60;modelId&#x60;, &#x60;protocolId&#x60;, &#x60;cityId&#x60;, &#x60;districtId&#x60;, &#x60;regionId&#x60;, &#x60;accountTypeId&#x60;, &#x60;sideTypeId&#x60;, &#x60;monitoringCenterId&#x60;, &#x60;installerId&#x60;, &#x60;receiverId&#x60;, &#x60;customerId&#x60;, &#x60;dealerIds&#x60;) takes a comma-separated list and has a &#x60;...Not&#x60; counterpart that excludes instead of includes. Within one dimension the values are OR\&#39;ed, dimensions are AND\&#39;ed, and excluding a dimension never drops rows that have no value for it at all. &#x60;name&#x60;, &#x60;address&#x60;, &#x60;serialNumber&#x60;, &#x60;comment&#x60; and &#x60;phone&#x60; are substring matches with the same &#x60;...Not&#x60; counterparts; &#x60;sideNoFrom&#x60;/&#x60;To&#x60;, &#x60;installDateFrom&#x60;/&#x60;To&#x60;, &#x60;startDateFrom&#x60;/&#x60;To&#x60;, &#x60;endDateFrom&#x60;/&#x60;To&#x60; and &#x60;lastSignalFrom&#x60;/&#x60;To&#x60; are inclusive ranges. &#x60;labelId&#x60; / &#x60;labelIdNot&#x60; take label ids (&#x60;/v1/reference/labels&#x60;): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\&#39;s role cannot see (D77) is refused with 403.
+Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via &#x60;sort&#x60; parameter (e.g. &#x60;-startDate,sideNo&#x60;). Advanced search: every id dimension (&#x60;brandId&#x60;, &#x60;modelId&#x60;, &#x60;protocolId&#x60;, &#x60;cityId&#x60;, &#x60;districtId&#x60;, &#x60;regionId&#x60;, &#x60;accountTypeId&#x60;, &#x60;sideTypeId&#x60;, &#x60;monitoringCenterId&#x60;, &#x60;installerId&#x60;, &#x60;receiverId&#x60;, &#x60;customerId&#x60;, &#x60;dealerIds&#x60;) takes a comma-separated list and has a &#x60;...Not&#x60; counterpart that excludes instead of includes. Within one dimension the values are OR\&#39;ed, dimensions are AND\&#39;ed, and excluding a dimension never drops rows that have no value for it at all. &#x60;name&#x60;, &#x60;address&#x60;, &#x60;serialNumber&#x60;, &#x60;comment&#x60; and &#x60;phone&#x60; are substring matches with the same &#x60;...Not&#x60; counterparts; &#x60;sideNoFrom&#x60;/&#x60;To&#x60;, &#x60;installDateFrom&#x60;/&#x60;To&#x60;, &#x60;startDateFrom&#x60;/&#x60;To&#x60;, &#x60;endDateFrom&#x60;/&#x60;To&#x60; and &#x60;lastSignalFrom&#x60;/&#x60;To&#x60; are inclusive ranges. &#x60;labelId&#x60; / &#x60;labelIdNot&#x60; take label ids (&#x60;/v1/reference/labels&#x60;): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\&#39;s role cannot see (D77) is refused with 403. A mobile user sees its linked subscribers; CloudAlarm subscribers only on the CloudAlarm installation (&#x60;CLOUDALARM&#x3D;true&#x60;), as the customer API showed them (D113).
 
 ### Example
 
@@ -2596,6 +2684,90 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## pairSideDevice
+
+> PairDeviceResponse pairSideDevice(sideId, pairDeviceRequest, xCorrelationId, idempotencyKey)
+
+Pair a device with a subscriber (mobile only; placeholder)
+
+Ported as the customer API has it: validates &#x60;serialNumber&#x60; and answers it back with the subscriber number. Nothing is stored yet. 422 &#x60;SIDE_MOBILE.SERIAL_NUMBER_REQUIRED&#x60; when empty.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { PairSideDeviceRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // PairDeviceRequest
+    pairDeviceRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies PairSideDeviceRequest;
+
+  try {
+    const data = await api.pairSideDevice(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **pairDeviceRequest** | [PairDeviceRequest](PairDeviceRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**PairDeviceResponse**](PairDeviceResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 

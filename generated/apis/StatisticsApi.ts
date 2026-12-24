@@ -134,7 +134,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a list of subscriber details filtered by status type. Valid types: no-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
+     * Returns a list of subscriber details filtered by status type. Valid types: no-signal, no-recent-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
      * Drill-down list of dealer subscribers by status category
      */
     async getDealerSidesByStatusRaw(requestParameters: StatisticsApiGetDealerSidesByStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealerSidesByStatusResponse>> {
@@ -145,7 +145,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a list of subscriber details filtered by status type. Valid types: no-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
+     * Returns a list of subscriber details filtered by status type. Valid types: no-signal, no-recent-signal, communication-lost, communication-restored, technical-service, active, inactive. Dealer ID is derived from the token (R4).
      * Drill-down list of dealer subscribers by status category
      */
     async getDealerSidesByStatus(requestParameters: StatisticsApiGetDealerSidesByStatusRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealerSidesByStatusResponse> {
@@ -185,7 +185,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, and communication lost/restored side counts. Dealer ID is derived from the token (R4).
+     * Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, active sides silent for 7 days (`noRecentSignalSides`, D111), and communication lost/restored side counts. Dealer ID is derived from the token (R4).
      * Statistics for the authenticated dealer\'s subscribers
      */
     async getDealerStatisticsRaw(requestParameters: StatisticsApiGetDealerStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealerStatisticsResponse>> {
@@ -196,7 +196,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, and communication lost/restored side counts. Dealer ID is derived from the token (R4).
+     * Returns subscriber counts (total, active, inactive, system open/closed), technical service count, signals in the last 7 days, NTS (no signal) sides, active sides silent for 7 days (`noRecentSignalSides`, D111), and communication lost/restored side counts. Dealer ID is derived from the token (R4).
      * Statistics for the authenticated dealer\'s subscribers
      */
     async getDealerStatistics(requestParameters: StatisticsApiGetDealerStatisticsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealerStatisticsResponse> {

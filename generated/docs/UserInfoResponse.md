@@ -13,6 +13,8 @@ Name | Type
 `monitoringCenterName` | string
 `dealerId` | string
 `dealerName` | string
+`email` | string
+`canManageSides` | boolean
 `extension` | string
 `scopes` | Array&lt;string&gt;
 `allowedAlarmCategories` | [Array&lt;AlarmCategoryAssignment&gt;](AlarmCategoryAssignment.md)
@@ -23,6 +25,8 @@ Name | Type
 `remoteArmEnabled` | boolean
 `canImpersonate` | boolean
 `impersonatedBy` | [ImpersonatorInfo](ImpersonatorInfo.md)
+`mobileUserId` | string
+`phone` | string
 
 ## Example
 
@@ -38,6 +42,8 @@ const example = {
   "monitoringCenterName": null,
   "dealerId": null,
   "dealerName": null,
+  "email": null,
+  "canManageSides": null,
   "extension": null,
   "scopes": null,
   "allowedAlarmCategories": null,
@@ -48,6 +54,8 @@ const example = {
   "remoteArmEnabled": null,
   "canImpersonate": null,
   "impersonatedBy": null,
+  "mobileUserId": null,
+  "phone": null,
 } satisfies UserInfoResponse
 
 console.log(example)

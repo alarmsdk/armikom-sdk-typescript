@@ -64,6 +64,16 @@ import {
     EffectiveSideHolidayItemToJSON,
 } from '../models/EffectiveSideHolidayItem';
 import {
+    type PairDeviceRequest,
+    PairDeviceRequestFromJSON,
+    PairDeviceRequestToJSON,
+} from '../models/PairDeviceRequest';
+import {
+    type PairDeviceResponse,
+    PairDeviceResponseFromJSON,
+    PairDeviceResponseToJSON,
+} from '../models/PairDeviceResponse';
+import {
     type PostActivity422Response,
     PostActivity422ResponseFromJSON,
     PostActivity422ResponseToJSON,
@@ -98,6 +108,11 @@ import {
     SideControlItemFromJSON,
     SideControlItemToJSON,
 } from '../models/SideControlItem';
+import {
+    type SideDealerInfoResponse,
+    SideDealerInfoResponseFromJSON,
+    SideDealerInfoResponseToJSON,
+} from '../models/SideDealerInfoResponse';
 import {
     type SideDetailResponse,
     SideDetailResponseFromJSON,
@@ -284,6 +299,11 @@ export interface SubscribersApiGetSideControlsRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscribersApiGetSideDealerRequest {
+    sideId: string;
+    xCorrelationId?: string;
+}
+
 export interface SubscribersApiGetSideDeletePreviewRequest {
     sideId: string;
     xCorrelationId?: string;
@@ -324,6 +344,9 @@ export interface SubscribersApiGetSideSignalsRequest {
     id: string;
     page?: number;
     pageSize?: number;
+    from?: Date;
+    to?: Date;
+    zone?: string;
     xCorrelationId?: string;
 }
 
@@ -436,6 +459,13 @@ export interface SubscribersApiListDeletedSidesRequest {
     limit?: number;
     offset?: number;
     xCorrelationId?: string;
+}
+
+export interface SubscribersApiPairSideDeviceRequest {
+    sideId: string;
+    pairDeviceRequest: PairDeviceRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface SubscribersApiPreviewSideEndDateBatchRequest {
@@ -1378,6 +1408,65 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getSideDealer without sending the request
+     */
+    async getSideDealerRequestOpts(requestParameters: SubscribersApiGetSideDealerRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling getSideDealer().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/dealer`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Contact card of the subscriber\'s dealer, with its related (parent) dealer in brief. `logo` is base64. 404 `SIDE_MOBILE.NO_DEALER` when no dealer is assigned.
+     * The dealer (installer) that serves a subscriber
+     */
+    async getSideDealerRaw(requestParameters: SubscribersApiGetSideDealerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideDealerInfoResponse>> {
+        const requestOptions = await this.getSideDealerRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideDealerInfoResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Contact card of the subscriber\'s dealer, with its related (parent) dealer in brief. `logo` is base64. 404 `SIDE_MOBILE.NO_DEALER` when no dealer is assigned.
+     * The dealer (installer) that serves a subscriber
+     */
+    async getSideDealer(requestParameters: SubscribersApiGetSideDealerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideDealerInfoResponse> {
+        const response = await this.getSideDealerRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getSideDeletePreview without sending the request
      */
     async getSideDeletePreviewRequestOpts(requestParameters: SubscribersApiGetSideDeletePreviewRequest): Promise<runtime.RequestOpts> {
@@ -1811,6 +1900,18 @@ export class SubscribersApi extends runtime.BaseAPI {
             queryParameters['pageSize'] = requestParameters['pageSize'];
         }
 
+        if (requestParameters['from'] != null) {
+            queryParameters['from'] = (requestParameters['from'] as any).toISOString();
+        }
+
+        if (requestParameters['to'] != null) {
+            queryParameters['to'] = (requestParameters['to'] as any).toISOString();
+        }
+
+        if (requestParameters['zone'] != null) {
+            queryParameters['zone'] = requestParameters['zone'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['xCorrelationId'] != null) {
@@ -1838,7 +1939,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via `page`/`pageSize` query parameters. When pagination params are omitted, returns at most 128 items as a flat array for backward compatibility.
+     * Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via `page`/`pageSize` query parameters. `from` / `to` (UTC, ISO 8601, inclusive; D111) and `zone` (exact zone; D113) narrow the history; `signalDateTime` is UTC and every item carries the subscriber\'s resolved `timeZone`.
      * Get signal history for a subscriber
      */
     async getSideSignalsRaw(requestParameters: SubscribersApiGetSideSignalsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSignalHistoryItemPagedResult>> {
@@ -1849,7 +1950,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via `page`/`pageSize` query parameters. When pagination params are omitted, returns at most 128 items as a flat array for backward compatibility.
+     * Returns signal events for the specified subscriber, ordered by signal date descending. Supports pagination via `page`/`pageSize` query parameters. `from` / `to` (UTC, ISO 8601, inclusive; D111) and `zone` (exact zone; D113) narrow the history; `signalDateTime` is UTC and every item carries the subscriber\'s resolved `timeZone`.
      * Get signal history for a subscriber
      */
     async getSideSignals(requestParameters: SubscribersApiGetSideSignalsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSignalHistoryItemPagedResult> {
@@ -2440,7 +2541,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `receiverId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
+     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `receiverId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403. A mobile user sees its linked subscribers; CloudAlarm subscribers only on the CloudAlarm installation (`CLOUDALARM=true`), as the customer API showed them (D113).
      * List subscribers with filtering, sorting and pagination
      */
     async getSidesRaw(requestParameters: SubscribersApiGetSidesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideListItemPagedResult>> {
@@ -2451,7 +2552,7 @@ export class SubscribersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `receiverId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403.
+     * Returns a paginated list of subscribers visible to the current user. Operators see sides scoped to their monitoring center; dealers see only their own sides. Default sort is by start date descending. Supports multi-field sort via `sort` parameter (e.g. `-startDate,sideNo`). Advanced search: every id dimension (`brandId`, `modelId`, `protocolId`, `cityId`, `districtId`, `regionId`, `accountTypeId`, `sideTypeId`, `monitoringCenterId`, `installerId`, `receiverId`, `customerId`, `dealerIds`) takes a comma-separated list and has a `...Not` counterpart that excludes instead of includes. Within one dimension the values are OR\'ed, dimensions are AND\'ed, and excluding a dimension never drops rows that have no value for it at all. `name`, `address`, `serialNumber`, `comment` and `phone` are substring matches with the same `...Not` counterparts; `sideNoFrom`/`To`, `installDateFrom`/`To`, `startDateFrom`/`To`, `endDateFrom`/`To` and `lastSignalFrom`/`To` are inclusive ranges. `labelId` / `labelIdNot` take label ids (`/v1/reference/labels`): subscribers carrying any of them, or none of them. Filtering or sorting by a field the caller\'s role cannot see (D77) is refused with 403. A mobile user sees its linked subscribers; CloudAlarm subscribers only on the CloudAlarm installation (`CLOUDALARM=true`), as the customer API showed them (D113).
      * List subscribers with filtering, sorting and pagination
      */
     async getSides(requestParameters: SubscribersApiGetSidesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideListItemPagedResult> {
@@ -2594,6 +2695,79 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async listDeletedSides(requestParameters: SubscribersApiListDeletedSidesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeletedSideListItemPagedResult> {
         const response = await this.listDeletedSidesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for pairSideDevice without sending the request
+     */
+    async pairSideDeviceRequestOpts(requestParameters: SubscribersApiPairSideDeviceRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling pairSideDevice().'
+            );
+        }
+
+        if (requestParameters['pairDeviceRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pairDeviceRequest',
+                'Required parameter "pairDeviceRequest" was null or undefined when calling pairSideDevice().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/pair-device`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PairDeviceRequestToJSON(requestParameters['pairDeviceRequest']),
+        };
+    }
+
+    /**
+     * Ported as the customer API has it: validates `serialNumber` and answers it back with the subscriber number. Nothing is stored yet. 422 `SIDE_MOBILE.SERIAL_NUMBER_REQUIRED` when empty.
+     * Pair a device with a subscriber (mobile only; placeholder)
+     */
+    async pairSideDeviceRaw(requestParameters: SubscribersApiPairSideDeviceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PairDeviceResponse>> {
+        const requestOptions = await this.pairSideDeviceRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PairDeviceResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Ported as the customer API has it: validates `serialNumber` and answers it back with the subscriber number. Nothing is stored yet. 422 `SIDE_MOBILE.SERIAL_NUMBER_REQUIRED` when empty.
+     * Pair a device with a subscriber (mobile only; placeholder)
+     */
+    async pairSideDevice(requestParameters: SubscribersApiPairSideDeviceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PairDeviceResponse> {
+        const response = await this.pairSideDeviceRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

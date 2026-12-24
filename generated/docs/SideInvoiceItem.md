@@ -11,6 +11,9 @@ Name | Type
 `date` | Date
 `amount` | number
 `paid` | boolean
+`agreementStartDate` | Date
+`agreementEndDate` | Date
+`agreementAmount` | number
 
 ## Example
 
@@ -24,6 +27,9 @@ const example = {
   "date": null,
   "amount": null,
   "paid": null,
+  "agreementStartDate": null,
+  "agreementEndDate": null,
+  "agreementAmount": null,
 } satisfies SideInvoiceItem
 
 console.log(example)

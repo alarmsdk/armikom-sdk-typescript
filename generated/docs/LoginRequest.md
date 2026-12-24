@@ -13,6 +13,10 @@ Name | Type
 `fcmToken` | string
 `deviceName` | string
 `platform` | string
+`dealerId` | string
+`deviceType` | string
+`osVersion` | string
+`appVersion` | string
 
 ## Example
 
@@ -28,6 +32,10 @@ const example = {
   "fcmToken": null,
   "deviceName": null,
   "platform": null,
+  "dealerId": null,
+  "deviceType": null,
+  "osVersion": null,
+  "appVersion": null,
 } satisfies LoginRequest
 
 console.log(example)
