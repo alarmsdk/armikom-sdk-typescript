@@ -12,6 +12,7 @@ Name | Type
 `areaNo` | number
 `source` | string
 `phase` | string
+`armingTo` | string
 `delayRemainingSeconds` | number
 `ready` | boolean
 `openZones` | Array&lt;number&gt;
@@ -30,6 +31,7 @@ const example = {
   "areaNo": null,
   "source": null,
   "phase": null,
+  "armingTo": null,
   "delayRemainingSeconds": null,
   "ready": null,
   "openZones": null,

@@ -56,6 +56,12 @@ export interface SidePanelStatusResponse {
      */
     phase?: string | null;
     /**
+     * armed or stayArmed while `phase` is exitDelay: the state the delay leads to (`state` is still the one before).
+     * @type {string}
+     * @memberof SidePanelStatusResponse
+     */
+    armingTo?: string | null;
+    /**
      * Seconds left of the entry or exit delay; null when not reported.
      * @type {number}
      * @memberof SidePanelStatusResponse
@@ -104,6 +110,7 @@ export function SidePanelStatusResponseFromJSONTyped(json: any, ignoreDiscrimina
         'areaNo': json['areaNo'] === undefined ? undefined : json['areaNo'] === null ? null : json['areaNo'],
         'source': json['source'] === undefined ? undefined : json['source'] === null ? null : json['source'],
         'phase': json['phase'] === undefined ? undefined : json['phase'] === null ? null : json['phase'],
+        'armingTo': json['armingTo'] === undefined ? undefined : json['armingTo'] === null ? null : json['armingTo'],
         'delayRemainingSeconds': json['delayRemainingSeconds'] === undefined ? undefined : json['delayRemainingSeconds'] === null ? null : json['delayRemainingSeconds'],
         'ready': json['ready'] === undefined ? undefined : json['ready'] === null ? null : json['ready'],
         'openZones': json['openZones'] === undefined ? undefined : json['openZones'] === null ? null : json['openZones'],
@@ -128,6 +135,7 @@ export function SidePanelStatusResponseToJSONTyped(value?: SidePanelStatusRespon
         'areaNo': value['areaNo'],
         'source': value['source'],
         'phase': value['phase'],
+        'armingTo': value['armingTo'],
         'delayRemainingSeconds': value['delayRemainingSeconds'],
         'ready': value['ready'],
         'openZones': value['openZones'],

@@ -8,9 +8,12 @@ Name | Type
 ------------ | -------------
 `control` | boolean
 `bypassZones` | boolean
+`edit` | boolean
 `install` | boolean
 `manageUsers` | boolean
 `grantAccess` | boolean
+`testSignal` | boolean
+`testSiren` | boolean
 `restart` | boolean
 `needsTechnicianAccess` | boolean
 
@@ -23,9 +26,12 @@ import type { SidePanelDevicePermissionsResponse } from ''
 const example = {
   "control": null,
   "bypassZones": null,
+  "edit": null,
   "install": null,
   "manageUsers": null,
   "grantAccess": null,
+  "testSignal": null,
+  "testSiren": null,
   "restart": null,
   "needsTechnicianAccess": null,
 } satisfies SidePanelDevicePermissionsResponse

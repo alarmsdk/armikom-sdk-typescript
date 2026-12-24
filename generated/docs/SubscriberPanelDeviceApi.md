@@ -13,12 +13,12 @@ All URIs are relative to *http://localhost*
 | [**getSidePanelPairing**](SubscriberPanelDeviceApi.md#getsidepanelpairing) | **GET** /v1/sides/{sideId}/panel/device/pairing | Is the panel looking for sensors, and which ones joined |
 | [**getSidePanelSettings**](SubscriberPanelDeviceApi.md#getsidepanelsettings) | **GET** /v1/sides/{sideId}/panel/device/settings | Panel settings: timing, partitions, zones, sensors, users, network |
 | [**getSidePanelTelemetry**](SubscriberPanelDeviceApi.md#getsidepaneltelemetry) | **GET** /v1/sides/{sideId}/panel/device/telemetry | Health reports of the panel, newest first |
+| [**handOverSidePanel**](SubscriberPanelDeviceApi.md#handoversidepanel) | **POST** /v1/sides/{sideId}/panel/device/handover | Hand the installation over to the customer |
 | [**refreshSidePanelDevice**](SubscriberPanelDeviceApi.md#refreshsidepaneldevice) | **POST** /v1/sides/{sideId}/panel/device/refresh | Ask the panel for its state now |
 | [**releaseSidePanel**](SubscriberPanelDeviceApi.md#releasesidepanel) | **DELETE** /v1/sides/{sideId}/panel/device/claim | Take the panel off the subscriber and free it |
 | [**removeSidePanelDeviceSensor**](SubscriberPanelDeviceApi.md#removesidepaneldevicesensor) | **DELETE** /v1/sides/{sideId}/panel/device/sensors/{sensorNo} | Remove a sensor from the panel |
 | [**restartSidePanel**](SubscriberPanelDeviceApi.md#restartsidepanel) | **POST** /v1/sides/{sideId}/panel/device/restart | Restart the panel |
 | [**sendSidePanelTestSignal**](SubscriberPanelDeviceApi.md#sendsidepaneltestsignal) | **POST** /v1/sides/{sideId}/panel/device/test-signal | Make the panel send a test signal to the centre |
-| [**setSidePanelHandover**](SubscriberPanelDeviceApi.md#setsidepanelhandover) | **PUT** /v1/sides/{sideId}/panel/device/handover | Hand the installation over to the customer |
 | [**setSidePanelTechnicianAccess**](SubscriberPanelDeviceApi.md#setsidepaneltechnicianaccess) | **PUT** /v1/sides/{sideId}/panel/device/technician-access | Let a technician change the panel for a while (customer only) |
 | [**setSidePanelWalkTest**](SubscriberPanelDeviceApi.md#setsidepanelwalktest) | **PUT** /v1/sides/{sideId}/panel/device/walk-test | Start or end the walk test |
 | [**silenceSidePanelSiren**](SubscriberPanelDeviceApi.md#silencesidepanelsiren) | **POST** /v1/sides/{sideId}/panel/device/silence | Silence the siren without disarming |
@@ -37,7 +37,7 @@ All URIs are relative to *http://localhost*
 
 Give an Armikom Panel to the subscriber
 
-Takes the serial number and claim code from the panel\&#39;s QR label, binds the panel to this centre in the device registry, then sets the subscriber\&#39;s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.CLAIM_CODE_INVALID, 404 PANEL_DEVICE.SERIAL_UNKNOWN, 409 PANEL_DEVICE.ALREADY_CLAIMED (bound to a centre), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
+Takes the serial number and claim code from the panel\&#39;s QR label, binds the panel to this centre in the device registry, then sets the subscriber\&#39;s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.SERIAL_INVALID (not a serial number), 422 PANEL_DEVICE.CLAIM_CODE_INVALID (wrong code or unknown serial number; which of the two is not told), 429 PANEL_DEVICE.CLAIM_LIMITED (too many wrong codes, wait 15 minutes), 409 PANEL_DEVICE.ALREADY_CLAIMED (another centre has it), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber of this centre has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 409 PANEL_DEVICE.REVOKED, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
 
 ### Example
 
@@ -111,6 +111,7 @@ example().catch(console.error);
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **429** | Too Many Requests |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
@@ -123,7 +124,7 @@ example().catch(console.error);
 
 Add a panel user
 
-The user number is returned as &#x60;assignedNo&#x60;. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+For the customer, and for a technician until handover. The user number is returned as &#x60;assignedNo&#x60;. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 
@@ -211,7 +212,7 @@ example().catch(console.error);
 
 Delete a panel user
 
-404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+User 1, the owner, cannot be deleted (422). 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 
@@ -771,6 +772,91 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## handOverSidePanel
+
+> handOverSidePanel(sideId, xCorrelationId, idempotencyKey)
+
+Hand the installation over to the customer
+
+Afterwards a technician can change the panel only for the time the customer grants, and never its users. It cannot be taken back; only a factory reset on the panel starts a new installation. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscriberPanelDeviceApi,
+} from '';
+import type { HandOverSidePanelRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscriberPanelDeviceApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies HandOverSidePanelRequest;
+
+  try {
+    const data = await api.handOverSidePanel(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **423** | Locked |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **504** | Gateway Timeout |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## refreshSidePanelDevice
 
 > SidePanelDeviceResponse refreshSidePanelDevice(sideId, xCorrelationId, idempotencyKey)
@@ -1191,91 +1277,6 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## setSidePanelHandover
-
-> setSidePanelHandover(sideId, sidePanelHandoverRequest, xCorrelationId)
-
-Hand the installation over to the customer
-
-After handover a technician can change the panel only for the time the customer grants. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
-
-### Example
-
-```ts
-import {
-  Configuration,
-  SubscriberPanelDeviceApi,
-} from '';
-import type { SetSidePanelHandoverRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const config = new Configuration({ 
-    // Configure HTTP bearer authorization: Bearer
-    accessToken: "YOUR BEARER TOKEN",
-  });
-  const api = new SubscriberPanelDeviceApi(config);
-
-  const body = {
-    // string
-    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-    // SidePanelHandoverRequest
-    sidePanelHandoverRequest: ...,
-    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
-    xCorrelationId: xCorrelationId_example,
-  } satisfies SetSidePanelHandoverRequest;
-
-  try {
-    const data = await api.setSidePanelHandover(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **sideId** | `string` |  | [Defaults to `undefined`] |
-| **sidePanelHandoverRequest** | [SidePanelHandoverRequest](SidePanelHandoverRequest.md) |  | |
-| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
-
-### Return type
-
-`void` (Empty response body)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/problem+json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **423** | Locked |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **504** | Gateway Timeout |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
 ## setSidePanelTechnicianAccess
 
 > setSidePanelTechnicianAccess(sideId, sidePanelTechnicianAccessRequest, xCorrelationId)
@@ -1537,7 +1538,7 @@ example().catch(console.error);
 
 Look for new sensors
 
-With &#x60;hardwareId&#x60; and &#x60;installCode&#x60; only that sensor may join; without them any sensor with an install code known to the panel, or with &#x60;allowDefaultKey&#x60; any sensor. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+Either &#x60;hardwareId&#x60; and &#x60;installCode&#x60; from the sensor\&#39;s label, and only that sensor may join; or &#x60;allowDefaultKey&#x60;, and any sensor nearby may. 409 PANEL_BUSY when pairing is already open. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 
@@ -1793,7 +1794,7 @@ example().catch(console.error);
 
 Rename a sensor, move it to a zone, enable or disable it
 
-Fields left out keep their value. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+Fields left out keep their value. The customer may change &#x60;name&#x60; and &#x60;userNo&#x60;, a technician everything. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 
@@ -1881,7 +1882,7 @@ example().catch(console.error);
 
 Change panel settings
 
-Partial: a section or field left out keeps its value. All changes are applied, or none. Send the &#x60;revision&#x60; you edited as &#x60;baseRevision&#x60;; 409 SETTINGS_CONFLICT when somebody changed the settings since. A customer may change wifi, lte and localAccess, a technician the rest. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+Partial: a section or field left out keeps its value. All changes are applied, or none. Send the &#x60;revision&#x60; you edited as &#x60;baseRevision&#x60;; 409 SETTINGS_CONFLICT when somebody changed the settings since. The customer may change general, wifi, lte, localAccess, partition names, and zone names and chimes; a technician everything, but localAccess only until handover. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 
@@ -1966,7 +1967,7 @@ example().catch(console.error);
 
 Change a panel user, or the user\&#39;s code
 
-Fields left out keep their value; an empty &#x60;code&#x60; or &#x60;duressCode&#x60; removes it. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+Fields left out keep their value; an empty &#x60;code&#x60; or &#x60;duressCode&#x60; removes it (without a code the duress code goes too). User 1 is the owner: always enabled, role owner. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
 
 ### Example
 

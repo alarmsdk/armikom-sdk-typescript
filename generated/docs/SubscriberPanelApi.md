@@ -27,7 +27,7 @@ All URIs are relative to *http://localhost*
 
 Arm (away) the subscriber\&#39;s panel
 
-Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
+Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones &#x3D; [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
 
 ### Example
 
@@ -100,7 +100,9 @@ example().catch(console.error);
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **423** | Locked |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **504** | Gateway Timeout |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -112,7 +114,7 @@ example().catch(console.error);
 
 Disarm the subscriber\&#39;s panel
 
-Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
+Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones &#x3D; [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
 
 ### Example
 
@@ -185,7 +187,9 @@ example().catch(console.error);
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **423** | Locked |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **504** | Gateway Timeout |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -1101,7 +1105,7 @@ example().catch(console.error);
 
 Stay (home) arm the subscriber\&#39;s panel
 
-Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
+Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode &#x3D; the protocol\&#39;s code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones &#x3D; [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response\&#39;s sentCommand is then \&#39;toggle\&#39; (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.
 
 ### Example
 
@@ -1174,7 +1178,9 @@ example().catch(console.error);
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **423** | Locked |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **504** | Gateway Timeout |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

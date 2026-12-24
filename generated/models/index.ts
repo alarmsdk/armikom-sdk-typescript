@@ -476,7 +476,6 @@ export * from './SidePanelEventActorResponse';
 export * from './SidePanelEventResponse';
 export * from './SidePanelEventsResponse';
 export * from './SidePanelGeneralSettingsUpdate';
-export * from './SidePanelHandoverRequest';
 export * from './SidePanelLatencyResponse';
 export * from './SidePanelLinkKind';
 export * from './SidePanelLinkResponse';

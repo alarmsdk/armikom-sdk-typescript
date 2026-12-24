@@ -581,7 +581,6 @@ docs/SidePanelEventActorResponse.md
 docs/SidePanelEventResponse.md
 docs/SidePanelEventsResponse.md
 docs/SidePanelGeneralSettingsUpdate.md
-docs/SidePanelHandoverRequest.md
 docs/SidePanelLatencyResponse.md
 docs/SidePanelLinkKind.md
 docs/SidePanelLinkResponse.md
@@ -1314,7 +1313,6 @@ models/SidePanelEventActorResponse.ts
 models/SidePanelEventResponse.ts
 models/SidePanelEventsResponse.ts
 models/SidePanelGeneralSettingsUpdate.ts
-models/SidePanelHandoverRequest.ts
 models/SidePanelLatencyResponse.ts
 models/SidePanelLinkKind.ts
 models/SidePanelLinkResponse.ts

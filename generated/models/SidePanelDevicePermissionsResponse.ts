@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface SidePanelDevicePermissionsResponse {
     /**
-     * Arm, disarm, silence the siren.
+     * Arm, disarm, silence the siren. False also while the centre has remote management switched off.
      * @type {boolean}
      * @memberof SidePanelDevicePermissionsResponse
      */
@@ -32,13 +32,19 @@ export interface SidePanelDevicePermissionsResponse {
      */
     bypassZones?: boolean;
     /**
-     * Zones, timing, partitions, sensors, pairing, walk test, handover.
+     * Names of the panel, zones, partitions and sensors, a zone's chime, language and time zone, Wi-Fi and LTE.
+     * @type {boolean}
+     * @memberof SidePanelDevicePermissionsResponse
+     */
+    edit?: boolean;
+    /**
+     * Everything else about zones, sensors and partitions; timing, pairing, walk test, handover.
      * @type {boolean}
      * @memberof SidePanelDevicePermissionsResponse
      */
     install?: boolean;
     /**
-     * Panel users, network and local access.
+     * Panel users and local access. A technician only until handover; the customer's grant does not open it.
      * @type {boolean}
      * @memberof SidePanelDevicePermissionsResponse
      */
@@ -54,9 +60,21 @@ export interface SidePanelDevicePermissionsResponse {
      * @type {boolean}
      * @memberof SidePanelDevicePermissionsResponse
      */
+    testSignal?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SidePanelDevicePermissionsResponse
+     */
+    testSiren?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SidePanelDevicePermissionsResponse
+     */
     restart?: boolean;
     /**
-     * `install` would be true with the customer's permission: ask them to open technician access.
+     * A technician can change nothing until the customer opens technician access: ask them to.
      * @type {boolean}
      * @memberof SidePanelDevicePermissionsResponse
      */
@@ -82,9 +100,12 @@ export function SidePanelDevicePermissionsResponseFromJSONTyped(json: any, ignor
         
         'control': json['control'] == null ? undefined : json['control'],
         'bypassZones': json['bypassZones'] == null ? undefined : json['bypassZones'],
+        'edit': json['edit'] == null ? undefined : json['edit'],
         'install': json['install'] == null ? undefined : json['install'],
         'manageUsers': json['manageUsers'] == null ? undefined : json['manageUsers'],
         'grantAccess': json['grantAccess'] == null ? undefined : json['grantAccess'],
+        'testSignal': json['testSignal'] == null ? undefined : json['testSignal'],
+        'testSiren': json['testSiren'] == null ? undefined : json['testSiren'],
         'restart': json['restart'] == null ? undefined : json['restart'],
         'needsTechnicianAccess': json['needsTechnicianAccess'] == null ? undefined : json['needsTechnicianAccess'],
     };
@@ -103,9 +124,12 @@ export function SidePanelDevicePermissionsResponseToJSONTyped(value?: SidePanelD
         
         'control': value['control'],
         'bypassZones': value['bypassZones'],
+        'edit': value['edit'],
         'install': value['install'],
         'manageUsers': value['manageUsers'],
         'grantAccess': value['grantAccess'],
+        'testSignal': value['testSignal'],
+        'testSiren': value['testSiren'],
         'restart': value['restart'],
         'needsTechnicianAccess': value['needsTechnicianAccess'],
     };

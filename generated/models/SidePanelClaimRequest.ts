@@ -26,7 +26,7 @@ export interface SidePanelClaimRequest {
      */
     serialNumber?: string | null;
     /**
-     * The code after `#` in the label's QR link. Write only.
+     * The code after `#` in the label's QR link: 10–32 letters and digits, dashes and case do not matter. Write only.
      * @type {string}
      * @memberof SidePanelClaimRequest
      */

@@ -49,11 +49,6 @@ import {
     SidePanelEventsResponseToJSON,
 } from '../models/SidePanelEventsResponse';
 import {
-    type SidePanelHandoverRequest,
-    SidePanelHandoverRequestFromJSON,
-    SidePanelHandoverRequestToJSON,
-} from '../models/SidePanelHandoverRequest';
-import {
     type SidePanelPairingRequest,
     SidePanelPairingRequestFromJSON,
     SidePanelPairingRequestToJSON,
@@ -162,6 +157,12 @@ export interface SubscriberPanelDeviceApiGetSidePanelTelemetryRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscriberPanelDeviceApiHandOverSidePanelRequest {
+    sideId: string;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscriberPanelDeviceApiRefreshSidePanelDeviceRequest {
     sideId: string;
     xCorrelationId?: string;
@@ -190,12 +191,6 @@ export interface SubscriberPanelDeviceApiSendSidePanelTestSignalRequest {
     sideId: string;
     xCorrelationId?: string;
     idempotencyKey?: string;
-}
-
-export interface SubscriberPanelDeviceApiSetSidePanelHandoverRequest {
-    sideId: string;
-    sidePanelHandoverRequest: SidePanelHandoverRequest;
-    xCorrelationId?: string;
 }
 
 export interface SubscriberPanelDeviceApiSetSidePanelTechnicianAccessRequest {
@@ -314,7 +309,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Takes the serial number and claim code from the panel\'s QR label, binds the panel to this centre in the device registry, then sets the subscriber\'s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.CLAIM_CODE_INVALID, 404 PANEL_DEVICE.SERIAL_UNKNOWN, 409 PANEL_DEVICE.ALREADY_CLAIMED (bound to a centre), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
+     * Takes the serial number and claim code from the panel\'s QR label, binds the panel to this centre in the device registry, then sets the subscriber\'s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.SERIAL_INVALID (not a serial number), 422 PANEL_DEVICE.CLAIM_CODE_INVALID (wrong code or unknown serial number; which of the two is not told), 429 PANEL_DEVICE.CLAIM_LIMITED (too many wrong codes, wait 15 minutes), 409 PANEL_DEVICE.ALREADY_CLAIMED (another centre has it), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber of this centre has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 409 PANEL_DEVICE.REVOKED, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
      * Give an Armikom Panel to the subscriber
      */
     async claimSidePanelRaw(requestParameters: SubscriberPanelDeviceApiClaimSidePanelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelClaimResponse>> {
@@ -325,7 +320,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Takes the serial number and claim code from the panel\'s QR label, binds the panel to this centre in the device registry, then sets the subscriber\'s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.CLAIM_CODE_INVALID, 404 PANEL_DEVICE.SERIAL_UNKNOWN, 409 PANEL_DEVICE.ALREADY_CLAIMED (bound to a centre), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
+     * Takes the serial number and claim code from the panel\'s QR label, binds the panel to this centre in the device registry, then sets the subscriber\'s serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.SERIAL_INVALID (not a serial number), 422 PANEL_DEVICE.CLAIM_CODE_INVALID (wrong code or unknown serial number; which of the two is not told), 429 PANEL_DEVICE.CLAIM_LIMITED (too many wrong codes, wait 15 minutes), 409 PANEL_DEVICE.ALREADY_CLAIMED (another centre has it), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber of this centre has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 409 PANEL_DEVICE.REVOKED, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.
      * Give an Armikom Panel to the subscriber
      */
     async claimSidePanel(requestParameters: SubscriberPanelDeviceApiClaimSidePanelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelClaimResponse> {
@@ -387,7 +382,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * For the customer, and for a technician until handover. The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Add a panel user
      */
     async createSidePanelUserRaw(requestParameters: SubscriberPanelDeviceApiCreateSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelSettingsUpdateResponse>> {
@@ -398,7 +393,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * For the customer, and for a technician until handover. The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Add a panel user
      */
     async createSidePanelUser(requestParameters: SubscriberPanelDeviceApiCreateSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelSettingsUpdateResponse> {
@@ -454,7 +449,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * User 1, the owner, cannot be deleted (422). 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Delete a panel user
      */
     async deleteSidePanelUserRaw(requestParameters: SubscriberPanelDeviceApiDeleteSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -465,7 +460,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * User 1, the owner, cannot be deleted (422). 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Delete a panel user
      */
     async deleteSidePanelUser(requestParameters: SubscriberPanelDeviceApiDeleteSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -837,6 +832,68 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for handOverSidePanel without sending the request
+     */
+    async handOverSidePanelRequestOpts(requestParameters: SubscriberPanelDeviceApiHandOverSidePanelRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling handOverSidePanel().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/panel/device/handover`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Afterwards a technician can change the panel only for the time the customer grants, and never its users. It cannot be taken back; only a factory reset on the panel starts a new installation. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Hand the installation over to the customer
+     */
+    async handOverSidePanelRaw(requestParameters: SubscriberPanelDeviceApiHandOverSidePanelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.handOverSidePanelRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Afterwards a technician can change the panel only for the time the customer grants, and never its users. It cannot be taken back; only a factory reset on the panel starts a new installation. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Hand the installation over to the customer
+     */
+    async handOverSidePanel(requestParameters: SubscriberPanelDeviceApiHandOverSidePanelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.handOverSidePanelRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for refreshSidePanelDevice without sending the request
      */
     async refreshSidePanelDeviceRequestOpts(requestParameters: SubscriberPanelDeviceApiRefreshSidePanelDeviceRequest): Promise<runtime.RequestOpts> {
@@ -1152,74 +1209,6 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for setSidePanelHandover without sending the request
-     */
-    async setSidePanelHandoverRequestOpts(requestParameters: SubscriberPanelDeviceApiSetSidePanelHandoverRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sideId'] == null) {
-            throw new runtime.RequiredError(
-                'sideId',
-                'Required parameter "sideId" was null or undefined when calling setSidePanelHandover().'
-            );
-        }
-
-        if (requestParameters['sidePanelHandoverRequest'] == null) {
-            throw new runtime.RequiredError(
-                'sidePanelHandoverRequest',
-                'Required parameter "sidePanelHandoverRequest" was null or undefined when calling setSidePanelHandover().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['xCorrelationId'] != null) {
-            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("Bearer", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-
-        let urlPath = `/v1/sides/{sideId}/panel/device/handover`;
-        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
-
-        return {
-            path: urlPath,
-            method: 'PUT',
-            headers: headerParameters,
-            query: queryParameters,
-            body: SidePanelHandoverRequestToJSON(requestParameters['sidePanelHandoverRequest']),
-        };
-    }
-
-    /**
-     * After handover a technician can change the panel only for the time the customer grants. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
-     * Hand the installation over to the customer
-     */
-    async setSidePanelHandoverRaw(requestParameters: SubscriberPanelDeviceApiSetSidePanelHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.setSidePanelHandoverRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * After handover a technician can change the panel only for the time the customer grants. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
-     * Hand the installation over to the customer
-     */
-    async setSidePanelHandover(requestParameters: SubscriberPanelDeviceApiSetSidePanelHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.setSidePanelHandoverRaw(requestParameters, initOverrides);
-    }
-
-    /**
      * Creates request options for setSidePanelTechnicianAccess without sending the request
      */
     async setSidePanelTechnicianAccessRequestOpts(requestParameters: SubscriberPanelDeviceApiSetSidePanelTechnicianAccessRequest): Promise<runtime.RequestOpts> {
@@ -1464,7 +1453,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * With `hardwareId` and `installCode` only that sensor may join; without them any sensor with an install code known to the panel, or with `allowDefaultKey` any sensor. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Either `hardwareId` and `installCode` from the sensor\'s label, and only that sensor may join; or `allowDefaultKey`, and any sensor nearby may. 409 PANEL_BUSY when pairing is already open. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Look for new sensors
      */
     async startSidePanelPairingRaw(requestParameters: SubscriberPanelDeviceApiStartSidePanelPairingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelPairingResponse>> {
@@ -1475,7 +1464,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * With `hardwareId` and `installCode` only that sensor may join; without them any sensor with an install code known to the panel, or with `allowDefaultKey` any sensor. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Either `hardwareId` and `installCode` from the sensor\'s label, and only that sensor may join; or `allowDefaultKey`, and any sensor nearby may. 409 PANEL_BUSY when pairing is already open. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Look for new sensors
      */
     async startSidePanelPairing(requestParameters: SubscriberPanelDeviceApiStartSidePanelPairingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelPairingResponse> {
@@ -1662,7 +1651,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fields left out keep their value. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Fields left out keep their value. The customer may change `name` and `userNo`, a technician everything. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Rename a sensor, move it to a zone, enable or disable it
      */
     async updateSidePanelDeviceSensorRaw(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelDeviceSensorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelSettingsUpdateResponse>> {
@@ -1673,7 +1662,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fields left out keep their value. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Fields left out keep their value. The customer may change `name` and `userNo`, a technician everything. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Rename a sensor, move it to a zone, enable or disable it
      */
     async updateSidePanelDeviceSensor(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelDeviceSensorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelSettingsUpdateResponse> {
@@ -1731,7 +1720,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. A customer may change wifi, lte and localAccess, a technician the rest. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. The customer may change general, wifi, lte, localAccess, partition names, and zone names and chimes; a technician everything, but localAccess only until handover. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Change panel settings
      */
     async updateSidePanelSettingsRaw(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelSettingsUpdateResponse>> {
@@ -1742,7 +1731,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. A customer may change wifi, lte and localAccess, a technician the rest. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. The customer may change general, wifi, lte, localAccess, partition names, and zone names and chimes; a technician everything, but localAccess only until handover. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Change panel settings
      */
     async updateSidePanelSettings(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelSettingsUpdateResponse> {
@@ -1808,7 +1797,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fields left out keep their value; an empty `code` or `duressCode` removes it. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Fields left out keep their value; an empty `code` or `duressCode` removes it (without a code the duress code goes too). User 1 is the owner: always enabled, role owner. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Change a panel user, or the user\'s code
      */
     async updateSidePanelUserRaw(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SidePanelSettingsUpdateResponse>> {
@@ -1819,7 +1808,7 @@ export class SubscriberPanelDeviceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fields left out keep their value; an empty `code` or `duressCode` removes it. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
+     * Fields left out keep their value; an empty `code` or `duressCode` removes it (without a code the duress code goes too). User 1 is the owner: always enabled, role owner. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.
      * Change a panel user, or the user\'s code
      */
     async updateSidePanelUser(requestParameters: SubscriberPanelDeviceApiUpdateSidePanelUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SidePanelSettingsUpdateResponse> {

@@ -54,6 +54,12 @@ export interface SidePanelPartitionStateResponse {
     state?: SidePanelArmState;
     /**
      * 
+     * @type {SidePanelArmState}
+     * @memberof SidePanelPartitionStateResponse
+     */
+    armingTo?: SidePanelArmState;
+    /**
+     * 
      * @type {SidePanelPhase}
      * @memberof SidePanelPartitionStateResponse
      */
@@ -106,6 +112,7 @@ export function SidePanelPartitionStateResponseFromJSONTyped(json: any, ignoreDi
         'partitionNo': json['partitionNo'] == null ? undefined : json['partitionNo'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'state': json['state'] == null ? undefined : SidePanelArmStateFromJSON(json['state']),
+        'armingTo': json['armingTo'] == null ? undefined : SidePanelArmStateFromJSON(json['armingTo']),
         'phase': json['phase'] == null ? undefined : SidePanelPhaseFromJSON(json['phase']),
         'delayRemainingSeconds': json['delayRemainingSeconds'] == null ? undefined : json['delayRemainingSeconds'],
         'ready': json['ready'] == null ? undefined : json['ready'],
@@ -128,6 +135,7 @@ export function SidePanelPartitionStateResponseToJSONTyped(value?: SidePanelPart
         'partitionNo': value['partitionNo'],
         'name': value['name'],
         'state': SidePanelArmStateToJSON(value['state']),
+        'armingTo': SidePanelArmStateToJSON(value['armingTo']),
         'phase': SidePanelPhaseToJSON(value['phase']),
         'delayRemainingSeconds': value['delayRemainingSeconds'],
         'ready': value['ready'],

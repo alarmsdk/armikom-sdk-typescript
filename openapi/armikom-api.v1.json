@@ -96140,7 +96140,7 @@
           "Subscriber panel"
         ],
         "summary": "Arm (away) the subscriber's panel",
-        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
+        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones = [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
         "operationId": "ArmSidePanel",
         "parameters": [
           {
@@ -96436,8 +96436,160 @@
               }
             }
           },
+          "423": {
+            "description": "Locked",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
           "503": {
             "description": "Service Unavailable",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
             "headers": {
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
@@ -96537,7 +96689,7 @@
           "Subscriber panel"
         ],
         "summary": "Stay (home) arm the subscriber's panel",
-        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
+        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones = [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
         "operationId": "StayArmSidePanel",
         "parameters": [
           {
@@ -96833,8 +96985,160 @@
               }
             }
           },
+          "423": {
+            "description": "Locked",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
           "503": {
             "description": "Service Unavailable",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
             "headers": {
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
@@ -96934,7 +97238,7 @@
           "Subscriber panel"
         ],
         "summary": "Disarm the subscriber's panel",
-        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
+        "description": "Sends the command to the panel right away. Body optional: {password} for Prosec panels. Refused with 409 PANEL_COMMAND.REMOTE_MANAGEMENT_DISABLED when the centre switched remote management off, 409 PANEL_COMMAND.OPERATION_NOT_SUPPORTED when the protocol lacks it (e.g. Stemax stay-arm), 409 PANEL_COMMAND.PANEL_REJECTED (gatewayCode = the protocol's code) when the panel refused, 503 PANEL_COMMAND.GATEWAY_UNAVAILABLE / NOT_CONFIGURED when it cannot be reached. An Armikom Panel also answers 409 NOT_READY (params.openZones = [{zoneNo, name}]; send force to arm anyway), 409 PANEL_OFFLINE, 409 PANEL_BUSY, 423 TECHNICIAN_ACCESS_REQUIRED (a dealer after handover) and 504 PANEL_TIMEOUT (outcome unknown). Operators also get 409 ALREADY_ARMED / ALREADY_DISARMED / STATE_UNKNOWN on toggle protocols; mobile users get ALREADY_ARMED / ALREADY_DISARMED on Prosec when the live state is known. EBS and ProsecModule send a pulse that flips the panel whatever route is called: the response's sentCommand is then 'toggle' (otherwise the command actually sent), command echoes the route. Replaces Api.Customer POST /api/Gprs/send.",
         "operationId": "DisarmSidePanel",
         "parameters": [
           {
@@ -97230,8 +97534,160 @@
               }
             }
           },
+          "423": {
+            "description": "Locked",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
           "503": {
             "description": "Service Unavailable",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
             "headers": {
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
@@ -101969,7 +102425,7 @@
           "Subscriber panel device"
         ],
         "summary": "Change panel settings",
-        "description": "Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. A customer may change wifi, lte and localAccess, a technician the rest. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "Partial: a section or field left out keeps its value. All changes are applied, or none. Send the `revision` you edited as `baseRevision`; 409 SETTINGS_CONFLICT when somebody changed the settings since. The customer may change general, wifi, lte, localAccess, partition names, and zone names and chimes; a technician everything, but localAccess only until handover. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "UpdateSidePanelSettings",
         "parameters": [
           {
@@ -103713,7 +104169,7 @@
           "Subscriber panel device"
         ],
         "summary": "Add a panel user",
-        "description": "The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "For the customer, and for a technician until handover. The user number is returned as `assignedNo`. Codes are written to the panel only: the server neither stores, logs nor returns them. 409 LIMIT_REACHED when all 32 are taken. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "CreateSidePanelUser",
         "parameters": [
           {
@@ -104339,7 +104795,7 @@
           "Subscriber panel device"
         ],
         "summary": "Change a panel user, or the user's code",
-        "description": "Fields left out keep their value; an empty `code` or `duressCode` removes it. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "Fields left out keep their value; an empty `code` or `duressCode` removes it (without a code the duress code goes too). User 1 is the owner: always enabled, role owner. 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "UpdateSidePanelUser",
         "parameters": [
           {
@@ -104954,7 +105410,7 @@
           "Subscriber panel device"
         ],
         "summary": "Delete a panel user",
-        "description": "404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "User 1, the owner, cannot be deleted (422). 404 USER_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "DeleteSidePanelUser",
         "parameters": [
           {
@@ -105554,7 +106010,7 @@
           "Subscriber panel device"
         ],
         "summary": "Rename a sensor, move it to a zone, enable or disable it",
-        "description": "Fields left out keep their value. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "Fields left out keep their value. The customer may change `name` and `userNo`, a technician everything. 404 SENSOR_NOT_FOUND. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "UpdateSidePanelDeviceSensor",
         "parameters": [
           {
@@ -107144,7 +107600,7 @@
           "Subscriber panel device"
         ],
         "summary": "Look for new sensors",
-        "description": "With `hardwareId` and `installCode` only that sensor may join; without them any sensor with an install code known to the panel, or with `allowDefaultKey` any sensor. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "description": "Either `hardwareId` and `installCode` from the sensor's label, and only that sensor may join; or `allowDefaultKey`, and any sensor nearby may. 409 PANEL_BUSY when pairing is already open. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
         "operationId": "StartSidePanelPairing",
         "parameters": [
           {
@@ -111398,13 +111854,13 @@
       }
     },
     "/v1/sides/{sideId}/panel/device/handover": {
-      "put": {
+      "post": {
         "tags": [
           "Subscriber panel device"
         ],
         "summary": "Hand the installation over to the customer",
-        "description": "After handover a technician can change the panel only for the time the customer grants. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
-        "operationId": "SetSidePanelHandover",
+        "description": "Afterwards a technician can change the panel only for the time the customer grants, and never its users. It cannot be taken back; only a factory reset on the panel starts a new installation. Errors: 409 MODULE_NOT_SUPPORTED (not an Armikom Panel), 409 PANEL_OFFLINE, 504 PANEL_TIMEOUT (the outcome is unknown, read the state again), 403 NOT_PERMITTED, 423 TECHNICIAN_ACCESS_REQUIRED (handed over; the customer has not opened technician access), 409 PANEL_ARMED (not while armed), 422 INVALID_ARGUMENT; all prefixed PANEL_COMMAND.",
+        "operationId": "HandOverSidePanel",
         "parameters": [
           {
             "name": "sideId",
@@ -111423,18 +111879,17 @@
               "maxLength": 128,
               "type": "string"
             }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SidePanelHandoverRequest"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
           "204": {
             "description": "No Content",
@@ -111442,6 +111897,15 @@
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
                 "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
                   "type": "string"
                 }
               }
@@ -112605,7 +113069,7 @@
           "Subscriber panel device"
         ],
         "summary": "Give an Armikom Panel to the subscriber",
-        "description": "Takes the serial number and claim code from the panel's QR label, binds the panel to this centre in the device registry, then sets the subscriber's serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.CLAIM_CODE_INVALID, 404 PANEL_DEVICE.SERIAL_UNKNOWN, 409 PANEL_DEVICE.ALREADY_CLAIMED (bound to a centre), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.",
+        "description": "Takes the serial number and claim code from the panel's QR label, binds the panel to this centre in the device registry, then sets the subscriber's serial number and panel module (80). The only way for a dealer to attach a panel: the ordinary subscriber update refuses it. A mobile user may claim only on the CloudAlarm centre, for their own subscriber. 422 PANEL_DEVICE.SERIAL_INVALID (not a serial number), 422 PANEL_DEVICE.CLAIM_CODE_INVALID (wrong code or unknown serial number; which of the two is not told), 429 PANEL_DEVICE.CLAIM_LIMITED (too many wrong codes, wait 15 minutes), 409 PANEL_DEVICE.ALREADY_CLAIMED (another centre has it), 409 PANEL_DEVICE.SERIAL_IN_USE (another subscriber of this centre has it), 409 PANEL_DEVICE.SUBSCRIBER_HAS_PANEL, 409 PANEL_DEVICE.REVOKED, 503 PANEL_DEVICE.REGISTRY_UNAVAILABLE.",
         "operationId": "ClaimSidePanel",
         "parameters": [
           {
@@ -112904,6 +113368,82 @@
           },
           "422": {
             "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
             "headers": {
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
@@ -161503,7 +162043,7 @@
           },
           "claimCode": {
             "type": "string",
-            "description": "The code after `#` in the label's QR link. Write only.",
+            "description": "The code after `#` in the label's QR link: 10–32 letters and digits, dashes and case do not matter. Write only.",
             "nullable": true
           }
         },
@@ -161606,29 +162146,39 @@
         "properties": {
           "control": {
             "type": "boolean",
-            "description": "Arm, disarm, silence the siren."
+            "description": "Arm, disarm, silence the siren. False also while the centre has remote management switched off."
           },
           "bypassZones": {
             "type": "boolean"
           },
+          "edit": {
+            "type": "boolean",
+            "description": "Names of the panel, zones, partitions and sensors, a zone's chime, language and time zone, Wi-Fi and LTE."
+          },
           "install": {
             "type": "boolean",
-            "description": "Zones, timing, partitions, sensors, pairing, walk test, handover."
+            "description": "Everything else about zones, sensors and partitions; timing, pairing, walk test, handover."
           },
           "manageUsers": {
             "type": "boolean",
-            "description": "Panel users, network and local access."
+            "description": "Panel users and local access. A technician only until handover; the customer's grant does not open it."
           },
           "grantAccess": {
             "type": "boolean",
             "description": "Open or close technician access."
+          },
+          "testSignal": {
+            "type": "boolean"
+          },
+          "testSiren": {
+            "type": "boolean"
           },
           "restart": {
             "type": "boolean"
           },
           "needsTechnicianAccess": {
             "type": "boolean",
-            "description": "`install` would be true with the customer's permission: ask them to open technician access."
+            "description": "A technician can change nothing until the customer opens technician access: ask them to."
           }
         },
         "additionalProperties": false
@@ -162010,16 +162560,6 @@
         },
         "additionalProperties": false
       },
-      "SidePanelHandoverRequest": {
-        "type": "object",
-        "properties": {
-          "handedOver": {
-            "type": "boolean",
-            "description": "True: handed over to the customer; technicians then need the customer's permission."
-          }
-        },
-        "additionalProperties": false
-      },
       "SidePanelLatencyResponse": {
         "type": "object",
         "properties": {
@@ -162374,6 +162914,9 @@
             "nullable": true
           },
           "state": {
+            "$ref": "#/components/schemas/SidePanelArmState"
+          },
+          "armingTo": {
             "$ref": "#/components/schemas/SidePanelArmState"
           },
           "phase": {
@@ -162824,6 +163367,11 @@
           "phase": {
             "type": "string",
             "description": "idle, exitDelay, entryDelay or alarm; null when the protocol does not report it (D117: Armikom Panel only).",
+            "nullable": true
+          },
+          "armingTo": {
+            "type": "string",
+            "description": "armed or stayArmed while `phase` is exitDelay: the state the delay leads to (`state` is still the one before).",
             "nullable": true
           },
           "delayRemainingSeconds": {

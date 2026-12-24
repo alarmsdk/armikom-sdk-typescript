@@ -9,6 +9,7 @@ Name | Type
 `partitionNo` | number
 `name` | string
 `state` | [SidePanelArmState](SidePanelArmState.md)
+`armingTo` | [SidePanelArmState](SidePanelArmState.md)
 `phase` | [SidePanelPhase](SidePanelPhase.md)
 `delayRemainingSeconds` | number
 `ready` | boolean
@@ -25,6 +26,7 @@ const example = {
   "partitionNo": null,
   "name": null,
   "state": null,
+  "armingTo": null,
   "phase": null,
   "delayRemainingSeconds": null,
   "ready": null,
