@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `target` | [TrackingPoint](TrackingPoint.md)
+`origin` | string
 `items` | [Array&lt;TrackingNearestAsset&gt;](TrackingNearestAsset.md)
 
 ## Example
@@ -17,6 +18,7 @@ import type { TrackingNearestAssets } from ''
 // TODO: Update the object below with actual values
 const example = {
   "target": null,
+  "origin": null,
   "items": null,
 } satisfies TrackingNearestAssets
 

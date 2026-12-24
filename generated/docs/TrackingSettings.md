@@ -21,6 +21,7 @@ Name | Type
 `mapStyleDarkUrl` | string
 `mapStyleWallUrl` | string
 `externalMapSource` | [TrackingExternalMapSource](TrackingExternalMapSource.md)
+`engineStopAllowedByServer` | boolean
 `eventKinds` | [Array&lt;TrackingEventKindInfo&gt;](TrackingEventKindInfo.md)
 `updatedAt` | Date
 
@@ -45,6 +46,7 @@ const example = {
   "mapStyleDarkUrl": null,
   "mapStyleWallUrl": null,
   "externalMapSource": null,
+  "engineStopAllowedByServer": null,
   "eventKinds": null,
   "updatedAt": null,
 } satisfies TrackingSettings

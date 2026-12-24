@@ -113855,7 +113855,7 @@
           "Tracking"
         ],
         "summary": "Vehicles with their state, without coordinates",
-        "description": "The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber's name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50.",
+        "description": "The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber's name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50. Without sideId an app user whom no operator opened any vehicle to gets an empty list. With the sideId of a subscriber whose vehicles are not open to the caller the answer is 404, as for one that does not exist.",
         "operationId": "ListTrackingAssets",
         "parameters": [
           {
@@ -115699,6 +115699,397 @@
           },
           "404": {
             "description": "Not Found",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/tracking/assets/{assetId}/delete": {
+      "post": {
+        "tags": [
+          "Tracking"
+        ],
+        "summary": "Remove a vehicle whose engine may still be blocked, after somebody looked at it",
+        "description": "For a broken device: DELETE answers 409 TRACKING.ENGINE_LOCK_IN_EFFECT while a stop may be in effect. Needs tracking:command as well, engineChecked=true and a reason. It sends nothing to the vehicle.",
+        "operationId": "DeleteCheckedTrackingAsset",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingAssetCheckedDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
             "headers": {
               "X-Correlation-Id": {
                 "description": "The correlation identifier for this request (echoed or generated).",
@@ -117769,7 +118160,7 @@
           "Tracking"
         ],
         "summary": "Last known position of every vehicle the caller may locate",
-        "description": "since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list; it always is for an operator whose right comes from an open alarm. assetIds: comma-separated, at most 200. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.",
+        "description": "since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list. partial: some subscribers (unreadSideIds) could not be read; keep the last place of their vehicles. truncated: there are more than one answer holds. assetIds: comma-separated, at most 200. The sideId of a subscriber whose vehicles are not open to the caller is 404. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.",
         "operationId": "GetTrackingLivePositions",
         "parameters": [
           {
@@ -138235,7 +138626,7 @@
           "Tracking"
         ],
         "summary": "Subscribers inside a section of the map",
-        "description": "At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.",
+        "description": "At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used. 403 AUTH.FIELD_HIDDEN for a role that may not see them: a section somebody is in tells where they are.",
         "operationId": "GetTrackingMapSubscribers",
         "parameters": [
           {
@@ -139272,7 +139663,7 @@
           "Tracking"
         ],
         "summary": "Live positions as Server-Sent Events",
-        "description": "Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.",
+        "description": "Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far, partial=true means that the vehicles of unreadSideIds could not be read and keep their last place), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.",
         "operationId": "GetTrackingStream",
         "parameters": [
           {
@@ -168342,6 +168733,22 @@
         "additionalProperties": false,
         "description": "A vehicle, person or other tracked asset with its state. It carries no coordinates, for nobody:\nthose come from `GET /v1/tracking/positions/live` under the location rule."
       },
+      "TrackingAssetCheckedDeleteRequest": {
+        "type": "object",
+        "properties": {
+          "engineChecked": {
+            "type": "boolean",
+            "description": "Must be `true`."
+          },
+          "engineCheckedReason": {
+            "type": "string",
+            "description": "Who looked and how, 3 to 500 characters.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Body of `POST /v1/tracking/assets/{assetId}/delete`: remove a vehicle although a stop may be in effect, because somebody\nlooked at it and its engine is not blocked. It sends nothing and does not mark the engine as released."
+      },
       "TrackingAssetCreateRequest": {
         "type": "object",
         "properties": {
@@ -168402,17 +168809,28 @@
             "format": "double",
             "nullable": true
           },
+          "engineChecked": {
+            "type": "boolean",
+            "description": "Only with a changed or missing Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.DeviceId while a stop may be in effect: somebody looked at the vehicle and its\nengine is not blocked. Valid for this one change and never stored. An operator with `tracking:command`; 403\n`TRACKING.ENGINE_CHECK_NOT_ALLOWED` for anybody else."
+          },
+          "engineCheckedReason": {
+            "type": "string",
+            "description": "With Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.EngineChecked: who looked and how, 3 to 500 characters. Kept in the vehicle's command list.",
+            "nullable": true
+          },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Allow remote engine stop for this vehicle. Only an operator with `tracking:command` may\nchange it; from anybody else the stored value stays as it is."
+            "description": "Allow remote engine stop for this vehicle. Missing means that the stored value stays (a new vehicle: no). Only an\noperator with `tracking:command` may change it; from anybody else it is ignored.",
+            "nullable": true
           },
           "patrol": {
             "type": "boolean",
-            "description": "An own patrol or service vehicle of the centre. Only an operator may change it; from a\ndealer the stored value stays as it is."
+            "description": "An own patrol or service vehicle of the centre. Missing means that the stored value stays (a new vehicle: no).\nOnly an operator may change it; from a dealer it is ignored.",
+            "nullable": true
           },
           "odometerM": {
             "type": "number",
-            "description": "Current reading, for a device that sends none. Null keeps the value.",
+            "description": "Current reading, for a device that sends none. Null keeps the value. Ignored from a dealer, who does not see it.",
             "format": "double",
             "nullable": true
           },
@@ -168695,7 +169113,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "What a vehicle is doing. Never where."
+        "description": "What a vehicle is doing. Never where. A dealer sees the state of the device only (contact, power, battery, reception,\nsatellites); everything about driving, and whether the engine is blocked, is null."
       },
       "TrackingAssetUpdateRequest": {
         "type": "object",
@@ -168757,17 +169175,28 @@
             "format": "double",
             "nullable": true
           },
+          "engineChecked": {
+            "type": "boolean",
+            "description": "Only with a changed or missing Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.DeviceId while a stop may be in effect: somebody looked at the vehicle and its\nengine is not blocked. Valid for this one change and never stored. An operator with `tracking:command`; 403\n`TRACKING.ENGINE_CHECK_NOT_ALLOWED` for anybody else."
+          },
+          "engineCheckedReason": {
+            "type": "string",
+            "description": "With Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.EngineChecked: who looked and how, 3 to 500 characters. Kept in the vehicle's command list.",
+            "nullable": true
+          },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Allow remote engine stop for this vehicle. Only an operator with `tracking:command` may\nchange it; from anybody else the stored value stays as it is."
+            "description": "Allow remote engine stop for this vehicle. Missing means that the stored value stays (a new vehicle: no). Only an\noperator with `tracking:command` may change it; from anybody else it is ignored.",
+            "nullable": true
           },
           "patrol": {
             "type": "boolean",
-            "description": "An own patrol or service vehicle of the centre. Only an operator may change it; from a\ndealer the stored value stays as it is."
+            "description": "An own patrol or service vehicle of the centre. Missing means that the stored value stays (a new vehicle: no).\nOnly an operator may change it; from a dealer it is ignored.",
+            "nullable": true
           },
           "odometerM": {
             "type": "number",
-            "description": "Current reading, for a device that sends none. Null keeps the value.",
+            "description": "Current reading, for a device that sends none. Null keeps the value. Ignored from a dealer, who does not see it.",
             "format": "double",
             "nullable": true
           }
@@ -168820,7 +169249,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`requested`, `sent` (handed to the device connection), `acked` (a reply came that says\n            it worked; show it as \"acknowledged\", not as \"stopped\", because a reply does not prove who sent it),\n            `failed`, `expired` or `refused`. `sent` with Armikom.Api.Contracts.Tracking.TrackingCommand.Final true means the device\n            never answered: the result is unknown and the engine may have stopped, so never show it as failed.\n            `expired`: most likely never delivered, but not certainly, so do not show it as surely not carried out.",
+            "description": "`requested`, `sent` (handed to the device connection), `acked` (a reply came that says\n            it worked; show it as \"acknowledged\", not as \"stopped\", because a reply does not prove who sent it),\n            `failed`, `expired` or `refused`. `sent` with Armikom.Api.Contracts.Tracking.TrackingCommand.Final true means the device\n            never answered: the result is unknown and the engine may have stopped, so never show it as failed.\n            `expired`: it was never sent. `unknown`: it left the service and nobody reported what became of it; show it\n            as \"result unknown\", never as failed. `recorded`: an entry of kind `engine_checked`, which sent nothing. A late report can still change `unknown`, so ask again and do not keep it.",
             "nullable": true
           },
           "final": {
@@ -169289,6 +169718,15 @@
             "type": "boolean",
             "description": "All of the following are true."
           },
+          "serverEnabled": {
+            "type": "boolean",
+            "description": "The server allows remote engine stop at all. It is off unless the installation was set up for it."
+          },
+          "stopMayBeInEffect": {
+            "type": "boolean",
+            "description": "A stop is or may be in effect, true when in doubt. Offer the release by this field alone: it is possible whatever is\nswitched off. Until then the vehicle cannot be deleted, and its device cannot be changed or removed (409\n`TRACKING.ENGINE_LOCK_IN_EFFECT`). Null for a dealer and for an app user without the right to command.",
+            "nullable": true
+          },
           "installationEnabled": {
             "type": "boolean"
           },
@@ -169308,7 +169746,7 @@
           },
           "unsupportedReason": {
             "type": "string",
-            "description": "Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `no_device`, `no_contact`, `protocol`, `udp`,\n`traccar_not_configured` or `traccar_unavailable`. More can be added.",
+            "description": "Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `server_disabled`, `no_device`, `no_contact`, `protocol`, `udp`,\n`traccar_not_configured` or `traccar_unavailable`. More can be added.",
             "nullable": true
           }
         },
@@ -170471,11 +170909,24 @@
           },
           "truncated": {
             "type": "boolean",
-            "description": "There are more vehicles than one answer holds; filter by subscriber or vehicle."
+            "description": "There are more vehicles than one answer holds; filter by subscriber or vehicle. Then Armikom.Api.Contracts.Tracking.TrackingLivePositions.Complete is false."
+          },
+          "partial": {
+            "type": "boolean",
+            "description": "The vehicles of some subscribers could not be read. The right to see them was checked and holds: keep their last\nplace, marked with its age, and say that some vehicles could not be read. Then Armikom.Api.Contracts.Tracking.TrackingLivePositions.Complete is false."
+          },
+          "unreadSideIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "With Armikom.Api.Contracts.Tracking.TrackingLivePositions.Partial: the subscribers that are missing from the answer.",
+            "nullable": true
           },
           "complete": {
             "type": "boolean",
-            "description": "`true`: these are all vehicles the caller may see now. Forget the position of every\n            vehicle that is not in the list, for example because its alarm was closed.\n            `false`: only the vehicles that changed since the last answer."
+            "description": "`true`: these are all vehicles the caller may see now. Forget the position of every\n            vehicle that is not in the list, for example because its alarm was closed.\n            `false`: only the vehicles that changed since the last answer, or not all of them."
           }
         },
         "additionalProperties": false,
@@ -171272,6 +171723,11 @@
           "target": {
             "$ref": "#/components/schemas/TrackingPoint"
           },
+          "origin": {
+            "type": "string",
+            "description": "From where the distances are measured: `vehicle` (the alarm's vehicle), `subscriber` (the subscriber's stored\ncoordinates, for a panel alarm or a vehicle without a fix: say so) or `point`.",
+            "nullable": true
+          },
           "items": {
             "type": "array",
             "items": {
@@ -171593,7 +172049,8 @@
           },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Changing it needs `tracking:command`; otherwise the stored value stays."
+            "description": "In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.",
+            "nullable": true
           },
           "timeZone": {
             "type": "string",
@@ -171651,6 +172108,10 @@
           "externalMapSource": {
             "$ref": "#/components/schemas/TrackingExternalMapSource"
           },
+          "engineStopAllowedByServer": {
+            "type": "boolean",
+            "description": "The server allows remote engine stop at all. When false, `engineStopEnabled` has no effect yet."
+          },
           "eventKinds": {
             "type": "array",
             "items": {
@@ -171675,7 +172136,8 @@
           },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Changing it needs `tracking:command`; otherwise the stored value stays."
+            "description": "In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.",
+            "nullable": true
           },
           "timeZone": {
             "type": "string",
@@ -171745,7 +172207,8 @@
           },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Changing it needs `tracking:command`; otherwise the stored value stays."
+            "description": "In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.",
+            "nullable": true
           },
           "timeZone": {
             "type": "string",
@@ -171776,6 +172239,10 @@
             },
             "description": "Kinds of event that do not become a signal for this subscriber. They are still stored.",
             "nullable": true
+          },
+          "engineStopAllowedByServer": {
+            "type": "boolean",
+            "description": "The server allows remote engine stop at all. When false, `engineStopEnabled` has no effect yet."
           },
           "sideId": {
             "type": "string",
@@ -171812,7 +172279,8 @@
           },
           "engineStopEnabled": {
             "type": "boolean",
-            "description": "Changing it needs `tracking:command`; otherwise the stored value stays."
+            "description": "In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.",
+            "nullable": true
           },
           "timeZone": {
             "type": "string",

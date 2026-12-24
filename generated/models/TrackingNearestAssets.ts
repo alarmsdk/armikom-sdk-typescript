@@ -41,6 +41,13 @@ export interface TrackingNearestAssets {
      */
     target?: TrackingPoint;
     /**
+     * From where the distances are measured: `vehicle` (the alarm's vehicle), `subscriber` (the subscriber's stored
+     * coordinates, for a panel alarm or a vehicle without a fix: say so) or `point`.
+     * @type {string}
+     * @memberof TrackingNearestAssets
+     */
+    origin?: string | null;
+    /**
      * Closest first. Vehicles without a recent fix are left out.
      * @type {Array<TrackingNearestAsset>}
      * @memberof TrackingNearestAssets
@@ -66,6 +73,7 @@ export function TrackingNearestAssetsFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'target': json['target'] == null ? undefined : TrackingPointFromJSON(json['target']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'items': json['items'] === undefined ? undefined : json['items'] === null ? null : ((json['items'] as Array<any>).map(TrackingNearestAssetFromJSON)),
     };
 }
@@ -82,6 +90,7 @@ export function TrackingNearestAssetsToJSONTyped(value?: TrackingNearestAssets |
     return {
         
         'target': TrackingPointToJSON(value['target']),
+        'origin': value['origin'],
         'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(TrackingNearestAssetToJSON)),
     };
 }

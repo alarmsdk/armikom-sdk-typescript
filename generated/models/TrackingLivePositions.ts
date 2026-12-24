@@ -47,15 +47,28 @@ export interface TrackingLivePositions {
      */
     nextSince?: Date;
     /**
-     * There are more vehicles than one answer holds; filter by subscriber or vehicle.
+     * There are more vehicles than one answer holds; filter by subscriber or vehicle. Then Armikom.Api.Contracts.Tracking.TrackingLivePositions.Complete is false.
      * @type {boolean}
      * @memberof TrackingLivePositions
      */
     truncated?: boolean;
     /**
+     * The vehicles of some subscribers could not be read. The right to see them was checked and holds: keep their last
+     * place, marked with its age, and say that some vehicles could not be read. Then Armikom.Api.Contracts.Tracking.TrackingLivePositions.Complete is false.
+     * @type {boolean}
+     * @memberof TrackingLivePositions
+     */
+    partial?: boolean;
+    /**
+     * With Armikom.Api.Contracts.Tracking.TrackingLivePositions.Partial: the subscribers that are missing from the answer.
+     * @type {Array<string>}
+     * @memberof TrackingLivePositions
+     */
+    unreadSideIds?: Array<string> | null;
+    /**
      * `true`: these are all vehicles the caller may see now. Forget the position of every
      *             vehicle that is not in the list, for example because its alarm was closed.
-     *             `false`: only the vehicles that changed since the last answer.
+     *             `false`: only the vehicles that changed since the last answer, or not all of them.
      * @type {boolean}
      * @memberof TrackingLivePositions
      */
@@ -83,6 +96,8 @@ export function TrackingLivePositionsFromJSONTyped(json: any, ignoreDiscriminato
         'serverTime': json['serverTime'] == null ? undefined : (new Date(json['serverTime'])),
         'nextSince': json['nextSince'] == null ? undefined : (new Date(json['nextSince'])),
         'truncated': json['truncated'] == null ? undefined : json['truncated'],
+        'partial': json['partial'] == null ? undefined : json['partial'],
+        'unreadSideIds': json['unreadSideIds'] === undefined ? undefined : json['unreadSideIds'] === null ? null : json['unreadSideIds'],
         'complete': json['complete'] == null ? undefined : json['complete'],
     };
 }
@@ -102,6 +117,8 @@ export function TrackingLivePositionsToJSONTyped(value?: TrackingLivePositions |
         'serverTime': value['serverTime'] == null ? value['serverTime'] : value['serverTime'].toISOString(),
         'nextSince': value['nextSince'] == null ? value['nextSince'] : value['nextSince'].toISOString(),
         'truncated': value['truncated'],
+        'partial': value['partial'],
+        'unreadSideIds': value['unreadSideIds'],
         'complete': value['complete'],
     };
 }

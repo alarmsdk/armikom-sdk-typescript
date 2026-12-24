@@ -92,21 +92,35 @@ export interface TrackingAssetUpdateRequest {
      */
     fuelTankL?: number | null;
     /**
-     * Allow remote engine stop for this vehicle. Only an operator with `tracking:command` may
-     * change it; from anybody else the stored value stays as it is.
+     * Only with a changed or missing Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.DeviceId while a stop may be in effect: somebody looked at the vehicle and its
+     * engine is not blocked. Valid for this one change and never stored. An operator with `tracking:command`; 403
+     * `TRACKING.ENGINE_CHECK_NOT_ALLOWED` for anybody else.
      * @type {boolean}
      * @memberof TrackingAssetUpdateRequest
      */
-    engineStopEnabled?: boolean;
+    engineChecked?: boolean;
     /**
-     * An own patrol or service vehicle of the centre. Only an operator may change it; from a
-     * dealer the stored value stays as it is.
+     * With Armikom.Api.Contracts.Tracking.TrackingAssetUpdateRequest.EngineChecked: who looked and how, 3 to 500 characters. Kept in the vehicle's command list.
+     * @type {string}
+     * @memberof TrackingAssetUpdateRequest
+     */
+    engineCheckedReason?: string | null;
+    /**
+     * Allow remote engine stop for this vehicle. Missing means that the stored value stays (a new vehicle: no). Only an
+     * operator with `tracking:command` may change it; from anybody else it is ignored.
      * @type {boolean}
      * @memberof TrackingAssetUpdateRequest
      */
-    patrol?: boolean;
+    engineStopEnabled?: boolean | null;
     /**
-     * Current reading, for a device that sends none. Null keeps the value.
+     * An own patrol or service vehicle of the centre. Missing means that the stored value stays (a new vehicle: no).
+     * Only an operator may change it; from a dealer it is ignored.
+     * @type {boolean}
+     * @memberof TrackingAssetUpdateRequest
+     */
+    patrol?: boolean | null;
+    /**
+     * Current reading, for a device that sends none. Null keeps the value. Ignored from a dealer, who does not see it.
      * @type {number}
      * @memberof TrackingAssetUpdateRequest
      */
@@ -142,8 +156,10 @@ export function TrackingAssetUpdateRequestFromJSONTyped(json: any, ignoreDiscrim
         'deviceId': json['deviceId'] === undefined ? undefined : json['deviceId'] === null ? null : json['deviceId'],
         'speedLimitKmh': json['speedLimitKmh'] === undefined ? undefined : json['speedLimitKmh'] === null ? null : json['speedLimitKmh'],
         'fuelTankL': json['fuelTankL'] === undefined ? undefined : json['fuelTankL'] === null ? null : json['fuelTankL'],
-        'engineStopEnabled': json['engineStopEnabled'] == null ? undefined : json['engineStopEnabled'],
-        'patrol': json['patrol'] == null ? undefined : json['patrol'],
+        'engineChecked': json['engineChecked'] == null ? undefined : json['engineChecked'],
+        'engineCheckedReason': json['engineCheckedReason'] === undefined ? undefined : json['engineCheckedReason'] === null ? null : json['engineCheckedReason'],
+        'engineStopEnabled': json['engineStopEnabled'] === undefined ? undefined : json['engineStopEnabled'] === null ? null : json['engineStopEnabled'],
+        'patrol': json['patrol'] === undefined ? undefined : json['patrol'] === null ? null : json['patrol'],
         'odometerM': json['odometerM'] === undefined ? undefined : json['odometerM'] === null ? null : json['odometerM'],
     };
 }
@@ -171,6 +187,8 @@ export function TrackingAssetUpdateRequestToJSONTyped(value?: TrackingAssetUpdat
         'deviceId': value['deviceId'],
         'speedLimitKmh': value['speedLimitKmh'],
         'fuelTankL': value['fuelTankL'],
+        'engineChecked': value['engineChecked'],
+        'engineCheckedReason': value['engineCheckedReason'],
         'engineStopEnabled': value['engineStopEnabled'],
         'patrol': value['patrol'],
         'odometerM': value['odometerM'],

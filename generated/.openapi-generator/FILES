@@ -671,6 +671,7 @@ docs/TrackingAppUserChange.md
 docs/TrackingAppUserChangePagedResult.md
 docs/TrackingAppUserRequest.md
 docs/TrackingAsset.md
+docs/TrackingAssetCheckedDeleteRequest.md
 docs/TrackingAssetCreateRequest.md
 docs/TrackingAssetDevice.md
 docs/TrackingAssetDriverRequest.md
@@ -1396,6 +1397,7 @@ models/TrackingAppUserChange.ts
 models/TrackingAppUserChangePagedResult.ts
 models/TrackingAppUserRequest.ts
 models/TrackingAsset.ts
+models/TrackingAssetCheckedDeleteRequest.ts
 models/TrackingAssetCreateRequest.ts
 models/TrackingAssetDevice.ts
 models/TrackingAssetDriverRequest.ts

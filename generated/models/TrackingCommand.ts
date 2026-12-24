@@ -57,7 +57,8 @@ export interface TrackingCommand {
      *             it worked; show it as "acknowledged", not as "stopped", because a reply does not prove who sent it),
      *             `failed`, `expired` or `refused`. `sent` with Armikom.Api.Contracts.Tracking.TrackingCommand.Final true means the device
      *             never answered: the result is unknown and the engine may have stopped, so never show it as failed.
-     *             `expired`: most likely never delivered, but not certainly, so do not show it as surely not carried out.
+     *             `expired`: it was never sent. `unknown`: it left the service and nobody reported what became of it; show it
+     *             as "result unknown", never as failed. `recorded`: an entry of kind `engine_checked`, which sent nothing. A late report can still change `unknown`, so ask again and do not keep it.
      * @type {string}
      * @memberof TrackingCommand
      */

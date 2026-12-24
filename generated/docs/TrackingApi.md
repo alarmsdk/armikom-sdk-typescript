@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost*
 | [**createTrackingGeofence**](TrackingApi.md#createtrackinggeofence) | **POST** /v1/tracking/geofences | Add a zone to a subscriber |
 | [**createTrackingGroup**](TrackingApi.md#createtrackinggroup) | **POST** /v1/tracking/groups | Add a group to a subscriber |
 | [**createTrackingMaintenancePlan**](TrackingApi.md#createtrackingmaintenanceplan) | **POST** /v1/tracking/maintenance-plans | Add a maintenance plan to a vehicle |
+| [**deleteCheckedTrackingAsset**](TrackingApi.md#deletecheckedtrackingasset) | **POST** /v1/tracking/assets/{assetId}/delete | Remove a vehicle whose engine may still be blocked, after somebody looked at it |
 | [**deleteTrackingAsset**](TrackingApi.md#deletetrackingasset) | **DELETE** /v1/tracking/assets/{assetId} | Remove a vehicle and release its device |
 | [**deleteTrackingDriver**](TrackingApi.md#deletetrackingdriver) | **DELETE** /v1/tracking/drivers/{driverId} | Remove a driver |
 | [**deleteTrackingGeofence**](TrackingApi.md#deletetrackinggeofence) | **DELETE** /v1/tracking/geofences/{geofenceId} | Remove a zone |
@@ -557,6 +558,91 @@ example().catch(console.error);
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **201** | Created |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## deleteCheckedTrackingAsset
+
+> deleteCheckedTrackingAsset(assetId, trackingAssetCheckedDeleteRequest, xCorrelationId, idempotencyKey)
+
+Remove a vehicle whose engine may still be blocked, after somebody looked at it
+
+For a broken device: DELETE answers 409 TRACKING.ENGINE_LOCK_IN_EFFECT while a stop may be in effect. Needs tracking:command as well, engineChecked&#x3D;true and a reason. It sends nothing to the vehicle.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { DeleteCheckedTrackingAssetRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    assetId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // TrackingAssetCheckedDeleteRequest
+    trackingAssetCheckedDeleteRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies DeleteCheckedTrackingAssetRequest;
+
+  try {
+    const data = await api.deleteCheckedTrackingAsset(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **assetId** | `string` |  | [Defaults to `undefined`] |
+| **trackingAssetCheckedDeleteRequest** | [TrackingAssetCheckedDeleteRequest](TrackingAssetCheckedDeleteRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
@@ -2249,7 +2335,7 @@ example().catch(console.error);
 
 Last known position of every vehicle the caller may locate
 
-since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list; it always is for an operator whose right comes from an open alarm. assetIds: comma-separated, at most 200. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list. partial: some subscribers (unreadSideIds) could not be read; keep the last place of their vehicles. truncated: there are more than one answer holds. assetIds: comma-separated, at most 200. The sideId of a subscriber whose vehicles are not open to the caller is 404. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
 
 ### Example
 
@@ -2561,7 +2647,7 @@ example().catch(console.error);
 
 Subscribers inside a section of the map
 
-At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used. 403 AUTH.FIELD_HIDDEN for a role that may not see them: a section somebody is in tells where they are.
 
 ### Example
 
@@ -3289,7 +3375,7 @@ example().catch(console.error);
 
 Live positions as Server-Sent Events
 
-Events: positions (data: TrackingLivePositions; complete&#x3D;true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
+Events: positions (data: TrackingLivePositions; complete&#x3D;true replaces everything shown so far, partial&#x3D;true means that the vehicles of unreadSideIds could not be read and keep their last place), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
 
 ### Example
 
@@ -4004,7 +4090,7 @@ example().catch(console.error);
 
 Vehicles with their state, without coordinates
 
-The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\&#39;s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted&#x3D;true means the same). limit: 1 to 500, default 50.
+The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\&#39;s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted&#x3D;true means the same). limit: 1 to 500, default 50. Without sideId an app user whom no operator opened any vehicle to gets an empty list. With the sideId of a subscriber whose vehicles are not open to the caller the answer is 404, as for one that does not exist.
 
 ### Example
 

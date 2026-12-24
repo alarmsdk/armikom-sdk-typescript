@@ -546,6 +546,7 @@ export * from './TrackingAppUserChange';
 export * from './TrackingAppUserChangePagedResult';
 export * from './TrackingAppUserRequest';
 export * from './TrackingAsset';
+export * from './TrackingAssetCheckedDeleteRequest';
 export * from './TrackingAssetCreateRequest';
 export * from './TrackingAssetDevice';
 export * from './TrackingAssetDriverRequest';

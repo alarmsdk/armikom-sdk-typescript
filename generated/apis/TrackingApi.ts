@@ -54,6 +54,11 @@ import {
     TrackingAssetToJSON,
 } from '../models/TrackingAsset';
 import {
+    type TrackingAssetCheckedDeleteRequest,
+    TrackingAssetCheckedDeleteRequestFromJSON,
+    TrackingAssetCheckedDeleteRequestToJSON,
+} from '../models/TrackingAssetCheckedDeleteRequest';
+import {
     type TrackingAssetCreateRequest,
     TrackingAssetCreateRequestFromJSON,
     TrackingAssetCreateRequestToJSON,
@@ -382,6 +387,13 @@ export interface TrackingApiCreateTrackingGroupRequest {
 
 export interface TrackingApiCreateTrackingMaintenancePlanRequest {
     trackingMaintenancePlanCreateRequest: TrackingMaintenancePlanCreateRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface TrackingApiDeleteCheckedTrackingAssetRequest {
+    assetId: string;
+    trackingAssetCheckedDeleteRequest: TrackingAssetCheckedDeleteRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -1277,6 +1289,78 @@ export class TrackingApi extends runtime.BaseAPI {
     async createTrackingMaintenancePlan(requestParameters: TrackingApiCreateTrackingMaintenancePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMaintenancePlan> {
         const response = await this.createTrackingMaintenancePlanRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for deleteCheckedTrackingAsset without sending the request
+     */
+    async deleteCheckedTrackingAssetRequestOpts(requestParameters: TrackingApiDeleteCheckedTrackingAssetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['assetId'] == null) {
+            throw new runtime.RequiredError(
+                'assetId',
+                'Required parameter "assetId" was null or undefined when calling deleteCheckedTrackingAsset().'
+            );
+        }
+
+        if (requestParameters['trackingAssetCheckedDeleteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingAssetCheckedDeleteRequest',
+                'Required parameter "trackingAssetCheckedDeleteRequest" was null or undefined when calling deleteCheckedTrackingAsset().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/assets/{assetId}/delete`;
+        urlPath = urlPath.replace('{assetId}', encodeURIComponent(String(requestParameters['assetId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingAssetCheckedDeleteRequestToJSON(requestParameters['trackingAssetCheckedDeleteRequest']),
+        };
+    }
+
+    /**
+     * For a broken device: DELETE answers 409 TRACKING.ENGINE_LOCK_IN_EFFECT while a stop may be in effect. Needs tracking:command as well, engineChecked=true and a reason. It sends nothing to the vehicle.
+     * Remove a vehicle whose engine may still be blocked, after somebody looked at it
+     */
+    async deleteCheckedTrackingAssetRaw(requestParameters: TrackingApiDeleteCheckedTrackingAssetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteCheckedTrackingAssetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * For a broken device: DELETE answers 409 TRACKING.ENGINE_LOCK_IN_EFFECT while a stop may be in effect. Needs tracking:command as well, engineChecked=true and a reason. It sends nothing to the vehicle.
+     * Remove a vehicle whose engine may still be blocked, after somebody looked at it
+     */
+    async deleteCheckedTrackingAsset(requestParameters: TrackingApiDeleteCheckedTrackingAssetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteCheckedTrackingAssetRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -2641,7 +2725,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list; it always is for an operator whose right comes from an open alarm. assetIds: comma-separated, at most 200. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list. partial: some subscribers (unreadSideIds) could not be read; keep the last place of their vehicles. truncated: there are more than one answer holds. assetIds: comma-separated, at most 200. The sideId of a subscriber whose vehicles are not open to the caller is 404. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * Last known position of every vehicle the caller may locate
      */
     async getTrackingLivePositionsRaw(requestParameters: TrackingApiGetTrackingLivePositionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingLivePositions>> {
@@ -2652,7 +2736,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list; it always is for an operator whose right comes from an open alarm. assetIds: comma-separated, at most 200. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * since: nextSince of the previous answer, for changes only. complete tells whether the answer is the whole list. partial: some subscribers (unreadSideIds) could not be read; keep the last place of their vehicles. truncated: there are more than one answer holds. assetIds: comma-separated, at most 200. The sideId of a subscriber whose vehicles are not open to the caller is 404. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * Last known position of every vehicle the caller may locate
      */
     async getTrackingLivePositions(requestParameters: TrackingApiGetTrackingLivePositionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingLivePositions> {
@@ -2861,7 +2945,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used. 403 AUTH.FIELD_HIDDEN for a role that may not see them: a section somebody is in tells where they are.
      * Subscribers inside a section of the map
      */
     async getTrackingMapSubscribersRaw(requestParameters: TrackingApiGetTrackingMapSubscribersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingMapSubscribers>> {
@@ -2872,7 +2956,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used. 403 AUTH.FIELD_HIDDEN for a role that may not see them: a section somebody is in tells where they are.
      * Subscribers inside a section of the map
      */
     async getTrackingMapSubscribers(requestParameters: TrackingApiGetTrackingMapSubscribersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMapSubscribers> {
@@ -3449,7 +3533,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
+     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far, partial=true means that the vehicles of unreadSideIds could not be read and keep their last place), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
      * Live positions as Server-Sent Events
      */
     async getTrackingStreamRaw(requestParameters: TrackingApiGetTrackingStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingLivePositions>> {
@@ -3460,7 +3544,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
+     * Events: positions (data: TrackingLivePositions; complete=true replaces everything shown so far, partial=true means that the vehicles of unreadSideIds could not be read and keep their last place), revoked (data: TrackingPositionsRevoked; forget these vehicles, their alarm was closed or a right ended), unavailable (data: {code}; positions pause until the next positions event) and ended (data: {reason}; the connection closes, connect again). A comment keeps the connection alive every 25 seconds. One user can have 10 of these connections (429 STREAM.TOO_MANY_CONNECTIONS), counted apart from GET /v1/stream. It ends with its access token. Location rule as on GET /v1/tracking/positions/live, checked again for every event.
      * Live positions as Server-Sent Events
      */
     async getTrackingStream(requestParameters: TrackingApiGetTrackingStreamRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingLivePositions> {
@@ -4067,7 +4151,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50.
+     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50. Without sideId an app user whom no operator opened any vehicle to gets an empty list. With the sideId of a subscriber whose vehicles are not open to the caller the answer is 404, as for one that does not exist.
      * Vehicles with their state, without coordinates
      */
     async listTrackingAssetsRaw(requestParameters: TrackingApiListTrackingAssetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAssetPagedResult>> {
@@ -4078,7 +4162,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50.
+     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50. Without sideId an app user whom no operator opened any vehicle to gets an empty list. With the sideId of a subscriber whose vehicles are not open to the caller the answer is 404, as for one that does not exist.
      * Vehicles with their state, without coordinates
      */
     async listTrackingAssets(requestParameters: TrackingApiListTrackingAssetsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAssetPagedResult> {

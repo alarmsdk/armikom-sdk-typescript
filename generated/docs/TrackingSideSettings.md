@@ -15,6 +15,7 @@ Name | Type
 `idleAfterMinutes` | number
 `workingHours` | [TrackingSchedule](TrackingSchedule.md)
 `disabledKinds` | Array&lt;string&gt;
+`engineStopAllowedByServer` | boolean
 `sideId` | string
 `assetCount` | number
 `effective` | [TrackingEffectiveSettings](TrackingEffectiveSettings.md)
@@ -36,6 +37,7 @@ const example = {
   "idleAfterMinutes": null,
   "workingHours": null,
   "disabledKinds": null,
+  "engineStopAllowedByServer": null,
   "sideId": null,
   "assetCount": null,
   "effective": null,

@@ -35,11 +35,11 @@ export interface TrackingSideSettingsRequest {
      */
     enabled?: boolean;
     /**
-     * Changing it needs `tracking:command`; otherwise the stored value stays.
+     * In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.
      * @type {boolean}
      * @memberof TrackingSideSettingsRequest
      */
-    engineStopEnabled?: boolean;
+    engineStopEnabled?: boolean | null;
     /**
      * 
      * @type {string}
@@ -96,7 +96,7 @@ export function TrackingSideSettingsRequestFromJSONTyped(json: any, ignoreDiscri
     return {
         
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
-        'engineStopEnabled': json['engineStopEnabled'] == null ? undefined : json['engineStopEnabled'],
+        'engineStopEnabled': json['engineStopEnabled'] === undefined ? undefined : json['engineStopEnabled'] === null ? null : json['engineStopEnabled'],
         'timeZone': json['timeZone'] === undefined ? undefined : json['timeZone'] === null ? null : json['timeZone'],
         'speedLimitKmh': json['speedLimitKmh'] === undefined ? undefined : json['speedLimitKmh'] === null ? null : json['speedLimitKmh'],
         'silentAfterMinutes': json['silentAfterMinutes'] === undefined ? undefined : json['silentAfterMinutes'] === null ? null : json['silentAfterMinutes'],

@@ -48,11 +48,11 @@ export interface TrackingSideSettings {
      */
     enabled?: boolean;
     /**
-     * Changing it needs `tracking:command`; otherwise the stored value stays.
+     * In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.
      * @type {boolean}
      * @memberof TrackingSideSettings
      */
-    engineStopEnabled?: boolean;
+    engineStopEnabled?: boolean | null;
     /**
      * 
      * @type {string}
@@ -89,6 +89,12 @@ export interface TrackingSideSettings {
      * @memberof TrackingSideSettings
      */
     disabledKinds?: Array<string> | null;
+    /**
+     * The server allows remote engine stop at all. When false, `engineStopEnabled` has no effect yet.
+     * @type {boolean}
+     * @memberof TrackingSideSettings
+     */
+    engineStopAllowedByServer?: boolean;
     /**
      * 
      * @type {string}
@@ -139,13 +145,14 @@ export function TrackingSideSettingsFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
-        'engineStopEnabled': json['engineStopEnabled'] == null ? undefined : json['engineStopEnabled'],
+        'engineStopEnabled': json['engineStopEnabled'] === undefined ? undefined : json['engineStopEnabled'] === null ? null : json['engineStopEnabled'],
         'timeZone': json['timeZone'] === undefined ? undefined : json['timeZone'] === null ? null : json['timeZone'],
         'speedLimitKmh': json['speedLimitKmh'] === undefined ? undefined : json['speedLimitKmh'] === null ? null : json['speedLimitKmh'],
         'silentAfterMinutes': json['silentAfterMinutes'] === undefined ? undefined : json['silentAfterMinutes'] === null ? null : json['silentAfterMinutes'],
         'idleAfterMinutes': json['idleAfterMinutes'] === undefined ? undefined : json['idleAfterMinutes'] === null ? null : json['idleAfterMinutes'],
         'workingHours': json['workingHours'] == null ? undefined : TrackingScheduleFromJSON(json['workingHours']),
         'disabledKinds': json['disabledKinds'] === undefined ? undefined : json['disabledKinds'] === null ? null : json['disabledKinds'],
+        'engineStopAllowedByServer': json['engineStopAllowedByServer'] == null ? undefined : json['engineStopAllowedByServer'],
         'sideId': json['sideId'] == null ? undefined : json['sideId'],
         'assetCount': json['assetCount'] == null ? undefined : json['assetCount'],
         'effective': json['effective'] == null ? undefined : TrackingEffectiveSettingsFromJSON(json['effective']),
@@ -173,6 +180,7 @@ export function TrackingSideSettingsToJSONTyped(value?: TrackingSideSettings | n
         'idleAfterMinutes': value['idleAfterMinutes'],
         'workingHours': TrackingScheduleToJSON(value['workingHours']),
         'disabledKinds': value['disabledKinds'],
+        'engineStopAllowedByServer': value['engineStopAllowedByServer'],
         'sideId': value['sideId'],
         'assetCount': value['assetCount'],
         'effective': TrackingEffectiveSettingsToJSON(value['effective']),

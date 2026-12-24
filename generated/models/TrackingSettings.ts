@@ -41,11 +41,11 @@ export interface TrackingSettings {
      */
     enabled?: boolean;
     /**
-     * Changing it needs `tracking:command`; otherwise the stored value stays.
+     * In a request: missing means that the stored value stays. Changing it needs `tracking:command`; from anybody else it is ignored.
      * @type {boolean}
      * @memberof TrackingSettings
      */
-    engineStopEnabled?: boolean;
+    engineStopEnabled?: boolean | null;
     /**
      * 
      * @type {string}
@@ -119,6 +119,12 @@ export interface TrackingSettings {
      */
     externalMapSource?: TrackingExternalMapSource;
     /**
+     * The server allows remote engine stop at all. When false, `engineStopEnabled` has no effect yet.
+     * @type {boolean}
+     * @memberof TrackingSettings
+     */
+    engineStopAllowedByServer?: boolean;
+    /**
      * 
      * @type {Array<TrackingEventKindInfo>}
      * @memberof TrackingSettings
@@ -150,7 +156,7 @@ export function TrackingSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
-        'engineStopEnabled': json['engineStopEnabled'] == null ? undefined : json['engineStopEnabled'],
+        'engineStopEnabled': json['engineStopEnabled'] === undefined ? undefined : json['engineStopEnabled'] === null ? null : json['engineStopEnabled'],
         'timeZone': json['timeZone'] === undefined ? undefined : json['timeZone'] === null ? null : json['timeZone'],
         'speedLimitKmh': json['speedLimitKmh'] === undefined ? undefined : json['speedLimitKmh'] === null ? null : json['speedLimitKmh'],
         'silentAfterMinutes': json['silentAfterMinutes'] === undefined ? undefined : json['silentAfterMinutes'] === null ? null : json['silentAfterMinutes'],
@@ -163,6 +169,7 @@ export function TrackingSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'mapStyleDarkUrl': json['mapStyleDarkUrl'] === undefined ? undefined : json['mapStyleDarkUrl'] === null ? null : json['mapStyleDarkUrl'],
         'mapStyleWallUrl': json['mapStyleWallUrl'] === undefined ? undefined : json['mapStyleWallUrl'] === null ? null : json['mapStyleWallUrl'],
         'externalMapSource': json['externalMapSource'] == null ? undefined : TrackingExternalMapSourceFromJSON(json['externalMapSource']),
+        'engineStopAllowedByServer': json['engineStopAllowedByServer'] == null ? undefined : json['engineStopAllowedByServer'],
         'eventKinds': json['eventKinds'] === undefined ? undefined : json['eventKinds'] === null ? null : ((json['eventKinds'] as Array<any>).map(TrackingEventKindInfoFromJSON)),
         'updatedAt': json['updatedAt'] === undefined ? undefined : json['updatedAt'] === null ? null : (new Date(json['updatedAt'])),
     };
@@ -193,6 +200,7 @@ export function TrackingSettingsToJSONTyped(value?: TrackingSettings | null, ign
         'mapStyleDarkUrl': value['mapStyleDarkUrl'],
         'mapStyleWallUrl': value['mapStyleWallUrl'],
         'externalMapSource': TrackingExternalMapSourceToJSON(value['externalMapSource']),
+        'engineStopAllowedByServer': value['engineStopAllowedByServer'],
         'eventKinds': value['eventKinds'] == null ? undefined : ((value['eventKinds'] as Array<any>).map(TrackingEventKindInfoToJSON)),
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
     };

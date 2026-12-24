@@ -8,6 +8,8 @@ Whether the engine can be stopped remotely, and what is missing when it cannot.
 Name | Type
 ------------ | -------------
 `enabled` | boolean
+`serverEnabled` | boolean
+`stopMayBeInEffect` | boolean
 `installationEnabled` | boolean
 `sideEnabled` | boolean
 `assetEnabled` | boolean
@@ -23,6 +25,8 @@ import type { TrackingEngineStopCapability } from ''
 // TODO: Update the object below with actual values
 const example = {
   "enabled": null,
+  "serverEnabled": null,
+  "stopMayBeInEffect": null,
   "installationEnabled": null,
   "sideEnabled": null,
   "assetEnabled": null,

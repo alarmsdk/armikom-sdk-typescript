@@ -19,6 +19,8 @@ Name | Type
 `deviceId` | string
 `speedLimitKmh` | number
 `fuelTankL` | number
+`engineChecked` | boolean
+`engineCheckedReason` | string
 `engineStopEnabled` | boolean
 `patrol` | boolean
 `odometerM` | number
@@ -43,6 +45,8 @@ const example = {
   "deviceId": null,
   "speedLimitKmh": null,
   "fuelTankL": null,
+  "engineChecked": null,
+  "engineCheckedReason": null,
   "engineStopEnabled": null,
   "patrol": null,
   "odometerM": null,

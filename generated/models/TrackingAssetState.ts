@@ -14,7 +14,8 @@
 
 import { mapValues } from '../runtime';
 /**
- * What a vehicle is doing. Never where.
+ * What a vehicle is doing. Never where. A dealer sees the state of the device only (contact, power, battery, reception,
+ * satellites); everything about driving, and whether the engine is blocked, is null.
  * @export
  * @interface TrackingAssetState
  */

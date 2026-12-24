@@ -26,6 +26,20 @@ export interface TrackingEngineStopCapability {
      */
     enabled?: boolean;
     /**
+     * The server allows remote engine stop at all. It is off unless the installation was set up for it.
+     * @type {boolean}
+     * @memberof TrackingEngineStopCapability
+     */
+    serverEnabled?: boolean;
+    /**
+     * A stop is or may be in effect, true when in doubt. Offer the release by this field alone: it is possible whatever is
+     * switched off. Until then the vehicle cannot be deleted, and its device cannot be changed or removed (409
+     * `TRACKING.ENGINE_LOCK_IN_EFFECT`). Null for a dealer and for an app user without the right to command.
+     * @type {boolean}
+     * @memberof TrackingEngineStopCapability
+     */
+    stopMayBeInEffect?: boolean | null;
+    /**
      * 
      * @type {boolean}
      * @memberof TrackingEngineStopCapability
@@ -56,7 +70,7 @@ export interface TrackingEngineStopCapability {
      */
     supported?: boolean;
     /**
-     * Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `no_device`, `no_contact`, `protocol`, `udp`,
+     * Why not, when Armikom.Api.Contracts.Tracking.TrackingEngineStopCapability.Supported is false: `server_disabled`, `no_device`, `no_contact`, `protocol`, `udp`,
      * `traccar_not_configured` or `traccar_unavailable`. More can be added.
      * @type {string}
      * @memberof TrackingEngineStopCapability
@@ -82,6 +96,8 @@ export function TrackingEngineStopCapabilityFromJSONTyped(json: any, ignoreDiscr
     return {
         
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
+        'serverEnabled': json['serverEnabled'] == null ? undefined : json['serverEnabled'],
+        'stopMayBeInEffect': json['stopMayBeInEffect'] === undefined ? undefined : json['stopMayBeInEffect'] === null ? null : json['stopMayBeInEffect'],
         'installationEnabled': json['installationEnabled'] == null ? undefined : json['installationEnabled'],
         'sideEnabled': json['sideEnabled'] == null ? undefined : json['sideEnabled'],
         'assetEnabled': json['assetEnabled'] == null ? undefined : json['assetEnabled'],
@@ -103,6 +119,8 @@ export function TrackingEngineStopCapabilityToJSONTyped(value?: TrackingEngineSt
     return {
         
         'enabled': value['enabled'],
+        'serverEnabled': value['serverEnabled'],
+        'stopMayBeInEffect': value['stopMayBeInEffect'],
         'installationEnabled': value['installationEnabled'],
         'sideEnabled': value['sideEnabled'],
         'assetEnabled': value['assetEnabled'],

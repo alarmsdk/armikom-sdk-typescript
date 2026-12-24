@@ -11,6 +11,8 @@ Name | Type
 `serverTime` | Date
 `nextSince` | Date
 `truncated` | boolean
+`partial` | boolean
+`unreadSideIds` | Array&lt;string&gt;
 `complete` | boolean
 
 ## Example
@@ -24,6 +26,8 @@ const example = {
   "serverTime": null,
   "nextSince": null,
   "truncated": null,
+  "partial": null,
+  "unreadSideIds": null,
   "complete": null,
 } satisfies TrackingLivePositions
 
