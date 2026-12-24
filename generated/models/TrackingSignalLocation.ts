@@ -20,6 +20,13 @@ import {
     TrackingEventToJSON,
     TrackingEventToJSONTyped,
 } from './TrackingEvent';
+import type { TrackingNearestZone } from './TrackingNearestZone';
+import {
+    TrackingNearestZoneFromJSON,
+    TrackingNearestZoneFromJSONTyped,
+    TrackingNearestZoneToJSON,
+    TrackingNearestZoneToJSONTyped,
+} from './TrackingNearestZone';
 import type { TrackingLocation } from './TrackingLocation';
 import {
     TrackingLocationFromJSON,
@@ -67,6 +74,12 @@ export interface TrackingSignalLocation {
      */
     location?: TrackingLocation;
     /**
+     * 
+     * @type {TrackingNearestZone}
+     * @memberof TrackingSignalLocation
+     */
+    zone?: TrackingNearestZone;
+    /**
      * The Engine could not give the signal to a subscriber. The location is then only for an operator
      * with `tracking:live`: without a subscriber there is no open alarm that could open it.
      * @type {boolean}
@@ -76,6 +89,7 @@ export interface TrackingSignalLocation {
     /**
      * The device had no fix when the alarm was raised, and its last known location is from this
      * time, more than 30 minutes before the alarm. Only an operator with `tracking:live` sees it.
+     * Not used for an open panic or crash alarm: there the last known location is shown whatever its age.
      * @type {Date}
      * @memberof TrackingSignalLocation
      */
@@ -103,6 +117,7 @@ export function TrackingSignalLocationFromJSONTyped(json: any, ignoreDiscriminat
         'asset': json['asset'] == null ? undefined : TrackingAssetRefFromJSON(json['asset']),
         'event': json['event'] == null ? undefined : TrackingEventFromJSON(json['event']),
         'location': json['location'] == null ? undefined : TrackingLocationFromJSON(json['location']),
+        'zone': json['zone'] == null ? undefined : TrackingNearestZoneFromJSON(json['zone']),
         'unresolved': json['unresolved'] == null ? undefined : json['unresolved'],
         'withheldFixTime': json['withheldFixTime'] === undefined ? undefined : json['withheldFixTime'] === null ? null : (new Date(json['withheldFixTime'])),
     };
@@ -123,6 +138,7 @@ export function TrackingSignalLocationToJSONTyped(value?: TrackingSignalLocation
         'asset': TrackingAssetRefToJSON(value['asset']),
         'event': TrackingEventToJSON(value['event']),
         'location': TrackingLocationToJSON(value['location']),
+        'zone': TrackingNearestZoneToJSON(value['zone']),
         'unresolved': value['unresolved'],
         'withheldFixTime': value['withheldFixTime'] == null ? value['withheldFixTime'] : value['withheldFixTime'].toISOString(),
     };

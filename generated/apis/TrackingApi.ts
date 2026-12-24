@@ -19,6 +19,21 @@ import {
     PostActivity422ResponseToJSON,
 } from '../models/PostActivity422Response';
 import {
+    type TrackingAddressReverseRequest,
+    TrackingAddressReverseRequestFromJSON,
+    TrackingAddressReverseRequestToJSON,
+} from '../models/TrackingAddressReverseRequest';
+import {
+    type TrackingAddressSearchRequest,
+    TrackingAddressSearchRequestFromJSON,
+    TrackingAddressSearchRequestToJSON,
+} from '../models/TrackingAddressSearchRequest';
+import {
+    type TrackingAddresses,
+    TrackingAddressesFromJSON,
+    TrackingAddressesToJSON,
+} from '../models/TrackingAddresses';
+import {
     type TrackingAsset,
     TrackingAssetFromJSON,
     TrackingAssetToJSON,
@@ -114,6 +129,16 @@ import {
     TrackingGeofenceCreateRequestToJSON,
 } from '../models/TrackingGeofenceCreateRequest';
 import {
+    type TrackingGeofenceImportRequest,
+    TrackingGeofenceImportRequestFromJSON,
+    TrackingGeofenceImportRequestToJSON,
+} from '../models/TrackingGeofenceImportRequest';
+import {
+    type TrackingGeofenceImportResult,
+    TrackingGeofenceImportResultFromJSON,
+    TrackingGeofenceImportResultToJSON,
+} from '../models/TrackingGeofenceImportResult';
+import {
     type TrackingGeofencePagedResult,
     TrackingGeofencePagedResultFromJSON,
     TrackingGeofencePagedResultToJSON,
@@ -123,6 +148,36 @@ import {
     TrackingGeofenceUpdateRequestFromJSON,
     TrackingGeofenceUpdateRequestToJSON,
 } from '../models/TrackingGeofenceUpdateRequest';
+import {
+    type TrackingGroup,
+    TrackingGroupFromJSON,
+    TrackingGroupToJSON,
+} from '../models/TrackingGroup';
+import {
+    type TrackingGroupCreateRequest,
+    TrackingGroupCreateRequestFromJSON,
+    TrackingGroupCreateRequestToJSON,
+} from '../models/TrackingGroupCreateRequest';
+import {
+    type TrackingGroupPagedResult,
+    TrackingGroupPagedResultFromJSON,
+    TrackingGroupPagedResultToJSON,
+} from '../models/TrackingGroupPagedResult';
+import {
+    type TrackingGroupUpdateRequest,
+    TrackingGroupUpdateRequestFromJSON,
+    TrackingGroupUpdateRequestToJSON,
+} from '../models/TrackingGroupUpdateRequest';
+import {
+    type TrackingHeatmap,
+    TrackingHeatmapFromJSON,
+    TrackingHeatmapToJSON,
+} from '../models/TrackingHeatmap';
+import {
+    type TrackingHeatmapRequest,
+    TrackingHeatmapRequestFromJSON,
+    TrackingHeatmapRequestToJSON,
+} from '../models/TrackingHeatmapRequest';
 import {
     type TrackingIdleReport,
     TrackingIdleReportFromJSON,
@@ -164,10 +219,40 @@ import {
     TrackingMaintenancePlanUpdateRequestToJSON,
 } from '../models/TrackingMaintenancePlanUpdateRequest';
 import {
+    type TrackingMapAlarms,
+    TrackingMapAlarmsFromJSON,
+    TrackingMapAlarmsToJSON,
+} from '../models/TrackingMapAlarms';
+import {
+    type TrackingMapConfig,
+    TrackingMapConfigFromJSON,
+    TrackingMapConfigToJSON,
+} from '../models/TrackingMapConfig';
+import {
+    type TrackingMapSubscribers,
+    TrackingMapSubscribersFromJSON,
+    TrackingMapSubscribersToJSON,
+} from '../models/TrackingMapSubscribers';
+import {
+    type TrackingMapSubscribersRequest,
+    TrackingMapSubscribersRequestFromJSON,
+    TrackingMapSubscribersRequestToJSON,
+} from '../models/TrackingMapSubscribersRequest';
+import {
     type TrackingMileageReport,
     TrackingMileageReportFromJSON,
     TrackingMileageReportToJSON,
 } from '../models/TrackingMileageReport';
+import {
+    type TrackingNearestAssets,
+    TrackingNearestAssetsFromJSON,
+    TrackingNearestAssetsToJSON,
+} from '../models/TrackingNearestAssets';
+import {
+    type TrackingNearestRequest,
+    TrackingNearestRequestFromJSON,
+    TrackingNearestRequestToJSON,
+} from '../models/TrackingNearestRequest';
 import {
     type TrackingOffHoursReport,
     TrackingOffHoursReportFromJSON,
@@ -274,6 +359,12 @@ export interface TrackingApiCreateTrackingGeofenceRequest {
     idempotencyKey?: string;
 }
 
+export interface TrackingApiCreateTrackingGroupRequest {
+    trackingGroupCreateRequest: TrackingGroupCreateRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface TrackingApiCreateTrackingMaintenancePlanRequest {
     trackingMaintenancePlanCreateRequest: TrackingMaintenancePlanCreateRequest;
     xCorrelationId?: string;
@@ -295,6 +386,11 @@ export interface TrackingApiDeleteTrackingGeofenceRequest {
     xCorrelationId?: string;
 }
 
+export interface TrackingApiDeleteTrackingGroupRequest {
+    groupId: string;
+    xCorrelationId?: string;
+}
+
 export interface TrackingApiDeleteTrackingMaintenancePlanRequest {
     planId: string;
     xCorrelationId?: string;
@@ -310,11 +406,32 @@ export interface TrackingApiDownloadTrackingReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     xCorrelationId?: string;
 }
 
 export interface TrackingApiEndTrackingServiceModeRequest {
     assetId: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiExportTrackingGeofencesRequest {
+    format?: string;
+    sideId?: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiExportTrackingTrackRequest {
+    assetId: string;
+    format?: string;
+    from?: Date;
+    to?: Date;
+    timeZone?: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetNearestTrackingAssetsRequest {
+    trackingNearestRequest: TrackingNearestRequest;
     xCorrelationId?: string;
 }
 
@@ -341,6 +458,7 @@ export interface TrackingApiGetTrackingDriverScoreReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -362,6 +480,7 @@ export interface TrackingApiGetTrackingFuelReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -369,6 +488,16 @@ export interface TrackingApiGetTrackingFuelReportRequest {
 
 export interface TrackingApiGetTrackingGeofenceRequest {
     geofenceId: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetTrackingGroupRequest {
+    groupId: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetTrackingHeatmapRequest {
+    trackingHeatmapRequest: TrackingHeatmapRequest;
     xCorrelationId?: string;
 }
 
@@ -380,6 +509,7 @@ export interface TrackingApiGetTrackingIdleReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -388,12 +518,26 @@ export interface TrackingApiGetTrackingIdleReportRequest {
 export interface TrackingApiGetTrackingLivePositionsRequest {
     assetIds?: string;
     sideId?: string;
+    groupId?: string;
     since?: Date;
     xCorrelationId?: string;
 }
 
 export interface TrackingApiGetTrackingMaintenancePlanRequest {
     planId: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetTrackingMapAlarmsRequest {
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetTrackingMapConfigRequest {
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiGetTrackingMapSubscribersRequest {
+    trackingMapSubscribersRequest: TrackingMapSubscribersRequest;
     xCorrelationId?: string;
 }
 
@@ -405,6 +549,7 @@ export interface TrackingApiGetTrackingMileageReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -418,6 +563,7 @@ export interface TrackingApiGetTrackingOffHoursReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -445,6 +591,7 @@ export interface TrackingApiGetTrackingSpeedReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -458,6 +605,7 @@ export interface TrackingApiGetTrackingStopsReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -474,6 +622,7 @@ export interface TrackingApiGetTrackingTrackRequest {
     from?: Date;
     to?: Date;
     maxPoints?: number;
+    matched?: boolean;
     xCorrelationId?: string;
 }
 
@@ -485,6 +634,7 @@ export interface TrackingApiGetTrackingTripsReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -498,9 +648,16 @@ export interface TrackingApiGetTrackingZonesReportRequest {
     driverId?: string;
     timeZone?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
+}
+
+export interface TrackingApiImportTrackingGeofencesRequest {
+    trackingGeofenceImportRequest: TrackingGeofenceImportRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface TrackingApiListTrackingAssetDriversRequest {
@@ -519,6 +676,8 @@ export interface TrackingApiListTrackingAssetsRequest {
     hasDevice?: boolean;
     patrol?: boolean;
     subscriberDeleted?: boolean;
+    sideStatus?: string;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -546,6 +705,7 @@ export interface TrackingApiListTrackingEventsRequest {
     assetIds?: string;
     kinds?: string;
     includeLocation?: boolean;
+    groupId?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -555,6 +715,14 @@ export interface TrackingApiListTrackingGeofencesRequest {
     sideId?: string;
     assetId?: string;
     search?: string;
+    limit?: number;
+    cursor?: string;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiListTrackingGroupsRequest {
+    sideId?: string;
+    type?: string;
     limit?: number;
     cursor?: string;
     xCorrelationId?: string;
@@ -613,6 +781,16 @@ export interface TrackingApiListUnassignedTrackingDevicesRequest {
     xCorrelationId?: string;
 }
 
+export interface TrackingApiReverseTrackingAddressRequest {
+    trackingAddressReverseRequest: TrackingAddressReverseRequest;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiSearchTrackingAddressRequest {
+    trackingAddressSearchRequest: TrackingAddressSearchRequest;
+    xCorrelationId?: string;
+}
+
 export interface TrackingApiSendTrackingCommandRequest {
     assetId: string;
     idempotencyKey: string;
@@ -647,6 +825,12 @@ export interface TrackingApiUpdateTrackingDriverRequest {
 export interface TrackingApiUpdateTrackingGeofenceRequest {
     geofenceId: string;
     trackingGeofenceUpdateRequest: TrackingGeofenceUpdateRequest;
+    xCorrelationId?: string;
+}
+
+export interface TrackingApiUpdateTrackingGroupRequest {
+    groupId: string;
+    trackingGroupUpdateRequest: TrackingGroupUpdateRequest;
     xCorrelationId?: string;
 }
 
@@ -935,6 +1119,69 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createTrackingGroup without sending the request
+     */
+    async createTrackingGroupRequestOpts(requestParameters: TrackingApiCreateTrackingGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingGroupCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingGroupCreateRequest',
+                'Required parameter "trackingGroupCreateRequest" was null or undefined when calling createTrackingGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/groups`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingGroupCreateRequestToJSON(requestParameters['trackingGroupCreateRequest']),
+        };
+    }
+
+    /**
+     * Add a group to a subscriber
+     */
+    async createTrackingGroupRaw(requestParameters: TrackingApiCreateTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingGroup>> {
+        const requestOptions = await this.createTrackingGroupRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingGroupFromJSON(jsonValue));
+    }
+
+    /**
+     * Add a group to a subscriber
+     */
+    async createTrackingGroup(requestParameters: TrackingApiCreateTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGroup> {
+        const response = await this.createTrackingGroupRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createTrackingMaintenancePlan without sending the request
      */
     async createTrackingMaintenancePlanRequestOpts(requestParameters: TrackingApiCreateTrackingMaintenancePlanRequest): Promise<runtime.RequestOpts> {
@@ -1170,6 +1417,62 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for deleteTrackingGroup without sending the request
+     */
+    async deleteTrackingGroupRequestOpts(requestParameters: TrackingApiDeleteTrackingGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['groupId'] == null) {
+            throw new runtime.RequiredError(
+                'groupId',
+                'Required parameter "groupId" was null or undefined when calling deleteTrackingGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/groups/{groupId}`;
+        urlPath = urlPath.replace('{groupId}', encodeURIComponent(String(requestParameters['groupId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Remove a group, not its members
+     */
+    async deleteTrackingGroupRaw(requestParameters: TrackingApiDeleteTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteTrackingGroupRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Remove a group, not its members
+     */
+    async deleteTrackingGroup(requestParameters: TrackingApiDeleteTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteTrackingGroupRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for deleteTrackingMaintenancePlan without sending the request
      */
     async deleteTrackingMaintenancePlanRequestOpts(requestParameters: TrackingApiDeleteTrackingMaintenancePlanRequest): Promise<runtime.RequestOpts> {
@@ -1268,6 +1571,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -1369,6 +1676,197 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async endTrackingServiceMode(requestParameters: TrackingApiEndTrackingServiceModeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAsset> {
         const response = await this.endTrackingServiceModeRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for exportTrackingGeofences without sending the request
+     */
+    async exportTrackingGeofencesRequestOpts(requestParameters: TrackingApiExportTrackingGeofencesRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['format'] != null) {
+            queryParameters['format'] = requestParameters['format'];
+        }
+
+        if (requestParameters['sideId'] != null) {
+            queryParameters['sideId'] = requestParameters['sideId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/geofences/export`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Zones as a GeoJSON or KML file
+     */
+    async exportTrackingGeofencesRaw(requestParameters: TrackingApiExportTrackingGeofencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.exportTrackingGeofencesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Zones as a GeoJSON or KML file
+     */
+    async exportTrackingGeofences(requestParameters: TrackingApiExportTrackingGeofencesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.exportTrackingGeofencesRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for exportTrackingTrack without sending the request
+     */
+    async exportTrackingTrackRequestOpts(requestParameters: TrackingApiExportTrackingTrackRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['assetId'] == null) {
+            throw new runtime.RequiredError(
+                'assetId',
+                'Required parameter "assetId" was null or undefined when calling exportTrackingTrack().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['format'] != null) {
+            queryParameters['format'] = requestParameters['format'];
+        }
+
+        if (requestParameters['from'] != null) {
+            queryParameters['from'] = (requestParameters['from'] as any).toISOString();
+        }
+
+        if (requestParameters['to'] != null) {
+            queryParameters['to'] = (requestParameters['to'] as any).toISOString();
+        }
+
+        if (requestParameters['timeZone'] != null) {
+            queryParameters['timeZone'] = requestParameters['timeZone'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/assets/{assetId}/track/export`;
+        urlPath = urlPath.replace('{assetId}', encodeURIComponent(String(requestParameters['assetId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * All points, never simplified. For an operator whose right comes from an alarm, the file starts 30 minutes before it. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * The route of a vehicle as a GPX, KML or CSV file, at most 31 days
+     */
+    async exportTrackingTrackRaw(requestParameters: TrackingApiExportTrackingTrackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.exportTrackingTrackRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * All points, never simplified. For an operator whose right comes from an alarm, the file starts 30 minutes before it. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * The route of a vehicle as a GPX, KML or CSV file, at most 31 days
+     */
+    async exportTrackingTrack(requestParameters: TrackingApiExportTrackingTrackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.exportTrackingTrackRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for getNearestTrackingAssets without sending the request
+     */
+    async getNearestTrackingAssetsRequestOpts(requestParameters: TrackingApiGetNearestTrackingAssetsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingNearestRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingNearestRequest',
+                'Required parameter "trackingNearestRequest" was null or undefined when calling getNearestTrackingAssets().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/nearest`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingNearestRequestToJSON(requestParameters['trackingNearestRequest']),
+        };
+    }
+
+    /**
+     * Give alarmEventId, or lat and lon. Only vehicles marked patrol; by road, or in a straight line when routing is off (method). Every vehicle in the answer is logged as viewed.
+     * The centre\'s own patrol vehicles closest to an alarm or a point
+     */
+    async getNearestTrackingAssetsRaw(requestParameters: TrackingApiGetNearestTrackingAssetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingNearestAssets>> {
+        const requestOptions = await this.getNearestTrackingAssetsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingNearestAssetsFromJSON(jsonValue));
+    }
+
+    /**
+     * Give alarmEventId, or lat and lon. Only vehicles marked patrol; by road, or in a straight line when routing is off (method). Every vehicle in the answer is logged as viewed.
+     * The centre\'s own patrol vehicles closest to an alarm or a point
+     */
+    async getNearestTrackingAssets(requestParameters: TrackingApiGetNearestTrackingAssetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingNearestAssets> {
+        const response = await this.getNearestTrackingAssetsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1577,6 +2075,10 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
         }
 
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
+        }
+
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
         }
@@ -1733,6 +2235,10 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
         }
 
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
+        }
+
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
         }
@@ -1844,6 +2350,124 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getTrackingGroup without sending the request
+     */
+    async getTrackingGroupRequestOpts(requestParameters: TrackingApiGetTrackingGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['groupId'] == null) {
+            throw new runtime.RequiredError(
+                'groupId',
+                'Required parameter "groupId" was null or undefined when calling getTrackingGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/groups/{groupId}`;
+        urlPath = urlPath.replace('{groupId}', encodeURIComponent(String(requestParameters['groupId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * One group
+     */
+    async getTrackingGroupRaw(requestParameters: TrackingApiGetTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingGroup>> {
+        const requestOptions = await this.getTrackingGroupRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingGroupFromJSON(jsonValue));
+    }
+
+    /**
+     * One group
+     */
+    async getTrackingGroup(requestParameters: TrackingApiGetTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGroup> {
+        const response = await this.getTrackingGroupRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTrackingHeatmap without sending the request
+     */
+    async getTrackingHeatmapRequestOpts(requestParameters: TrackingApiGetTrackingHeatmapRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingHeatmapRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingHeatmapRequest',
+                'Required parameter "trackingHeatmapRequest" was null or undefined when calling getTrackingHeatmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/heatmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingHeatmapRequestToJSON(requestParameters['trackingHeatmapRequest']),
+        };
+    }
+
+    /**
+     * Logged as a view. A mobile user gets their own vehicles.
+     * Where vehicles stopped or drove most, at most 31 days
+     */
+    async getTrackingHeatmapRaw(requestParameters: TrackingApiGetTrackingHeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingHeatmap>> {
+        const requestOptions = await this.getTrackingHeatmapRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingHeatmapFromJSON(jsonValue));
+    }
+
+    /**
+     * Logged as a view. A mobile user gets their own vehicles.
+     * Where vehicles stopped or drove most, at most 31 days
+     */
+    async getTrackingHeatmap(requestParameters: TrackingApiGetTrackingHeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingHeatmap> {
+        const response = await this.getTrackingHeatmapRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getTrackingIdleReport without sending the request
      */
     async getTrackingIdleReportRequestOpts(requestParameters: TrackingApiGetTrackingIdleReportRequest): Promise<runtime.RequestOpts> {
@@ -1875,6 +2499,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -1942,6 +2570,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['sideId'] != null) {
             queryParameters['sideId'] = requestParameters['sideId'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['since'] != null) {
@@ -2051,6 +2683,169 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getTrackingMapAlarms without sending the request
+     */
+    async getTrackingMapAlarmsRequestOpts(requestParameters: TrackingApiGetTrackingMapAlarmsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/map/alarms`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Alarms without coordinates are in the list too, and counted. No vehicle\'s location is in the answer.
+     * Open alarms at the coordinates of their subscribers
+     */
+    async getTrackingMapAlarmsRaw(requestParameters: TrackingApiGetTrackingMapAlarmsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingMapAlarms>> {
+        const requestOptions = await this.getTrackingMapAlarmsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingMapAlarmsFromJSON(jsonValue));
+    }
+
+    /**
+     * Alarms without coordinates are in the list too, and counted. No vehicle\'s location is in the answer.
+     * Open alarms at the coordinates of their subscribers
+     */
+    async getTrackingMapAlarms(requestParameters: TrackingApiGetTrackingMapAlarmsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMapAlarms> {
+        const response = await this.getTrackingMapAlarmsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTrackingMapConfig without sending the request
+     */
+    async getTrackingMapConfigRequestOpts(requestParameters: TrackingApiGetTrackingMapConfigRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/map/config`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * available=false when the installation has no map. The outside source and the wall style are for operators only.
+     * Map styles, extent and enabled map parts
+     */
+    async getTrackingMapConfigRaw(requestParameters: TrackingApiGetTrackingMapConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingMapConfig>> {
+        const requestOptions = await this.getTrackingMapConfigRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingMapConfigFromJSON(jsonValue));
+    }
+
+    /**
+     * available=false when the installation has no map. The outside source and the wall style are for operators only.
+     * Map styles, extent and enabled map parts
+     */
+    async getTrackingMapConfig(requestParameters: TrackingApiGetTrackingMapConfigRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMapConfig> {
+        const response = await this.getTrackingMapConfigRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTrackingMapSubscribers without sending the request
+     */
+    async getTrackingMapSubscribersRequestOpts(requestParameters: TrackingApiGetTrackingMapSubscribersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingMapSubscribersRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingMapSubscribersRequest',
+                'Required parameter "trackingMapSubscribersRequest" was null or undefined when calling getTrackingMapSubscribers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/map/subscribers`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingMapSubscribersRequestToJSON(requestParameters['trackingMapSubscribersRequest']),
+        };
+    }
+
+    /**
+     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+     * Subscribers inside a section of the map
+     */
+    async getTrackingMapSubscribersRaw(requestParameters: TrackingApiGetTrackingMapSubscribersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingMapSubscribers>> {
+        const requestOptions = await this.getTrackingMapSubscribersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingMapSubscribersFromJSON(jsonValue));
+    }
+
+    /**
+     * At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+     * Subscribers inside a section of the map
+     */
+    async getTrackingMapSubscribers(requestParameters: TrackingApiGetTrackingMapSubscribersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMapSubscribers> {
+        const response = await this.getTrackingMapSubscribersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getTrackingMileageReport without sending the request
      */
     async getTrackingMileageReportRequestOpts(requestParameters: TrackingApiGetTrackingMileageReportRequest): Promise<runtime.RequestOpts> {
@@ -2082,6 +2877,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -2169,6 +2968,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -2370,7 +3173,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale=true; if that is older than the caller may see, withheldFixTime says from when it is. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * 404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale=true. For an open panic or crash alarm it is shown whatever its age; for any other alarm, withheldFixTime says from when it is if it is older than the caller may see. zone is the zone the vehicle was in, or the nearest one. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * The vehicle behind an alarm, and where it was
      */
     async getTrackingSignalLocationRaw(requestParameters: TrackingApiGetTrackingSignalLocationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingSignalLocation>> {
@@ -2381,7 +3184,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale=true; if that is older than the caller may see, withheldFixTime says from when it is. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * 404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale=true. For an open panic or crash alarm it is shown whatever its age; for any other alarm, withheldFixTime says from when it is if it is older than the caller may see. zone is the zone the vehicle was in, or the nearest one. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * The vehicle behind an alarm, and where it was
      */
     async getTrackingSignalLocation(requestParameters: TrackingApiGetTrackingSignalLocationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingSignalLocation> {
@@ -2421,6 +3224,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -2508,6 +3315,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -2647,6 +3458,10 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['maxPoints'] = requestParameters['maxPoints'];
         }
 
+        if (requestParameters['matched'] != null) {
+            queryParameters['matched'] = requestParameters['matched'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['xCorrelationId'] != null) {
@@ -2674,7 +3489,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. matched=true snaps it to the road (24 hours at most); matched in the answer is false when that was not possible and the raw route is returned. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * The route of a vehicle, at most 31 days
      */
     async getTrackingTrackRaw(requestParameters: TrackingApiGetTrackingTrackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingTrack>> {
@@ -2685,7 +3500,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+     * maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. matched=true snaps it to the road (24 hours at most); matched in the answer is false when that was not possible and the raw route is returned. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
      * The route of a vehicle, at most 31 days
      */
     async getTrackingTrack(requestParameters: TrackingApiGetTrackingTrackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingTrack> {
@@ -2725,6 +3540,10 @@ export class TrackingApi extends runtime.BaseAPI {
 
         if (requestParameters['includeLocation'] != null) {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
         }
 
         if (requestParameters['limit'] != null) {
@@ -2814,6 +3633,10 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
         }
 
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
+        }
+
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
         }
@@ -2864,6 +3687,71 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async getTrackingZonesReport(requestParameters: TrackingApiGetTrackingZonesReportRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingZoneReport> {
         const response = await this.getTrackingZonesReportRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for importTrackingGeofences without sending the request
+     */
+    async importTrackingGeofencesRequestOpts(requestParameters: TrackingApiImportTrackingGeofencesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingGeofenceImportRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingGeofenceImportRequest',
+                'Required parameter "trackingGeofenceImportRequest" was null or undefined when calling importTrackingGeofences().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/geofences/import`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingGeofenceImportRequestToJSON(requestParameters['trackingGeofenceImportRequest']),
+        };
+    }
+
+    /**
+     * At most 2 MB, 500 zones and 500 points per zone. All or nothing, unless skipInvalid=true; dryRun=true only checks. problems names what cannot be used.
+     * Create zones from a GeoJSON or KML file
+     */
+    async importTrackingGeofencesRaw(requestParameters: TrackingApiImportTrackingGeofencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingGeofenceImportResult>> {
+        const requestOptions = await this.importTrackingGeofencesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingGeofenceImportResultFromJSON(jsonValue));
+    }
+
+    /**
+     * At most 2 MB, 500 zones and 500 points per zone. All or nothing, unless skipInvalid=true; dryRun=true only checks. problems names what cannot be used.
+     * Create zones from a GeoJSON or KML file
+     */
+    async importTrackingGeofences(requestParameters: TrackingApiImportTrackingGeofencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGeofenceImportResult> {
+        const response = await this.importTrackingGeofencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2970,6 +3858,14 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['subscriberDeleted'] = requestParameters['subscriberDeleted'];
         }
 
+        if (requestParameters['sideStatus'] != null) {
+            queryParameters['sideStatus'] = requestParameters['sideStatus'];
+        }
+
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
+        }
+
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
         }
@@ -3004,7 +3900,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. subscriberDeleted=true lists vehicles whose subscriber was deleted (operators who see whole centres). limit: 1 to 500, default 50.
+     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50.
      * Vehicles with their state, without coordinates
      */
     async listTrackingAssetsRaw(requestParameters: TrackingApiListTrackingAssetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAssetPagedResult>> {
@@ -3015,7 +3911,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. subscriberDeleted=true lists vehicles whose subscriber was deleted (operators who see whole centres). limit: 1 to 500, default 50.
+     * The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\'s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted=true means the same). limit: 1 to 500, default 50.
      * Vehicles with their state, without coordinates
      */
     async listTrackingAssets(requestParameters: TrackingApiListTrackingAssetsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAssetPagedResult> {
@@ -3183,6 +4079,10 @@ export class TrackingApi extends runtime.BaseAPI {
             queryParameters['includeLocation'] = requestParameters['includeLocation'];
         }
 
+        if (requestParameters['groupId'] != null) {
+            queryParameters['groupId'] = requestParameters['groupId'];
+        }
+
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
         }
@@ -3302,6 +4202,73 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async listTrackingGeofences(requestParameters: TrackingApiListTrackingGeofencesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGeofencePagedResult> {
         const response = await this.listTrackingGeofencesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listTrackingGroups without sending the request
+     */
+    async listTrackingGroupsRequestOpts(requestParameters: TrackingApiListTrackingGroupsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['sideId'] != null) {
+            queryParameters['sideId'] = requestParameters['sideId'];
+        }
+
+        if (requestParameters['type'] != null) {
+            queryParameters['type'] = requestParameters['type'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/groups`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * type: asset or geofence.
+     * Groups of vehicles and of zones, by name
+     */
+    async listTrackingGroupsRaw(requestParameters: TrackingApiListTrackingGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingGroupPagedResult>> {
+        const requestOptions = await this.listTrackingGroupsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingGroupPagedResultFromJSON(jsonValue));
+    }
+
+    /**
+     * type: asset or geofence.
+     * Groups of vehicles and of zones, by name
+     */
+    async listTrackingGroups(requestParameters: TrackingApiListTrackingGroupsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGroupPagedResult> {
+        const response = await this.listTrackingGroupsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -3440,7 +4407,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * status: ok, due_soon or due.
+     * status: ok, due_soon or due. A mobile user reads the plans of their own vehicles, without the note.
      * Maintenance plans, the most urgent first
      */
     async listTrackingMaintenancePlansRaw(requestParameters: TrackingApiListTrackingMaintenancePlansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingMaintenancePlanPagedResult>> {
@@ -3451,7 +4418,7 @@ export class TrackingApi extends runtime.BaseAPI {
     }
 
     /**
-     * status: ok, due_soon or due.
+     * status: ok, due_soon or due. A mobile user reads the plans of their own vehicles, without the note.
      * Maintenance plans, the most urgent first
      */
     async listTrackingMaintenancePlans(requestParameters: TrackingApiListTrackingMaintenancePlansRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingMaintenancePlanPagedResult> {
@@ -3734,6 +4701,128 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async listUnassignedTrackingDevices(requestParameters: TrackingApiListUnassignedTrackingDevicesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingUnassignedDevicePagedResult> {
         const response = await this.listUnassignedTrackingDevicesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reverseTrackingAddress without sending the request
+     */
+    async reverseTrackingAddressRequestOpts(requestParameters: TrackingApiReverseTrackingAddressRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingAddressReverseRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingAddressReverseRequest',
+                'Required parameter "trackingAddressReverseRequest" was null or undefined when calling reverseTrackingAddress().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/map/reverse`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingAddressReverseRequestToJSON(requestParameters['trackingAddressReverseRequest']),
+        };
+    }
+
+    /**
+     * items is empty when there is no address nearby.
+     * The address of a point
+     */
+    async reverseTrackingAddressRaw(requestParameters: TrackingApiReverseTrackingAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAddresses>> {
+        const requestOptions = await this.reverseTrackingAddressRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingAddressesFromJSON(jsonValue));
+    }
+
+    /**
+     * items is empty when there is no address nearby.
+     * The address of a point
+     */
+    async reverseTrackingAddress(requestParameters: TrackingApiReverseTrackingAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAddresses> {
+        const response = await this.reverseTrackingAddressRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for searchTrackingAddress without sending the request
+     */
+    async searchTrackingAddressRequestOpts(requestParameters: TrackingApiSearchTrackingAddressRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['trackingAddressSearchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingAddressSearchRequest',
+                'Required parameter "trackingAddressSearchRequest" was null or undefined when calling searchTrackingAddress().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/map/search`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingAddressSearchRequestToJSON(requestParameters['trackingAddressSearchRequest']),
+        };
+    }
+
+    /**
+     * 409 TRACKING.MAP_PART_DISABLED when the installation has no address search.
+     * Search an address on our own address server
+     */
+    async searchTrackingAddressRaw(requestParameters: TrackingApiSearchTrackingAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingAddresses>> {
+        const requestOptions = await this.searchTrackingAddressRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingAddressesFromJSON(jsonValue));
+    }
+
+    /**
+     * 409 TRACKING.MAP_PART_DISABLED when the installation has no address search.
+     * Search an address on our own address server
+     */
+    async searchTrackingAddress(requestParameters: TrackingApiSearchTrackingAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingAddresses> {
+        const response = await this.searchTrackingAddressRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -4153,6 +5242,73 @@ export class TrackingApi extends runtime.BaseAPI {
      */
     async updateTrackingGeofence(requestParameters: TrackingApiUpdateTrackingGeofenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGeofence> {
         const response = await this.updateTrackingGeofenceRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateTrackingGroup without sending the request
+     */
+    async updateTrackingGroupRequestOpts(requestParameters: TrackingApiUpdateTrackingGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['groupId'] == null) {
+            throw new runtime.RequiredError(
+                'groupId',
+                'Required parameter "groupId" was null or undefined when calling updateTrackingGroup().'
+            );
+        }
+
+        if (requestParameters['trackingGroupUpdateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'trackingGroupUpdateRequest',
+                'Required parameter "trackingGroupUpdateRequest" was null or undefined when calling updateTrackingGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/tracking/groups/{groupId}`;
+        urlPath = urlPath.replace('{groupId}', encodeURIComponent(String(requestParameters['groupId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TrackingGroupUpdateRequestToJSON(requestParameters['trackingGroupUpdateRequest']),
+        };
+    }
+
+    /**
+     * Replace a group
+     */
+    async updateTrackingGroupRaw(requestParameters: TrackingApiUpdateTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackingGroup>> {
+        const requestOptions = await this.updateTrackingGroupRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackingGroupFromJSON(jsonValue));
+    }
+
+    /**
+     * Replace a group
+     */
+    async updateTrackingGroup(requestParameters: TrackingApiUpdateTrackingGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackingGroup> {
+        const response = await this.updateTrackingGroupRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

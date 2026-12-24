@@ -46,8 +46,10 @@ export interface TrackingCommand {
      */
     kind?: string | null;
     /**
-     * `requested` and `sent` are open. `acked` (the device confirmed), `failed`,
-     *             `expired` and `refused` are final.
+     * `requested`, `sent` (handed to the device connection), `acked` (the device confirmed),
+     *             `failed`, `expired` or `refused`. `sent` with Armikom.Api.Contracts.Tracking.TrackingCommand.Final true means the device
+     *             never answered: the result is unknown and the engine may have stopped, so never show it as failed.
+     *             `expired`: most likely never delivered, but not certainly, so do not show it as surely not carried out.
      * @type {string}
      * @memberof TrackingCommand
      */

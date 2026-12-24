@@ -8,13 +8,18 @@ All URIs are relative to *http://localhost*
 | [**createTrackingAsset**](TrackingApi.md#createtrackingasset) | **POST** /v1/tracking/assets | Add a vehicle to a subscriber |
 | [**createTrackingDriver**](TrackingApi.md#createtrackingdriver) | **POST** /v1/tracking/drivers | Add a driver to a subscriber |
 | [**createTrackingGeofence**](TrackingApi.md#createtrackinggeofence) | **POST** /v1/tracking/geofences | Add a zone to a subscriber |
+| [**createTrackingGroup**](TrackingApi.md#createtrackinggroup) | **POST** /v1/tracking/groups | Add a group to a subscriber |
 | [**createTrackingMaintenancePlan**](TrackingApi.md#createtrackingmaintenanceplan) | **POST** /v1/tracking/maintenance-plans | Add a maintenance plan to a vehicle |
 | [**deleteTrackingAsset**](TrackingApi.md#deletetrackingasset) | **DELETE** /v1/tracking/assets/{assetId} | Remove a vehicle and release its device |
 | [**deleteTrackingDriver**](TrackingApi.md#deletetrackingdriver) | **DELETE** /v1/tracking/drivers/{driverId} | Remove a driver |
 | [**deleteTrackingGeofence**](TrackingApi.md#deletetrackinggeofence) | **DELETE** /v1/tracking/geofences/{geofenceId} | Remove a zone |
+| [**deleteTrackingGroup**](TrackingApi.md#deletetrackinggroup) | **DELETE** /v1/tracking/groups/{groupId} | Remove a group, not its members |
 | [**deleteTrackingMaintenancePlan**](TrackingApi.md#deletetrackingmaintenanceplan) | **DELETE** /v1/tracking/maintenance-plans/{planId} | Remove a maintenance plan |
 | [**downloadTrackingReport**](TrackingApi.md#downloadtrackingreport) | **GET** /v1/tracking/reports/{report}/file | A whole tracking report as a CSV or XLSX file |
 | [**endTrackingServiceMode**](TrackingApi.md#endtrackingservicemode) | **DELETE** /v1/tracking/assets/{assetId}/service-mode | End a vehicle\&#39;s service mode now |
+| [**exportTrackingGeofences**](TrackingApi.md#exporttrackinggeofences) | **GET** /v1/tracking/geofences/export | Zones as a GeoJSON or KML file |
+| [**exportTrackingTrack**](TrackingApi.md#exporttrackingtrack) | **GET** /v1/tracking/assets/{assetId}/track/export | The route of a vehicle as a GPX, KML or CSV file, at most 31 days |
+| [**getNearestTrackingAssets**](TrackingApi.md#getnearesttrackingassets) | **POST** /v1/tracking/nearest | The centre\&#39;s own patrol vehicles closest to an alarm or a point |
 | [**getTrackingAsset**](TrackingApi.md#gettrackingasset) | **GET** /v1/tracking/assets/{assetId} | One vehicle with its state, without coordinates |
 | [**getTrackingCommand**](TrackingApi.md#gettrackingcommand) | **GET** /v1/tracking/commands/{commandId} | A command and its result |
 | [**getTrackingDriver**](TrackingApi.md#gettrackingdriver) | **GET** /v1/tracking/drivers/{driverId} | One driver |
@@ -22,9 +27,14 @@ All URIs are relative to *http://localhost*
 | [**getTrackingFuel**](TrackingApi.md#gettrackingfuel) | **GET** /v1/tracking/assets/{assetId}/fuel | Fuel level of a vehicle over a period, with refills and sudden drops |
 | [**getTrackingFuelReport**](TrackingApi.md#gettrackingfuelreport) | **GET** /v1/tracking/reports/fuel | Report: Consumption of vehicles with fuel data |
 | [**getTrackingGeofence**](TrackingApi.md#gettrackinggeofence) | **GET** /v1/tracking/geofences/{geofenceId} | One zone |
+| [**getTrackingGroup**](TrackingApi.md#gettrackinggroup) | **GET** /v1/tracking/groups/{groupId} | One group |
+| [**getTrackingHeatmap**](TrackingApi.md#gettrackingheatmap) | **POST** /v1/tracking/heatmap | Where vehicles stopped or drove most, at most 31 days |
 | [**getTrackingIdleReport**](TrackingApi.md#gettrackingidlereport) | **GET** /v1/tracking/reports/idle | Report: Standing with the engine running |
 | [**getTrackingLivePositions**](TrackingApi.md#gettrackinglivepositions) | **GET** /v1/tracking/positions/live | Last known position of every vehicle the caller may locate |
 | [**getTrackingMaintenancePlan**](TrackingApi.md#gettrackingmaintenanceplan) | **GET** /v1/tracking/maintenance-plans/{planId} | One maintenance plan |
+| [**getTrackingMapAlarms**](TrackingApi.md#gettrackingmapalarms) | **GET** /v1/tracking/map/alarms | Open alarms at the coordinates of their subscribers |
+| [**getTrackingMapConfig**](TrackingApi.md#gettrackingmapconfig) | **GET** /v1/tracking/map/config | Map styles, extent and enabled map parts |
+| [**getTrackingMapSubscribers**](TrackingApi.md#gettrackingmapsubscribers) | **POST** /v1/tracking/map/subscribers | Subscribers inside a section of the map |
 | [**getTrackingMileageReport**](TrackingApi.md#gettrackingmileagereport) | **GET** /v1/tracking/reports/mileage | Report: Distance per vehicle and day |
 | [**getTrackingOffHoursReport**](TrackingApi.md#gettrackingoffhoursreport) | **GET** /v1/tracking/reports/off-hours | Report: Trips outside working hours |
 | [**getTrackingSettings**](TrackingApi.md#gettrackingsettings) | **GET** /v1/tracking/settings | Tracking settings of the installation |
@@ -36,24 +46,29 @@ All URIs are relative to *http://localhost*
 | [**getTrackingTrack**](TrackingApi.md#gettrackingtrack) | **GET** /v1/tracking/assets/{assetId}/track | The route of a vehicle, at most 31 days |
 | [**getTrackingTripsReport**](TrackingApi.md#gettrackingtripsreport) | **GET** /v1/tracking/reports/trips | Report: Trips |
 | [**getTrackingZonesReport**](TrackingApi.md#gettrackingzonesreport) | **GET** /v1/tracking/reports/zones | Report: Visits to zones |
+| [**importTrackingGeofences**](TrackingApi.md#importtrackinggeofences) | **POST** /v1/tracking/geofences/import | Create zones from a GeoJSON or KML file |
 | [**listTrackingAssetDrivers**](TrackingApi.md#listtrackingassetdrivers) | **GET** /v1/tracking/assets/{assetId}/drivers | Who drove a vehicle, newest first |
 | [**listTrackingAssets**](TrackingApi.md#listtrackingassets) | **GET** /v1/tracking/assets | Vehicles with their state, without coordinates |
 | [**listTrackingCommands**](TrackingApi.md#listtrackingcommands) | **GET** /v1/tracking/assets/{assetId}/commands | Commands of a vehicle, refused attempts included, newest first |
 | [**listTrackingDrivers**](TrackingApi.md#listtrackingdrivers) | **GET** /v1/tracking/drivers | Drivers, by name |
 | [**listTrackingEvents**](TrackingApi.md#listtrackingevents) | **GET** /v1/tracking/events | What happened to the caller\&#39;s vehicles, newest first |
 | [**listTrackingGeofences**](TrackingApi.md#listtrackinggeofences) | **GET** /v1/tracking/geofences | Zones, by name |
+| [**listTrackingGroups**](TrackingApi.md#listtrackinggroups) | **GET** /v1/tracking/groups | Groups of vehicles and of zones, by name |
 | [**listTrackingLocationViews**](TrackingApi.md#listtrackinglocationviews) | **GET** /v1/tracking/location-views | Who looked at which vehicle\&#39;s location, newest first |
 | [**listTrackingMaintenancePlans**](TrackingApi.md#listtrackingmaintenanceplans) | **GET** /v1/tracking/maintenance-plans | Maintenance plans, the most urgent first |
 | [**listTrackingServiceModes**](TrackingApi.md#listtrackingservicemodes) | **GET** /v1/tracking/assets/{assetId}/service-mode | Service periods of a vehicle, newest first |
 | [**listTrackingStops**](TrackingApi.md#listtrackingstops) | **GET** /v1/tracking/assets/{assetId}/stops | Stops of a vehicle, newest first |
 | [**listTrackingTrips**](TrackingApi.md#listtrackingtrips) | **GET** /v1/tracking/assets/{assetId}/trips | Trips of a vehicle, newest first |
 | [**listUnassignedTrackingDevices**](TrackingApi.md#listunassignedtrackingdevices) | **GET** /v1/tracking/devices/unassigned | Devices that report but belong to no vehicle |
+| [**reverseTrackingAddress**](TrackingApi.md#reversetrackingaddress) | **POST** /v1/tracking/map/reverse | The address of a point |
+| [**searchTrackingAddress**](TrackingApi.md#searchtrackingaddress) | **POST** /v1/tracking/map/search | Search an address on our own address server |
 | [**sendTrackingCommand**](TrackingApi.md#sendtrackingcommand) | **POST** /v1/tracking/assets/{assetId}/commands | Stop or release a vehicle\&#39;s engine |
 | [**setTrackingAssetDriver**](TrackingApi.md#settrackingassetdriver) | **PUT** /v1/tracking/assets/{assetId}/driver | Set or clear a vehicle\&#39;s current driver |
 | [**startTrackingServiceMode**](TrackingApi.md#starttrackingservicemode) | **PUT** /v1/tracking/assets/{assetId}/service-mode | Start a vehicle\&#39;s service mode, or change its end |
 | [**updateTrackingAsset**](TrackingApi.md#updatetrackingasset) | **PUT** /v1/tracking/assets/{assetId} | Replace a vehicle\&#39;s data |
 | [**updateTrackingDriver**](TrackingApi.md#updatetrackingdriver) | **PUT** /v1/tracking/drivers/{driverId} | Replace a driver\&#39;s data |
 | [**updateTrackingGeofence**](TrackingApi.md#updatetrackinggeofence) | **PUT** /v1/tracking/geofences/{geofenceId} | Replace a zone |
+| [**updateTrackingGroup**](TrackingApi.md#updatetrackinggroup) | **PUT** /v1/tracking/groups/{groupId} | Replace a group |
 | [**updateTrackingMaintenancePlan**](TrackingApi.md#updatetrackingmaintenanceplan) | **PUT** /v1/tracking/maintenance-plans/{planId} | Replace a maintenance plan |
 | [**updateTrackingSettings**](TrackingApi.md#updatetrackingsettings) | **PUT** /v1/tracking/settings | Replace the tracking settings of the installation |
 | [**updateTrackingSideSettings**](TrackingApi.md#updatetrackingsidesettings) | **PUT** /v1/tracking/sides/{sideId}/settings | Replace the tracking settings of a subscriber |
@@ -362,6 +377,86 @@ example().catch(console.error);
 ### Return type
 
 [**TrackingGeofence**](TrackingGeofence.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **201** | Created |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## createTrackingGroup
+
+> TrackingGroup createTrackingGroup(trackingGroupCreateRequest, xCorrelationId, idempotencyKey)
+
+Add a group to a subscriber
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { CreateTrackingGroupRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingGroupCreateRequest
+    trackingGroupCreateRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies CreateTrackingGroupRequest;
+
+  try {
+    const data = await api.createTrackingGroup(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingGroupCreateRequest** | [TrackingGroupCreateRequest](TrackingGroupCreateRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingGroup**](TrackingGroup.md)
 
 ### Authorization
 
@@ -698,6 +793,82 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## deleteTrackingGroup
+
+> deleteTrackingGroup(groupId, xCorrelationId)
+
+Remove a group, not its members
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { DeleteTrackingGroupRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies DeleteTrackingGroupRequest;
+
+  try {
+    const data = await api.deleteTrackingGroup(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **204** | No Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## deleteTrackingMaintenancePlan
 
 > deleteTrackingMaintenancePlan(planId, xCorrelationId)
@@ -776,7 +947,7 @@ example().catch(console.error);
 
 ## downloadTrackingReport
 
-> downloadTrackingReport(report, format, from, to, sideId, assetIds, driverId, timeZone, includeLocation, xCorrelationId)
+> downloadTrackingReport(report, format, from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, xCorrelationId)
 
 A whole tracking report as a CSV or XLSX file
 
@@ -818,6 +989,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies DownloadTrackingReportRequest;
@@ -848,6 +1021,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -948,6 +1122,256 @@ example().catch(console.error);
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## exportTrackingGeofences
+
+> exportTrackingGeofences(format, sideId, xCorrelationId)
+
+Zones as a GeoJSON or KML file
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ExportTrackingGeofencesRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string (optional)
+    format: format_example,
+    // string (optional)
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ExportTrackingGeofencesRequest;
+
+  try {
+    const data = await api.exportTrackingGeofences(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **format** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **sideId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## exportTrackingTrack
+
+> exportTrackingTrack(assetId, format, from, to, timeZone, xCorrelationId)
+
+The route of a vehicle as a GPX, KML or CSV file, at most 31 days
+
+All points, never simplified. For an operator whose right comes from an alarm, the file starts 30 minutes before it. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ExportTrackingTrackRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    assetId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    format: format_example,
+    // Date (optional)
+    from: 2013-10-20T19:20:30+01:00,
+    // Date (optional)
+    to: 2013-10-20T19:20:30+01:00,
+    // string (optional)
+    timeZone: timeZone_example,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ExportTrackingTrackRequest;
+
+  try {
+    const data = await api.exportTrackingTrack(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **assetId** | `string` |  | [Defaults to `undefined`] |
+| **format** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **to** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getNearestTrackingAssets
+
+> TrackingNearestAssets getNearestTrackingAssets(trackingNearestRequest, xCorrelationId)
+
+The centre\&#39;s own patrol vehicles closest to an alarm or a point
+
+Give alarmEventId, or lat and lon. Only vehicles marked patrol; by road, or in a straight line when routing is off (method). Every vehicle in the answer is logged as viewed.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetNearestTrackingAssetsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingNearestRequest
+    trackingNearestRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetNearestTrackingAssetsRequest;
+
+  try {
+    const data = await api.getNearestTrackingAssets(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingNearestRequest** | [TrackingNearestRequest](TrackingNearestRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingNearestAssets**](TrackingNearestAssets.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -1183,7 +1607,7 @@ example().catch(console.error);
 
 ## getTrackingDriverScoreReport
 
-> TrackingDriverScoreReport getTrackingDriverScoreReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingDriverScoreReport getTrackingDriverScoreReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Score per driver
 
@@ -1221,6 +1645,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -1253,6 +1679,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -1372,7 +1799,7 @@ example().catch(console.error);
 
 ## getTrackingFuelReport
 
-> TrackingFuelReport getTrackingFuelReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingFuelReport getTrackingFuelReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Consumption of vehicles with fuel data
 
@@ -1410,6 +1837,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -1442,6 +1871,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -1549,9 +1979,164 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getTrackingGroup
+
+> TrackingGroup getTrackingGroup(groupId, xCorrelationId)
+
+One group
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetTrackingGroupRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetTrackingGroupRequest;
+
+  try {
+    const data = await api.getTrackingGroup(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingGroup**](TrackingGroup.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getTrackingHeatmap
+
+> TrackingHeatmap getTrackingHeatmap(trackingHeatmapRequest, xCorrelationId)
+
+Where vehicles stopped or drove most, at most 31 days
+
+Logged as a view. A mobile user gets their own vehicles.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetTrackingHeatmapRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingHeatmapRequest
+    trackingHeatmapRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetTrackingHeatmapRequest;
+
+  try {
+    const data = await api.getTrackingHeatmap(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingHeatmapRequest** | [TrackingHeatmapRequest](TrackingHeatmapRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingHeatmap**](TrackingHeatmap.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getTrackingIdleReport
 
-> TrackingIdleReport getTrackingIdleReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingIdleReport getTrackingIdleReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Standing with the engine running
 
@@ -1589,6 +2174,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -1621,6 +2208,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -1654,7 +2242,7 @@ example().catch(console.error);
 
 ## getTrackingLivePositions
 
-> TrackingLivePositions getTrackingLivePositions(assetIds, sideId, since, xCorrelationId)
+> TrackingLivePositions getTrackingLivePositions(assetIds, sideId, groupId, since, xCorrelationId)
 
 Last known position of every vehicle the caller may locate
 
@@ -1682,6 +2270,8 @@ async function example() {
     assetIds: assetIds_example,
     // string (optional)
     sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // Date (optional)
     since: 2013-10-20T19:20:30+01:00,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
@@ -1707,6 +2297,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **assetIds** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **sideId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **since** | `Date` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
@@ -1813,9 +2404,235 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getTrackingMapAlarms
+
+> TrackingMapAlarms getTrackingMapAlarms(xCorrelationId)
+
+Open alarms at the coordinates of their subscribers
+
+Alarms without coordinates are in the list too, and counted. No vehicle\&#39;s location is in the answer.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetTrackingMapAlarmsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetTrackingMapAlarmsRequest;
+
+  try {
+    const data = await api.getTrackingMapAlarms(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingMapAlarms**](TrackingMapAlarms.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getTrackingMapConfig
+
+> TrackingMapConfig getTrackingMapConfig(xCorrelationId)
+
+Map styles, extent and enabled map parts
+
+available&#x3D;false when the installation has no map. The outside source and the wall style are for operators only.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetTrackingMapConfigRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetTrackingMapConfigRequest;
+
+  try {
+    const data = await api.getTrackingMapConfig(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingMapConfig**](TrackingMapConfig.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getTrackingMapSubscribers
+
+> TrackingMapSubscribers getTrackingMapSubscribers(trackingMapSubscribersRequest, xCorrelationId)
+
+Subscribers inside a section of the map
+
+At the coordinates stored for them. skippedInvalid counts those whose coordinates cannot be used.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { GetTrackingMapSubscribersRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingMapSubscribersRequest
+    trackingMapSubscribersRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies GetTrackingMapSubscribersRequest;
+
+  try {
+    const data = await api.getTrackingMapSubscribers(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingMapSubscribersRequest** | [TrackingMapSubscribersRequest](TrackingMapSubscribersRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingMapSubscribers**](TrackingMapSubscribers.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getTrackingMileageReport
 
-> TrackingMileageReport getTrackingMileageReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingMileageReport getTrackingMileageReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Distance per vehicle and day
 
@@ -1853,6 +2670,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -1885,6 +2704,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -1918,7 +2738,7 @@ example().catch(console.error);
 
 ## getTrackingOffHoursReport
 
-> TrackingOffHoursReport getTrackingOffHoursReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingOffHoursReport getTrackingOffHoursReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Trips outside working hours
 
@@ -1956,6 +2776,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -1988,6 +2810,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -2173,7 +2996,7 @@ example().catch(console.error);
 
 The vehicle behind an alarm, and where it was
 
-404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale&#x3D;true; if that is older than the caller may see, withheldFixTime says from when it is. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+404 TRACKING.LOCATION_NOT_FOUND when the signal did not come from a vehicle. When the device had no fix at the time, location is the last known one with stale&#x3D;true. For an open panic or crash alarm it is shown whatever its age; for any other alarm, withheldFixTime says from when it is if it is older than the caller may see. zone is the zone the vehicle was in, or the nearest one. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
 
 ### Example
 
@@ -2247,7 +3070,7 @@ example().catch(console.error);
 
 ## getTrackingSpeedReport
 
-> TrackingSpeedReport getTrackingSpeedReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingSpeedReport getTrackingSpeedReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Overspeed periods
 
@@ -2285,6 +3108,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -2317,6 +3142,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -2350,7 +3176,7 @@ example().catch(console.error);
 
 ## getTrackingStopsReport
 
-> TrackingStopReport getTrackingStopsReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingStopReport getTrackingStopsReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Stops
 
@@ -2388,6 +3214,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -2420,6 +3248,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -2536,11 +3365,11 @@ example().catch(console.error);
 
 ## getTrackingTrack
 
-> TrackingTrack getTrackingTrack(assetId, from, to, maxPoints, xCorrelationId)
+> TrackingTrack getTrackingTrack(assetId, from, to, maxPoints, matched, xCorrelationId)
 
 The route of a vehicle, at most 31 days
 
-maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
+maxPoints: 2 to 20,000, default 5,000; a longer route is simplified. matched&#x3D;true snaps it to the road (24 hours at most); matched in the answer is false when that was not possible and the raw route is returned. Location rule: an operator needs tracking:live, or tracking:read while the subscriber has an open alarm and then only from 30 minutes before it; a mobile user sees their own vehicles. Every view is logged, and nothing is returned when it cannot be logged.
 
 ### Example
 
@@ -2568,6 +3397,8 @@ async function example() {
     to: 2013-10-20T19:20:30+01:00,
     // number (optional)
     maxPoints: 56,
+    // boolean (optional)
+    matched: true,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies GetTrackingTrackRequest;
@@ -2593,6 +3424,7 @@ example().catch(console.error);
 | **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
 | **to** | `Date` |  | [Optional] [Defaults to `undefined`] |
 | **maxPoints** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **matched** | `boolean` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -2625,7 +3457,7 @@ example().catch(console.error);
 
 ## getTrackingTripsReport
 
-> TrackingTripReport getTrackingTripsReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingTripReport getTrackingTripsReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Trips
 
@@ -2663,6 +3495,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -2695,6 +3529,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -2728,7 +3563,7 @@ example().catch(console.error);
 
 ## getTrackingZonesReport
 
-> TrackingZoneReport getTrackingZonesReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, limit, cursor, xCorrelationId)
+> TrackingZoneReport getTrackingZonesReport(from, to, sideId, assetIds, driverId, timeZone, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 Report: Visits to zones
 
@@ -2766,6 +3601,8 @@ async function example() {
     timeZone: timeZone_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -2798,6 +3635,7 @@ example().catch(console.error);
 | **driverId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **timeZone** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -2823,6 +3661,89 @@ example().catch(console.error);
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## importTrackingGeofences
+
+> TrackingGeofenceImportResult importTrackingGeofences(trackingGeofenceImportRequest, xCorrelationId, idempotencyKey)
+
+Create zones from a GeoJSON or KML file
+
+At most 2 MB, 500 zones and 500 points per zone. All or nothing, unless skipInvalid&#x3D;true; dryRun&#x3D;true only checks. problems names what cannot be used.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ImportTrackingGeofencesRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingGeofenceImportRequest
+    trackingGeofenceImportRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies ImportTrackingGeofencesRequest;
+
+  try {
+    const data = await api.importTrackingGeofences(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingGeofenceImportRequest** | [TrackingGeofenceImportRequest](TrackingGeofenceImportRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingGeofenceImportResult**](TrackingGeofenceImportResult.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **413** | Content Too Large |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
@@ -2913,11 +3834,11 @@ example().catch(console.error);
 
 ## listTrackingAssets
 
-> TrackingAssetPagedResult listTrackingAssets(sideId, search, kind, motionState, online, hasDevice, patrol, subscriberDeleted, limit, cursor, xCorrelationId)
+> TrackingAssetPagedResult listTrackingAssets(sideId, search, kind, motionState, online, hasDevice, patrol, subscriberDeleted, sideStatus, groupId, limit, cursor, xCorrelationId)
 
 Vehicles with their state, without coordinates
 
-The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\&#39;s name or number. subscriberDeleted&#x3D;true lists vehicles whose subscriber was deleted (operators who see whole centres). limit: 1 to 500, default 50.
+The vehicles of the subscribers the caller may see. search matches the plate, the name and the subscriber\&#39;s name or number. sideStatus: active, passive, or deleted for vehicles whose subscriber was deleted (operators who see whole centres; subscriberDeleted&#x3D;true means the same). limit: 1 to 500, default 50.
 
 ### Example
 
@@ -2953,6 +3874,10 @@ async function example() {
     patrol: true,
     // boolean (optional)
     subscriberDeleted: true,
+    // string (optional)
+    sideStatus: sideStatus_example,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -2986,6 +3911,8 @@ example().catch(console.error);
 | **hasDevice** | `boolean` |  | [Optional] [Defaults to `undefined`] |
 | **patrol** | `boolean` |  | [Optional] [Defaults to `undefined`] |
 | **subscriberDeleted** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **sideStatus** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -3186,7 +4113,7 @@ example().catch(console.error);
 
 ## listTrackingEvents
 
-> TrackingEventPagedResult listTrackingEvents(from, to, sideId, assetIds, kinds, includeLocation, limit, cursor, xCorrelationId)
+> TrackingEventPagedResult listTrackingEvents(from, to, sideId, assetIds, kinds, includeLocation, groupId, limit, cursor, xCorrelationId)
 
 What happened to the caller\&#39;s vehicles, newest first
 
@@ -3222,6 +4149,8 @@ async function example() {
     kinds: kinds_example,
     // boolean (optional)
     includeLocation: true,
+    // string (optional)
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number (optional)
     limit: 56,
     // string (optional)
@@ -3253,6 +4182,7 @@ example().catch(console.error);
 | **assetIds** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **kinds** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **includeLocation** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **groupId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
@@ -3349,6 +4279,93 @@ example().catch(console.error);
 ### Return type
 
 [**TrackingGeofencePagedResult**](TrackingGeofencePagedResult.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listTrackingGroups
+
+> TrackingGroupPagedResult listTrackingGroups(sideId, type, limit, cursor, xCorrelationId)
+
+Groups of vehicles and of zones, by name
+
+type: asset or geofence.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ListTrackingGroupsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string (optional)
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    type: type_example,
+    // number (optional)
+    limit: 56,
+    // string (optional)
+    cursor: cursor_example,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListTrackingGroupsRequest;
+
+  try {
+    const data = await api.listTrackingGroups(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **type** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` |  | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingGroupPagedResult**](TrackingGroupPagedResult.md)
 
 ### Authorization
 
@@ -3478,7 +4495,7 @@ example().catch(console.error);
 
 Maintenance plans, the most urgent first
 
-status: ok, due_soon or due.
+status: ok, due_soon or due. A mobile user reads the plans of their own vehicles, without the note.
 
 ### Example
 
@@ -3905,6 +4922,166 @@ example().catch(console.error);
 | **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## reverseTrackingAddress
+
+> TrackingAddresses reverseTrackingAddress(trackingAddressReverseRequest, xCorrelationId)
+
+The address of a point
+
+items is empty when there is no address nearby.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { ReverseTrackingAddressRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingAddressReverseRequest
+    trackingAddressReverseRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ReverseTrackingAddressRequest;
+
+  try {
+    const data = await api.reverseTrackingAddress(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingAddressReverseRequest** | [TrackingAddressReverseRequest](TrackingAddressReverseRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingAddresses**](TrackingAddresses.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **429** | Too Many Requests |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## searchTrackingAddress
+
+> TrackingAddresses searchTrackingAddress(trackingAddressSearchRequest, xCorrelationId)
+
+Search an address on our own address server
+
+409 TRACKING.MAP_PART_DISABLED when the installation has no address search.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { SearchTrackingAddressRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // TrackingAddressSearchRequest
+    trackingAddressSearchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies SearchTrackingAddressRequest;
+
+  try {
+    const data = await api.searchTrackingAddress(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **trackingAddressSearchRequest** | [TrackingAddressSearchRequest](TrackingAddressSearchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingAddresses**](TrackingAddresses.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **429** | Too Many Requests |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -4378,6 +5555,86 @@ example().catch(console.error);
 ### Return type
 
 [**TrackingGeofence**](TrackingGeofence.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/problem+json`, `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **503** | Service Unavailable |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateTrackingGroup
+
+> TrackingGroup updateTrackingGroup(groupId, trackingGroupUpdateRequest, xCorrelationId)
+
+Replace a group
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TrackingApi,
+} from '';
+import type { UpdateTrackingGroupRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new TrackingApi(config);
+
+  const body = {
+    // string
+    groupId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // TrackingGroupUpdateRequest
+    trackingGroupUpdateRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies UpdateTrackingGroupRequest;
+
+  try {
+    const data = await api.updateTrackingGroup(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | `string` |  | [Defaults to `undefined`] |
+| **trackingGroupUpdateRequest** | [TrackingGroupUpdateRequest](TrackingGroupUpdateRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**TrackingGroup**](TrackingGroup.md)
 
 ### Authorization
 

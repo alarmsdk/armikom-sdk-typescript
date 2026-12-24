@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `deviceId` | string
 `protocol` | string
+`transport` | string
 `sourceProtocol` | string
 `lastSeenAt` | Date
 `online` | boolean
@@ -23,6 +24,7 @@ import type { TrackingAssetDevice } from ''
 const example = {
   "deviceId": null,
   "protocol": null,
+  "transport": null,
   "sourceProtocol": null,
   "lastSeenAt": null,
   "online": null,

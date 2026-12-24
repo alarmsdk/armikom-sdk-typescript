@@ -38,6 +38,12 @@ export interface TrackingAssetState {
      */
     lastFixTime?: Date | null;
     /**
+     * Age of the last fix when the server answered, so that nobody has to trust the clock of a PC.
+     * @type {number}
+     * @memberof TrackingAssetState
+     */
+    lastFixAgeSeconds?: number | null;
+    /**
      * 
      * @type {Date}
      * @memberof TrackingAssetState
@@ -149,6 +155,7 @@ export function TrackingAssetStateFromJSONTyped(json: any, ignoreDiscriminator: 
         'motionState': json['motionState'] === undefined ? undefined : json['motionState'] === null ? null : json['motionState'],
         'online': json['online'] == null ? undefined : json['online'],
         'lastFixTime': json['lastFixTime'] === undefined ? undefined : json['lastFixTime'] === null ? null : (new Date(json['lastFixTime'])),
+        'lastFixAgeSeconds': json['lastFixAgeSeconds'] === undefined ? undefined : json['lastFixAgeSeconds'] === null ? null : json['lastFixAgeSeconds'],
         'lastContactAt': json['lastContactAt'] === undefined ? undefined : json['lastContactAt'] === null ? null : (new Date(json['lastContactAt'])),
         'ignition': json['ignition'] === undefined ? undefined : json['ignition'] === null ? null : json['ignition'],
         'speedKmh': json['speedKmh'] === undefined ? undefined : json['speedKmh'] === null ? null : json['speedKmh'],
@@ -181,6 +188,7 @@ export function TrackingAssetStateToJSONTyped(value?: TrackingAssetState | null,
         'motionState': value['motionState'],
         'online': value['online'],
         'lastFixTime': value['lastFixTime'] == null ? value['lastFixTime'] : value['lastFixTime'].toISOString(),
+        'lastFixAgeSeconds': value['lastFixAgeSeconds'],
         'lastContactAt': value['lastContactAt'] == null ? value['lastContactAt'] : value['lastContactAt'].toISOString(),
         'ignition': value['ignition'],
         'speedKmh': value['speedKmh'],

@@ -11,6 +11,7 @@ Name | Type
 `asset` | [TrackingAssetRef](TrackingAssetRef.md)
 `event` | [TrackingEvent](TrackingEvent.md)
 `location` | [TrackingLocation](TrackingLocation.md)
+`zone` | [TrackingNearestZone](TrackingNearestZone.md)
 `unresolved` | boolean
 `withheldFixTime` | Date
 
@@ -25,6 +26,7 @@ const example = {
   "asset": null,
   "event": null,
   "location": null,
+  "zone": null,
   "unresolved": null,
   "withheldFixTime": null,
 } satisfies TrackingSignalLocation

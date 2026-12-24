@@ -12,6 +12,7 @@ Name | Type
 `sideEnabled` | boolean
 `assetEnabled` | boolean
 `supported` | boolean
+`unsupportedReason` | string
 
 ## Example
 
@@ -25,6 +26,7 @@ const example = {
   "sideEnabled": null,
   "assetEnabled": null,
   "supported": null,
+  "unsupportedReason": null,
 } satisfies TrackingEngineStopCapability
 
 console.log(example)

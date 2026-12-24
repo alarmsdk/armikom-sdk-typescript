@@ -10,6 +10,7 @@ Name | Type
 `motionState` | string
 `online` | boolean
 `lastFixTime` | Date
+`lastFixAgeSeconds` | number
 `lastContactAt` | Date
 `ignition` | boolean
 `speedKmh` | number
@@ -36,6 +37,7 @@ const example = {
   "motionState": null,
   "online": null,
   "lastFixTime": null,
+  "lastFixAgeSeconds": null,
   "lastContactAt": null,
   "ignition": null,
   "speedKmh": null,

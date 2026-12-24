@@ -32,6 +32,12 @@ export interface TrackingAssetDevice {
      */
     protocol?: string | null;
     /**
+     * `tcp` or `udp`. A device on UDP cannot take commands.
+     * @type {string}
+     * @memberof TrackingAssetDevice
+     */
+    transport?: string | null;
+    /**
      * The device's own protocol when it reports through Traccar.
      * @type {string}
      * @memberof TrackingAssetDevice
@@ -76,6 +82,7 @@ export function TrackingAssetDeviceFromJSONTyped(json: any, ignoreDiscriminator:
         
         'deviceId': json['deviceId'] === undefined ? undefined : json['deviceId'] === null ? null : json['deviceId'],
         'protocol': json['protocol'] === undefined ? undefined : json['protocol'] === null ? null : json['protocol'],
+        'transport': json['transport'] === undefined ? undefined : json['transport'] === null ? null : json['transport'],
         'sourceProtocol': json['sourceProtocol'] === undefined ? undefined : json['sourceProtocol'] === null ? null : json['sourceProtocol'],
         'lastSeenAt': json['lastSeenAt'] === undefined ? undefined : json['lastSeenAt'] === null ? null : (new Date(json['lastSeenAt'])),
         'online': json['online'] == null ? undefined : json['online'],
@@ -96,6 +103,7 @@ export function TrackingAssetDeviceToJSONTyped(value?: TrackingAssetDevice | nul
         
         'deviceId': value['deviceId'],
         'protocol': value['protocol'],
+        'transport': value['transport'],
         'sourceProtocol': value['sourceProtocol'],
         'lastSeenAt': value['lastSeenAt'] == null ? value['lastSeenAt'] : value['lastSeenAt'].toISOString(),
         'online': value['online'],
