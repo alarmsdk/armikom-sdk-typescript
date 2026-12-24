@@ -169813,6 +169813,10 @@
             "type": "boolean",
             "description": "It was sent more than five minutes after it happened, for example because the device had no reception. Say so in an alarm."
           },
+          "clockWrong": {
+            "type": "boolean",
+            "description": "The clock of the device is wrong: Armikom.Api.Contracts.Tracking.TrackingEvent.OccurredAt is the time of arrival, and nobody knows when it happened."
+          },
           "test": {
             "type": "boolean",
             "description": "It happened while the vehicle was in service mode."

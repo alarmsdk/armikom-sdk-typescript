@@ -104,6 +104,12 @@ export interface TrackingEvent {
      */
     late?: boolean;
     /**
+     * The clock of the device is wrong: Armikom.Api.Contracts.Tracking.TrackingEvent.OccurredAt is the time of arrival, and nobody knows when it happened.
+     * @type {boolean}
+     * @memberof TrackingEvent
+     */
+    clockWrong?: boolean;
+    /**
      * It happened while the vehicle was in service mode.
      * @type {boolean}
      * @memberof TrackingEvent
@@ -224,6 +230,7 @@ export function TrackingEventFromJSONTyped(json: any, ignoreDiscriminator: boole
         'notSentReason': json['notSentReason'] === undefined ? undefined : json['notSentReason'] === null ? null : json['notSentReason'],
         'sentAt': json['sentAt'] === undefined ? undefined : json['sentAt'] === null ? null : (new Date(json['sentAt'])),
         'late': json['late'] == null ? undefined : json['late'],
+        'clockWrong': json['clockWrong'] == null ? undefined : json['clockWrong'],
         'test': json['test'] == null ? undefined : json['test'],
         'assetName': json['assetName'] === undefined ? undefined : json['assetName'] === null ? null : json['assetName'],
         'plate': json['plate'] === undefined ? undefined : json['plate'] === null ? null : json['plate'],
@@ -265,6 +272,7 @@ export function TrackingEventToJSONTyped(value?: TrackingEvent | null, ignoreDis
         'notSentReason': value['notSentReason'],
         'sentAt': value['sentAt'] == null ? value['sentAt'] : value['sentAt'].toISOString(),
         'late': value['late'],
+        'clockWrong': value['clockWrong'],
         'test': value['test'],
         'assetName': value['assetName'],
         'plate': value['plate'],

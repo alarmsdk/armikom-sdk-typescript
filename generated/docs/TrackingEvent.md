@@ -19,6 +19,7 @@ Name | Type
 `notSentReason` | string
 `sentAt` | Date
 `late` | boolean
+`clockWrong` | boolean
 `test` | boolean
 `assetName` | string
 `plate` | string
@@ -54,6 +55,7 @@ const example = {
   "notSentReason": null,
   "sentAt": null,
   "late": null,
+  "clockWrong": null,
   "test": null,
   "assetName": null,
   "plate": null,
