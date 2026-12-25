@@ -59,6 +59,7 @@ export * from './SupportApi';
 export * from './SystemApi';
 export * from './TechnicalWorkApi';
 export * from './TelephonyApi';
+export * from './TrackingApi';
 export * from './UILayoutTemplatesApi';
 export * from './UILayoutsApi';
 export * from './UserAdministrationApi';

@@ -9,3 +9,4 @@ export * from './auth.js';
 export * from './errors.js';
 export * from './reference.js';
 export * from './stream.js';
+export * from './tracking-stream.js';
