@@ -62,6 +62,8 @@ apis/UILayoutTemplatesApi.ts
 apis/UILayoutsApi.ts
 apis/UserAdministrationApi.ts
 apis/WaitingEventsApi.ts
+apis/WhatsAppAdminApi.ts
+apis/WhatsAppApi.ts
 apis/WorkSchedulesApi.ts
 apis/index.ts
 docs/AccountItemDetail.md
@@ -295,6 +297,7 @@ docs/LabelItem.md
 docs/LabelWriteRequest.md
 docs/LinkMobileUserRequest.md
 docs/LinkMobileUserResponse.md
+docs/LinkWhatsAppConversationRequest.md
 docs/LiveSignalItem.md
 docs/LlmCreditResponse.md
 docs/LlmModelDto.md
@@ -413,6 +416,7 @@ docs/ReferenceDataApi.md
 docs/ReferenceWriteResponse.md
 docs/RefreshRequest.md
 docs/RefreshResponse.md
+docs/RegisterWhatsAppNumberRequest.md
 docs/RenameRoleRequest.md
 docs/ReorderContactsRequest.md
 docs/ReorderNoteExplanationsRequest.md
@@ -461,6 +465,8 @@ docs/SaveReceiverTypeRequest.md
 docs/SaveReportProposalRequest.md
 docs/SaveSideNoPoolRequest.md
 docs/SaveUiLayoutRequest.md
+docs/SaveWhatsAppAccountRequest.md
+docs/SaveWhatsAppGuideRequest.md
 docs/ScorecardProfileResponse.md
 docs/ScorecardSettingsDto.md
 docs/ScorecardShiftDto.md
@@ -478,6 +484,7 @@ docs/SendPushResponse.md
 docs/SendReportAgentMessageRequest.md
 docs/SendSmsRequest.md
 docs/SendSmsResponse.md
+docs/SendWhatsAppMessageRequest.md
 docs/ServiceDetailItem.md
 docs/ServiceDetailsApi.md
 docs/ServicePhotoItem.md
@@ -731,6 +738,16 @@ docs/UserInfoResponse.md
 docs/WaitingEventListItem.md
 docs/WaitingEventListItemPagedResult.md
 docs/WaitingEventsApi.md
+docs/WhatsAppAccountActionRequest.md
+docs/WhatsAppAccountResponse.md
+docs/WhatsAppAdminApi.md
+docs/WhatsAppApi.md
+docs/WhatsAppConversationItem.md
+docs/WhatsAppConversationListResponse.md
+docs/WhatsAppMessageItem.md
+docs/WhatsAppMessageListResponse.md
+docs/WhatsAppSideCandidate.md
+docs/WhatsAppUnreadResponse.md
 docs/WorkScheduleDetailResponse.md
 docs/WorkScheduleEntryDto.md
 docs/WorkScheduleEntryInput.md
@@ -951,6 +968,7 @@ models/LabelItem.ts
 models/LabelWriteRequest.ts
 models/LinkMobileUserRequest.ts
 models/LinkMobileUserResponse.ts
+models/LinkWhatsAppConversationRequest.ts
 models/LiveSignalItem.ts
 models/LlmCreditResponse.ts
 models/LlmModelDto.ts
@@ -1061,6 +1079,7 @@ models/ReferenceBundleResponse.ts
 models/ReferenceWriteResponse.ts
 models/RefreshRequest.ts
 models/RefreshResponse.ts
+models/RegisterWhatsAppNumberRequest.ts
 models/RenameRoleRequest.ts
 models/ReorderContactsRequest.ts
 models/ReorderNoteExplanationsRequest.ts
@@ -1105,6 +1124,8 @@ models/SaveReceiverTypeRequest.ts
 models/SaveReportProposalRequest.ts
 models/SaveSideNoPoolRequest.ts
 models/SaveUiLayoutRequest.ts
+models/SaveWhatsAppAccountRequest.ts
+models/SaveWhatsAppGuideRequest.ts
 models/ScorecardProfileResponse.ts
 models/ScorecardSettingsDto.ts
 models/ScorecardShiftDto.ts
@@ -1121,6 +1142,7 @@ models/SendPushResponse.ts
 models/SendReportAgentMessageRequest.ts
 models/SendSmsRequest.ts
 models/SendSmsResponse.ts
+models/SendWhatsAppMessageRequest.ts
 models/ServiceDetailItem.ts
 models/ServicePhotoItem.ts
 models/ServiceTypeItem.ts
@@ -1341,6 +1363,14 @@ models/UserInfo.ts
 models/UserInfoResponse.ts
 models/WaitingEventListItem.ts
 models/WaitingEventListItemPagedResult.ts
+models/WhatsAppAccountActionRequest.ts
+models/WhatsAppAccountResponse.ts
+models/WhatsAppConversationItem.ts
+models/WhatsAppConversationListResponse.ts
+models/WhatsAppMessageItem.ts
+models/WhatsAppMessageListResponse.ts
+models/WhatsAppSideCandidate.ts
+models/WhatsAppUnreadResponse.ts
 models/WorkScheduleDetailResponse.ts
 models/WorkScheduleEntryDto.ts
 models/WorkScheduleEntryInput.ts

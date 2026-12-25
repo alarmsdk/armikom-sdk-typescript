@@ -63,4 +63,6 @@ export * from './UILayoutTemplatesApi';
 export * from './UILayoutsApi';
 export * from './UserAdministrationApi';
 export * from './WaitingEventsApi';
+export * from './WhatsAppApi';
+export * from './WhatsAppAdminApi';
 export * from './WorkSchedulesApi';
