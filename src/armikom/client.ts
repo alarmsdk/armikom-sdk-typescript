@@ -21,12 +21,13 @@ import { EventStream, PollingFallback } from '../core/realtime.js';
 import type { RetryPolicy } from '../core/retry.js';
 import { AuthSession } from '../core/session.js';
 import { MemoryTokenStore, type TokenStore } from '../core/tokens.js';
-import type { Transport } from '../core/transport.js';
+import type { QueryParams, Transport } from '../core/transport.js';
 
 import { ArmikomAuthDriver, type ArmikomCredentials } from './auth.js';
 import { wrapApi } from './errors.js';
 import { ReferenceCatalogue } from './reference.js';
 import { ArmikomStream } from './stream.js';
+import { TrackingStream } from './tracking-stream.js';
 
 /** §01 V-4 — reported at runtime so support can tell which client is talking. */
 export const CONTRACT_VERSION = 'api-v1.2';
@@ -72,6 +73,8 @@ export class ArmikomClient {
   readonly configuration: Configuration;
 
   private readonly apiCache = new Map<unknown, unknown>();
+  private readonly newTrackingStream: (query: QueryParams) => TrackingStream;
+  private readonly trackingStreams = new Set<TrackingStream>();
   private readonly localizationBundles = new Map<string, ETagResource<LocalizationBundleResponse>>();
 
   constructor(options: ArmikomClientOptions) {
@@ -133,19 +136,20 @@ export class ArmikomClient {
       ...(options.clock ? { clock: options.clock } : {}),
     });
 
+    const streamOptions = {
+      baseUrl: options.baseUrl,
+      getAccessToken: () => this.session.getAccessToken(),
+      logger: this.logger,
+      ...(options.transport ? { transport: options.transport } : {}),
+      ...(options.clock ? { clock: options.clock } : {}),
+      ...(options.culture ? { culture: options.culture } : {}),
+      ...(options.random ? { random: options.random } : {}),
+    };
     this.stream = new ArmikomStream(
-      new EventStream({
-        path: options.streamPath ?? '/v1/stream',
-        baseUrl: options.baseUrl,
-        getAccessToken: () => this.session.getAccessToken(),
-        connectivity: this.connectivity,
-        logger: this.logger,
-        ...(options.transport ? { transport: options.transport } : {}),
-        ...(options.clock ? { clock: options.clock } : {}),
-        ...(options.culture ? { culture: options.culture } : {}),
-        ...(options.random ? { random: options.random } : {}),
-      }),
+      new EventStream({ ...streamOptions, path: options.streamPath ?? '/v1/stream', connectivity: this.connectivity }),
     );
+    this.newTrackingStream = (query) =>
+      new TrackingStream(new EventStream({ ...streamOptions, path: '/v1/tracking/stream', query }));
 
     // The two cached bundles announce their own staleness over the stream;
     // honouring that is cheaper and fresher than any TTL (§01 CA-5).
@@ -156,7 +160,24 @@ export class ArmikomClient {
 
     // §01 S-6 — a stream that will not authenticate must not reconnect-loop
     // after the session ends.
-    this.session.onSessionEnded(() => this.stream.stop());
+    this.session.onSessionEnded(() => {
+      this.stream.stop();
+      for (const stream of this.trackingStreams) stream.stop();
+    });
+  }
+
+  /**
+   * Live vehicle positions, all of them or a selection. Not started yet: attach
+   * the listeners, then `start()`; `dispose()` it when the map closes, because
+   * every open stream counts towards the user's connection limit.
+   */
+  trackingStream(filter: { assetIds?: string[]; sideId?: string } = {}): TrackingStream {
+    const stream = this.newTrackingStream({
+      ...(filter.assetIds?.length ? { assetIds: filter.assetIds.join(',') } : {}),
+      ...(filter.sideId ? { sideId: filter.sideId } : {}),
+    });
+    this.trackingStreams.add(stream);
+    return stream;
   }
 
   /**
@@ -221,6 +242,8 @@ export class ArmikomClient {
   /** Releases timers, sockets and object URLs. Safe to call twice. */
   async dispose(): Promise<void> {
     await this.stream.dispose();
+    await Promise.all([...this.trackingStreams].map((stream) => stream.dispose()));
+    this.trackingStreams.clear();
     this.files.urls.revokeAll();
   }
 }

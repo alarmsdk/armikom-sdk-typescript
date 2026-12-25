@@ -135,6 +135,14 @@ export interface UserInfoResponse {
      */
     remoteArmEnabled?: boolean;
     /**
+     * The deployment has the vehicle tracking module (D115). False: every `/v1/tracking`
+     * operation answers 503 and clients hide the module. The user still needs a
+     * `tracking:*` scope, and a subscriber can have the module switched off.
+     * @type {boolean}
+     * @memberof UserInfoResponse
+     */
+    vehicleTrackingEnabled?: boolean;
+    /**
      * D96: this platform administrator may sign in as another operator
      * (`POST /v1/auth/impersonate/{userId}`). False for everyone else, and always false on an
      * impersonation token.
@@ -182,6 +190,7 @@ export function UserInfoResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
         'readOnlyFields': json['readOnlyFields'] === undefined ? undefined : json['readOnlyFields'] === null ? null : json['readOnlyFields'],
         'customerScope': json['customerScope'] === undefined ? undefined : json['customerScope'] === null ? null : ((json['customerScope'] as Array<any>).map(OperatorCustomerAssignmentFromJSON)),
         'remoteArmEnabled': json['remoteArmEnabled'] == null ? undefined : json['remoteArmEnabled'],
+        'vehicleTrackingEnabled': json['vehicleTrackingEnabled'] == null ? undefined : json['vehicleTrackingEnabled'],
         'canImpersonate': json['canImpersonate'] == null ? undefined : json['canImpersonate'],
         'impersonatedBy': json['impersonatedBy'] == null ? undefined : ImpersonatorInfoFromJSON(json['impersonatedBy']),
     };
@@ -213,6 +222,7 @@ export function UserInfoResponseToJSONTyped(value?: UserInfoResponse | null, ign
         'readOnlyFields': value['readOnlyFields'],
         'customerScope': value['customerScope'] == null ? undefined : ((value['customerScope'] as Array<any>).map(OperatorCustomerAssignmentToJSON)),
         'remoteArmEnabled': value['remoteArmEnabled'],
+        'vehicleTrackingEnabled': value['vehicleTrackingEnabled'],
         'canImpersonate': value['canImpersonate'],
         'impersonatedBy': ImpersonatorInfoToJSON(value['impersonatedBy']),
     };
