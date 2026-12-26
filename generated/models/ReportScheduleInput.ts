@@ -115,19 +115,22 @@ export interface ReportScheduleInput {
      */
     includeTestSignals?: boolean;
     /**
-     * E-mail addresses; each gets its own message.
+     * E-mail addresses; each gets its own message. Ignored with `subscriberEmails`.
      * @type {Array<string>}
      * @memberof ReportScheduleInput
      */
     recipients?: Array<string> | null;
     /**
-     * `single`: one workbook. `perSubscriber` is reserved and refused for now.
+     * `single`: one workbook. `perSubscriber`: a workbook for each subscriber with signals in the period;
+     *             entered addresses get them in one ZIP file.
      * @type {string}
      * @memberof ReportScheduleInput
      */
     layout?: string | null;
     /**
-     * `addresses`: Armikom.Api.Contracts.Reports.ReportScheduleInput.Recipients. `subscriberEmails` is reserved and refused for now.
+     * `addresses`: Armikom.Api.Contracts.Reports.ReportScheduleInput.Recipients. `subscriberEmails`: every subscriber gets only their own
+     *             workbook, at the addresses of their customer card; needs `perSubscriber`. A subscriber without signals gets
+     *             no message, one without an address is listed as skipped.
      * @type {string}
      * @memberof ReportScheduleInput
      */

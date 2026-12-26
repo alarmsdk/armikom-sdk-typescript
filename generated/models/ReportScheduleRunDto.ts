@@ -40,14 +40,15 @@ export interface ReportScheduleRunDto {
      */
     trigger?: string | null;
     /**
-     * `preparing`, `sending`, `sent`, `partial` or `failed`.
+     * `preparing`, `sending`, `sent`, `partial`, `failed`, or `nothingToSend`: no
+     *             subscriber had both signals and an address.
      * @type {string}
      * @memberof ReportScheduleRunDto
      */
     status?: string | null;
     /**
      * Why the report could not be prepared: `tooManyRows`, `noSubscribers`, `ownerInactive`,
-     * `ownerNotAllowed`, `senderNotConfigured`, `attachmentTooLarge` or `internal`.
+     * `ownerNotAllowed`, `senderNotConfigured`, `attachmentTooLarge`, `tooManyMails` or `internal`.
      * @type {string}
      * @memberof ReportScheduleRunDto
      */
@@ -90,6 +91,30 @@ export interface ReportScheduleRunDto {
     createdAt?: Date;
     /**
      * 
+     * @type {number}
+     * @memberof ReportScheduleRunDto
+     */
+    sentCount?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ReportScheduleRunDto
+     */
+    failedCount?: number;
+    /**
+     * Subscribers with signals but without an e-mail address.
+     * @type {number}
+     * @memberof ReportScheduleRunDto
+     */
+    skippedCount?: number;
+    /**
+     * All of them, Armikom.Api.Contracts.Reports.ReportScheduleRunDto.Deliveries may hold fewer.
+     * @type {number}
+     * @memberof ReportScheduleRunDto
+     */
+    deliveryCount?: number;
+    /**
+     * Failed and skipped ones first; at most 200.
      * @type {Array<ReportScheduleDeliveryDto>}
      * @memberof ReportScheduleRunDto
      */
@@ -123,6 +148,10 @@ export function ReportScheduleRunDtoFromJSONTyped(json: any, ignoreDiscriminator
         'rowCount': json['rowCount'] === undefined ? undefined : json['rowCount'] === null ? null : json['rowCount'],
         'requestedBy': json['requestedBy'] === undefined ? undefined : json['requestedBy'] === null ? null : json['requestedBy'],
         'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
+        'sentCount': json['sentCount'] == null ? undefined : json['sentCount'],
+        'failedCount': json['failedCount'] == null ? undefined : json['failedCount'],
+        'skippedCount': json['skippedCount'] == null ? undefined : json['skippedCount'],
+        'deliveryCount': json['deliveryCount'] == null ? undefined : json['deliveryCount'],
         'deliveries': json['deliveries'] === undefined ? undefined : json['deliveries'] === null ? null : ((json['deliveries'] as Array<any>).map(ReportScheduleDeliveryDtoFromJSON)),
     };
 }
@@ -148,6 +177,10 @@ export function ReportScheduleRunDtoToJSONTyped(value?: ReportScheduleRunDto | n
         'rowCount': value['rowCount'],
         'requestedBy': value['requestedBy'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),
+        'sentCount': value['sentCount'],
+        'failedCount': value['failedCount'],
+        'skippedCount': value['skippedCount'],
+        'deliveryCount': value['deliveryCount'],
         'deliveries': value['deliveries'] == null ? undefined : ((value['deliveries'] as Array<any>).map(ReportScheduleDeliveryDtoToJSON)),
     };
 }

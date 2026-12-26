@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `recipient` | string
+`subscriber` | string
 `status` | string
 `attempts` | number
 `sentAt` | Date
@@ -21,6 +22,7 @@ import type { ReportScheduleDeliveryDto } from ''
 // TODO: Update the object below with actual values
 const example = {
   "recipient": null,
+  "subscriber": null,
   "status": null,
   "attempts": null,
   "sentAt": null,

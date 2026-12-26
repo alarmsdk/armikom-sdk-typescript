@@ -77297,6 +77297,7 @@
           "Scheduled Reports"
         ],
         "summary": "Switch a scheduled report on or off",
+        "description": "Once switched on, the report contains what the caller may see.",
         "operationId": "SetReportScheduleActive",
         "parameters": [
           {
@@ -168026,11 +168027,17 @@
         "properties": {
           "recipient": {
             "type": "string",
+            "description": "Empty when skipped.",
+            "nullable": true
+          },
+          "subscriber": {
+            "type": "string",
+            "description": "Whose report it is, when every subscriber gets their own.",
             "nullable": true
           },
           "status": {
             "type": "string",
-            "description": "`waiting`, `sent` or `failed`.",
+            "description": "`waiting`, `sent`, `failed` or `skipped` (no e-mail address).",
             "nullable": true
           },
           "attempts": {
@@ -168184,17 +168191,17 @@
             "items": {
               "type": "string"
             },
-            "description": "E-mail addresses; each gets its own message.",
+            "description": "E-mail addresses; each gets its own message. Ignored with `subscriberEmails`.",
             "nullable": true
           },
           "layout": {
             "type": "string",
-            "description": "`single`: one workbook. `perSubscriber` is reserved and refused for now.",
+            "description": "`single`: one workbook. `perSubscriber`: a workbook for each subscriber with signals in the period;\n            entered addresses get them in one ZIP file.",
             "nullable": true
           },
           "recipientMode": {
             "type": "string",
-            "description": "`addresses`: Armikom.Api.Contracts.Reports.ReportScheduleInput.Recipients. `subscriberEmails` is reserved and refused for now.",
+            "description": "`addresses`: Armikom.Api.Contracts.Reports.ReportScheduleInput.Recipients. `subscriberEmails`: every subscriber gets only their own\n            workbook, at the addresses of their customer card; needs `perSubscriber`. A subscriber without signals gets\n            no message, one without an address is listed as skipped.",
             "nullable": true
           },
           "language": {
@@ -168277,6 +168284,12 @@
             "type": "boolean",
             "description": "False when there are too many subscribers for a sheet each."
           },
+          "subscribersWithoutEmail": {
+            "type": "integer",
+            "description": "With `subscriberEmails`: how many of the subscribers have no e-mail address.",
+            "format": "int32",
+            "nullable": true
+          },
           "rows": {
             "type": "array",
             "items": {
@@ -168348,12 +168361,12 @@
           },
           "status": {
             "type": "string",
-            "description": "`preparing`, `sending`, `sent`, `partial` or `failed`.",
+            "description": "`preparing`, `sending`, `sent`, `partial`, `failed`, or `nothingToSend`: no\n            subscriber had both signals and an address.",
             "nullable": true
           },
           "failureCode": {
             "type": "string",
-            "description": "Why the report could not be prepared: `tooManyRows`, `noSubscribers`, `ownerInactive`,\n`ownerNotAllowed`, `senderNotConfigured`, `attachmentTooLarge` or `internal`.",
+            "description": "Why the report could not be prepared: `tooManyRows`, `noSubscribers`, `ownerInactive`,\n`ownerNotAllowed`, `senderNotConfigured`, `attachmentTooLarge`, `tooManyMails` or `internal`.",
             "nullable": true
           },
           "periodStart": {
@@ -168384,11 +168397,30 @@
             "type": "string",
             "format": "date-time"
           },
+          "sentCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "failedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skippedCount": {
+            "type": "integer",
+            "description": "Subscribers with signals but without an e-mail address.",
+            "format": "int32"
+          },
+          "deliveryCount": {
+            "type": "integer",
+            "description": "All of them, Armikom.Api.Contracts.Reports.ReportScheduleRunDto.Deliveries may hold fewer.",
+            "format": "int32"
+          },
           "deliveries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ReportScheduleDeliveryDto"
             },
+            "description": "Failed and skipped ones first; at most 200.",
             "nullable": true
           }
         },

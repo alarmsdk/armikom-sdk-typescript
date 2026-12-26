@@ -630,6 +630,8 @@ example().catch(console.error);
 
 Switch a scheduled report on or off
 
+Once switched on, the report contains what the caller may see.
+
 ### Example
 
 ```ts

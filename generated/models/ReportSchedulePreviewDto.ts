@@ -70,6 +70,12 @@ export interface ReportSchedulePreviewDto {
      */
     sheetPerSubscriber?: boolean;
     /**
+     * With `subscriberEmails`: how many of the subscribers have no e-mail address.
+     * @type {number}
+     * @memberof ReportSchedulePreviewDto
+     */
+    subscribersWithoutEmail?: number | null;
+    /**
      * The first rows, oldest first.
      * @type {Array<ReportScheduleRowDto>}
      * @memberof ReportSchedulePreviewDto
@@ -101,6 +107,7 @@ export function ReportSchedulePreviewDtoFromJSONTyped(json: any, ignoreDiscrimin
         'rowCount': json['rowCount'] == null ? undefined : json['rowCount'],
         'maxRows': json['maxRows'] == null ? undefined : json['maxRows'],
         'sheetPerSubscriber': json['sheetPerSubscriber'] == null ? undefined : json['sheetPerSubscriber'],
+        'subscribersWithoutEmail': json['subscribersWithoutEmail'] === undefined ? undefined : json['subscribersWithoutEmail'] === null ? null : json['subscribersWithoutEmail'],
         'rows': json['rows'] === undefined ? undefined : json['rows'] === null ? null : ((json['rows'] as Array<any>).map(ReportScheduleRowDtoFromJSON)),
     };
 }
@@ -123,6 +130,7 @@ export function ReportSchedulePreviewDtoToJSONTyped(value?: ReportSchedulePrevie
         'rowCount': value['rowCount'],
         'maxRows': value['maxRows'],
         'sheetPerSubscriber': value['sheetPerSubscriber'],
+        'subscribersWithoutEmail': value['subscribersWithoutEmail'],
         'rows': value['rows'] == null ? undefined : ((value['rows'] as Array<any>).map(ReportScheduleRowDtoToJSON)),
     };
 }

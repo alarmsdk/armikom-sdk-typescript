@@ -615,6 +615,7 @@ export class ScheduledReportsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Once switched on, the report contains what the caller may see.
      * Switch a scheduled report on or off
      */
     async setReportScheduleActiveRaw(requestParameters: ScheduledReportsApiSetReportScheduleActiveOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportScheduleDto>> {
@@ -625,6 +626,7 @@ export class ScheduledReportsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Once switched on, the report contains what the caller may see.
      * Switch a scheduled report on or off
      */
     async setReportScheduleActive(requestParameters: ScheduledReportsApiSetReportScheduleActiveOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportScheduleDto> {

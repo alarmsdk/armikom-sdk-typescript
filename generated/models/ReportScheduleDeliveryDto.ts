@@ -20,13 +20,19 @@ import { mapValues } from '../runtime';
  */
 export interface ReportScheduleDeliveryDto {
     /**
-     * 
+     * Empty when skipped.
      * @type {string}
      * @memberof ReportScheduleDeliveryDto
      */
     recipient?: string | null;
     /**
-     * `waiting`, `sent` or `failed`.
+     * Whose report it is, when every subscriber gets their own.
+     * @type {string}
+     * @memberof ReportScheduleDeliveryDto
+     */
+    subscriber?: string | null;
+    /**
+     * `waiting`, `sent`, `failed` or `skipped` (no e-mail address).
      * @type {string}
      * @memberof ReportScheduleDeliveryDto
      */
@@ -75,6 +81,7 @@ export function ReportScheduleDeliveryDtoFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'recipient': json['recipient'] === undefined ? undefined : json['recipient'] === null ? null : json['recipient'],
+        'subscriber': json['subscriber'] === undefined ? undefined : json['subscriber'] === null ? null : json['subscriber'],
         'status': json['status'] === undefined ? undefined : json['status'] === null ? null : json['status'],
         'attempts': json['attempts'] == null ? undefined : json['attempts'],
         'sentAt': json['sentAt'] === undefined ? undefined : json['sentAt'] === null ? null : (new Date(json['sentAt'])),
@@ -95,6 +102,7 @@ export function ReportScheduleDeliveryDtoToJSONTyped(value?: ReportScheduleDeliv
     return {
         
         'recipient': value['recipient'],
+        'subscriber': value['subscriber'],
         'status': value['status'],
         'attempts': value['attempts'],
         'sentAt': value['sentAt'] == null ? value['sentAt'] : value['sentAt'].toISOString(),

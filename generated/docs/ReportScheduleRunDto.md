@@ -16,6 +16,10 @@ Name | Type
 `rowCount` | number
 `requestedBy` | string
 `createdAt` | Date
+`sentCount` | number
+`failedCount` | number
+`skippedCount` | number
+`deliveryCount` | number
 `deliveries` | [Array&lt;ReportScheduleDeliveryDto&gt;](ReportScheduleDeliveryDto.md)
 
 ## Example
@@ -35,6 +39,10 @@ const example = {
   "rowCount": null,
   "requestedBy": null,
   "createdAt": null,
+  "sentCount": null,
+  "failedCount": null,
+  "skippedCount": null,
+  "deliveryCount": null,
   "deliveries": null,
 } satisfies ReportScheduleRunDto
 

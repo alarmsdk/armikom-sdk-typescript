@@ -13,6 +13,7 @@ Name | Type
 `rowCount` | number
 `maxRows` | number
 `sheetPerSubscriber` | boolean
+`subscribersWithoutEmail` | number
 `rows` | [Array&lt;ReportScheduleRowDto&gt;](ReportScheduleRowDto.md)
 
 ## Example
@@ -29,6 +30,7 @@ const example = {
   "rowCount": null,
   "maxRows": null,
   "sheetPerSubscriber": null,
+  "subscribersWithoutEmail": null,
   "rows": null,
 } satisfies ReportSchedulePreviewDto
 
