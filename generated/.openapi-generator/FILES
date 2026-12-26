@@ -19,6 +19,7 @@ apis/InvoicesApi.ts
 apis/LocalisationApi.ts
 apis/MobileUsersApi.ts
 apis/NoteExplanationsApi.ts
+apis/OperatorActivityApi.ts
 apis/OperatorReportsApi.ts
 apis/OperatorScorecardApi.ts
 apis/PassiveSignalsApi.ts
@@ -359,6 +360,10 @@ docs/NoteExplanationDetail.md
 docs/NoteExplanationDto.md
 docs/NoteExplanationsApi.md
 docs/NoteTypeDetail.md
+docs/OperatorActivityApi.md
+docs/OperatorActivityEventItem.md
+docs/OperatorActivityEventListResponse.md
+docs/OperatorActivityPerson.md
 docs/OperatorCallSummaryItem.md
 docs/OperatorCallSummaryResponse.md
 docs/OperatorComparisonItem.md
@@ -370,6 +375,8 @@ docs/OperatorReportsApi.md
 docs/OperatorScorecardApi.md
 docs/OperatorScreenTimeItem.md
 docs/OperatorScreenTimeSummaryResponse.md
+docs/OperatorSessionItem.md
+docs/OperatorSessionListResponse.md
 docs/OperatorSignalSummaryItem.md
 docs/OperatorSignalSummaryResponse.md
 docs/OperatorUserDetailResponse.md
@@ -1140,6 +1147,9 @@ models/NextSideNoResponse.ts
 models/NoteExplanationDetail.ts
 models/NoteExplanationDto.ts
 models/NoteTypeDetail.ts
+models/OperatorActivityEventItem.ts
+models/OperatorActivityEventListResponse.ts
+models/OperatorActivityPerson.ts
 models/OperatorCallSummaryItem.ts
 models/OperatorCallSummaryResponse.ts
 models/OperatorComparisonItem.ts
@@ -1149,6 +1159,8 @@ models/OperatorDataEntryItem.ts
 models/OperatorDataEntrySummaryResponse.ts
 models/OperatorScreenTimeItem.ts
 models/OperatorScreenTimeSummaryResponse.ts
+models/OperatorSessionItem.ts
+models/OperatorSessionListResponse.ts
 models/OperatorSignalSummaryItem.ts
 models/OperatorSignalSummaryResponse.ts
 models/OperatorUserDetailResponse.ts

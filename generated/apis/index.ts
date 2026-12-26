@@ -20,6 +20,7 @@ export * from './InvoicesApi';
 export * from './LocalisationApi';
 export * from './MobileUsersApi';
 export * from './NoteExplanationsApi';
+export * from './OperatorActivityApi';
 export * from './OperatorReportsApi';
 export * from './OperatorScorecardApi';
 export * from './PassiveSignalsApi';
