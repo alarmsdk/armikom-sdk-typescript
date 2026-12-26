@@ -30,6 +30,7 @@ export * from './ReportAssistantApi';
 export * from './ReportsApi';
 export * from './SMSApi';
 export * from './SMSLogApi';
+export * from './ScheduledReportsApi';
 export * from './SearchApi';
 export * from './ServiceDetailsApi';
 export * from './ServicePhotosApi';

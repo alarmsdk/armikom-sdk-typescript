@@ -100,8 +100,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 589 -> 661: vehicle tracking, /v1/tracking/* (D115, 416 paths). Branch feat/vehicle-tracking, not frozen yet.
   // 661 -> 674: WhatsApp connection and conversations (D119, 427 paths, api-v1.112).
   // 674 -> 677: operator activity — sessions, events, export (D120, 430 paths, api-v1.113).
-  // 677 -> 679: bulk working-hours tolerances — PreviewSideToleranceBatch, ApplySideToleranceBatch (AR-95, 432 paths, api-v1.116).
-  assert.equal(ids.size, 679, 'operation count moved off the pinned contract');
+  // 677 -> 687: scheduled reports — List/Get/Create/Update/Delete/SetActive/Preview/SendNow/ListRuns/GetOptions (D122, 437 paths, api-v1.114).
+  assert.equal(ids.size, 687, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }
