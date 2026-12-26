@@ -62,6 +62,13 @@ export interface SearchResultItem {
      * @memberof SearchResultItem
      */
     stateChangedAt?: Date | null;
+    /**
+     * Name of the dealer the subscriber belongs to, for results that open a subscriber. Null when the
+     * subscriber has no dealer, the row is a customer, or the subscriber's dealer is hidden from the caller.
+     * @type {string}
+     * @memberof SearchResultItem
+     */
+    dealerName?: string | null;
 }
 
 /**
@@ -88,6 +95,7 @@ export function SearchResultItemFromJSONTyped(json: any, ignoreDiscriminator: bo
         'matchedField': json['matchedField'] === undefined ? undefined : json['matchedField'] === null ? null : json['matchedField'],
         'isOpen': json['isOpen'] === undefined ? undefined : json['isOpen'] === null ? null : json['isOpen'],
         'stateChangedAt': json['stateChangedAt'] === undefined ? undefined : json['stateChangedAt'] === null ? null : (new Date(json['stateChangedAt'])),
+        'dealerName': json['dealerName'] === undefined ? undefined : json['dealerName'] === null ? null : json['dealerName'],
     };
 }
 
@@ -109,6 +117,7 @@ export function SearchResultItemToJSONTyped(value?: SearchResultItem | null, ign
         'matchedField': value['matchedField'],
         'isOpen': value['isOpen'],
         'stateChangedAt': value['stateChangedAt'] == null ? value['stateChangedAt'] : value['stateChangedAt'].toISOString(),
+        'dealerName': value['dealerName'],
     };
 }
 

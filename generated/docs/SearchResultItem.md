@@ -13,6 +13,7 @@ Name | Type
 `matchedField` | string
 `isOpen` | boolean
 `stateChangedAt` | Date
+`dealerName` | string
 
 ## Example
 
@@ -28,6 +29,7 @@ const example = {
   "matchedField": null,
   "isOpen": null,
   "stateChangedAt": null,
+  "dealerName": null,
 } satisfies SearchResultItem
 
 console.log(example)
