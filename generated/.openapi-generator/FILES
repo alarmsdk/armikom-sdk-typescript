@@ -324,6 +324,7 @@ docs/MessageTemplatePlaceholder.md
 docs/MessageTemplatePreview.md
 docs/MobileAgreementConsentItem.md
 docs/MobileAgreementDetail.md
+docs/MobileAgreementVersionItem.md
 docs/MobileMessageItem.md
 docs/MobileMessageItemPagedResult.md
 docs/MobileOperatorDetail.md
@@ -1113,6 +1114,7 @@ models/MessageTemplatePlaceholder.ts
 models/MessageTemplatePreview.ts
 models/MobileAgreementConsentItem.ts
 models/MobileAgreementDetail.ts
+models/MobileAgreementVersionItem.ts
 models/MobileMessageItem.ts
 models/MobileMessageItemPagedResult.ts
 models/MobileOperatorDetail.ts

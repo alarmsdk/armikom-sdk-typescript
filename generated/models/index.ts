@@ -238,6 +238,7 @@ export * from './MessageTemplatePlaceholder';
 export * from './MessageTemplatePreview';
 export * from './MobileAgreementConsentItem';
 export * from './MobileAgreementDetail';
+export * from './MobileAgreementVersionItem';
 export * from './MobileMessageItem';
 export * from './MobileMessageItemPagedResult';
 export * from './MobileOperatorDetail';

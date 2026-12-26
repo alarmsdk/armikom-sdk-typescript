@@ -64,6 +64,7 @@ All URIs are relative to *http://localhost*
 | [**listMessageTemplateDefinitions**](AdministrationApi.md#listmessagetemplatedefinitions) | **GET** /v1/admin/message-templates/definitions | List the notifications that have a template, with placeholders and default text |
 | [**listMessageTemplates**](AdministrationApi.md#listmessagetemplates) | **GET** /v1/admin/message-templates | List stored message templates |
 | [**listMobileAgreementConsents**](AdministrationApi.md#listmobileagreementconsents) | **GET** /v1/admin/mobile-agreements/{id}/consents | List users\&#39; answers to a mobile agreement |
+| [**listMobileAgreementVersions**](AdministrationApi.md#listmobileagreementversions) | **GET** /v1/admin/mobile-agreements/{id}/versions | List the texts of a mobile agreement\&#39;s versions |
 | [**listMobileAgreements**](AdministrationApi.md#listmobileagreements) | **GET** /v1/admin/mobile-agreements | List the agreements customer-app users are asked to accept |
 | [**listMyAlarmSisSignalTypes**](AdministrationApi.md#listmyalarmsissignaltypes) | **GET** /v1/admin/myalarmsis/signal-types | Signal type codes known to MyAlarmSis and/or Armikom |
 | [**listPanelCommands**](AdministrationApi.md#listpanelcommands) | **GET** /v1/admin/panel-commands | List queued panel commands |
@@ -4696,6 +4697,83 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## listMobileAgreementVersions
+
+> Array&lt;MobileAgreementVersionItem&gt; listMobileAgreementVersions(id, xCorrelationId)
+
+List the texts of a mobile agreement\&#39;s versions
+
+Newest first. acceptedCount/declinedCount count answers to that version.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AdministrationApi,
+} from '';
+import type { ListMobileAgreementVersionsRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AdministrationApi(config);
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+  } satisfies ListMobileAgreementVersionsRequest;
+
+  try {
+    const data = await api.listMobileAgreementVersions(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;MobileAgreementVersionItem&gt;**](MobileAgreementVersionItem.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listMobileAgreements
 
 > Array&lt;MobileAgreementDetail&gt; listMobileAgreements(xCorrelationId)
@@ -6332,7 +6410,7 @@ example().catch(console.error);
 
 Update a mobile agreement
 
-Omitted fields keep their value. requireReacceptance&#x3D;true bumps the version so every user is asked again.
+Omitted fields keep their value. A change of title, content or url creates a new version and keeps the old text; requireReacceptance&#x3D;true creates one without a text change. Every user is asked again for a new version.
 
 ### Example
 

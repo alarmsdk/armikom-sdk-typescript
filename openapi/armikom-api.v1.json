@@ -9031,7 +9031,7 @@
           "Administration"
         ],
         "summary": "Update a mobile agreement",
-        "description": "Omitted fields keep their value. requireReacceptance=true bumps the version so every user is asked again.",
+        "description": "Omitted fields keep their value. A change of title, content or url creates a new version and keeps the old text; requireReacceptance=true creates one without a text change. Every user is asked again for a new version.",
         "operationId": "UpdateMobileAgreement",
         "parameters": [
           {
@@ -9529,6 +9529,162 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/MobileAgreementConsentItem"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but missing the required scope",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/mobile-agreements/{id}/versions": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "List the texts of a mobile agreement's versions",
+        "description": "Newest first. acceptedCount/declinedCount count answers to that version.",
+        "operationId": "ListMobileAgreementVersions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MobileAgreementVersionItem"
                   }
                 }
               }
@@ -161667,7 +161823,7 @@
           },
           "version": {
             "type": "integer",
-            "description": "Current version; answers to older versions no longer count.",
+            "description": "Current version. It moves on whenever title, content or url changes (or a re-acceptance is\nrequired); answers to older versions no longer count, and the old texts are kept.",
             "format": "int32"
           },
           "createdDate": {
@@ -161692,6 +161848,56 @@
         },
         "additionalProperties": false,
         "description": "An agreement a monitoring centre asks its customer-app users to accept after login.\nMandatory agreements block the app until accepted; optional ones can be declined or\npostponed to the next login. Answers are recorded per Armikom.Api.Contracts.Admin.MobileAgreementDetail.Version."
+      },
+      "MobileAgreementVersionItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the version record; the agreement's own id for a current version that has no\nstored record yet.",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "isMandatory": {
+            "type": "boolean",
+            "description": "Whether the agreement was mandatory when this version was published."
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this version was published (UTC).",
+            "format": "date-time"
+          },
+          "isCurrent": {
+            "type": "boolean"
+          },
+          "acceptedCount": {
+            "type": "integer",
+            "description": "Users who accepted this version.",
+            "format": "int32"
+          },
+          "declinedCount": {
+            "type": "integer",
+            "description": "Users who declined this version.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The text of one version of an agreement."
       },
       "MobileMessageItem": {
         "type": "object",
@@ -178227,7 +178433,7 @@
           },
           "requireReacceptance": {
             "type": "boolean",
-            "description": "true bumps the version: every user is asked again at their next login (mandatory:\nalso when the app resumes). Leave it off for typo fixes.",
+            "description": "A change of title, content or url always creates a new version (the old text is kept), so\nevery user is asked again at their next login (mandatory: also when the app resumes).\ntrue does the same without a text change, e.g. when an optional agreement becomes mandatory.",
             "nullable": true
           }
         },

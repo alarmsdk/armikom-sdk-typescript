@@ -96,11 +96,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 582 -> 583: test SMS through a centre's saved SMS settings — SendMonitoringCenterTestSms (D108, 358 paths, api-v1.100).
   // 583 -> 584: test e-mail through a centre's saved mail settings — SendMonitoringCenterTestMail (D109, 359 paths, api-v1.105).
   // 584 -> 586: bulk subscription end date — PreviewSideEndDateBatch, ApplySideEndDateBatch (AR-98, api-v1.108).
-  // 586 -> 589: grid batch save for subscriber contacts/users/zones — BatchSaveSideContacts, BatchSaveSideUsers, BatchSaveSideZones (AR-97, 364 paths, api-v1.110).
-  // 589 -> 661: vehicle tracking, /v1/tracking/* (D115, 416 paths). Branch feat/vehicle-tracking, not frozen yet.
-  // 661 -> 674: WhatsApp connection and conversations (D119, 427 paths, api-v1.112).
-  // 674 -> 677: operator activity — sessions, events, export (D120, 430 paths, api-v1.113).
-  assert.equal(ids.size, 677, 'operation count moved off the pinned contract');
+  // 586 -> 587: mobile agreement version history — ListMobileAgreementVersions (AR-80, api-v1.111).
+  assert.equal(ids.size, 587, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }
