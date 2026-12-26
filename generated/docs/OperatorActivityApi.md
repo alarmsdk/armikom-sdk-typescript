@@ -16,7 +16,7 @@ All URIs are relative to *http://localhost*
 
 Sessions, and one operator\&#39;s activity, as an Excel file
 
-One sheet of sessions; with operatorId a second sheet with that operator\&#39;s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read or system:admin.
+One sheet of sessions; with operatorId a second sheet with that operator\&#39;s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read; system:admin alone is not enough.
 
 ### Example
 
@@ -105,7 +105,7 @@ example().catch(console.error);
 
 What one operator did, in order
 
-Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
 
 ### Example
 
@@ -200,7 +200,7 @@ example().catch(console.error);
 
 Operators\&#39; working sessions: sign-in, sign-out and what was done
 
-Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
 
 ### Example
 

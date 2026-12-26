@@ -29,6 +29,7 @@ apis/ReportAssistantApi.ts
 apis/ReportsApi.ts
 apis/SMSApi.ts
 apis/SMSLogApi.ts
+apis/ScheduledReportsApi.ts
 apis/SearchApi.ts
 apis/ServiceDetailsApi.ts
 apis/ServicePhotosApi.ts
@@ -443,6 +444,16 @@ docs/ReportParameterOptionDto.md
 docs/ReportPreviewCardDto.md
 docs/ReportProposalCardDto.md
 docs/ReportRunResponse.md
+docs/ReportScheduleCategoryDto.md
+docs/ReportScheduleDeliveryDto.md
+docs/ReportScheduleDto.md
+docs/ReportScheduleInput.md
+docs/ReportScheduleOptionsDto.md
+docs/ReportSchedulePreviewDto.md
+docs/ReportScheduleRowDto.md
+docs/ReportScheduleRunDto.md
+docs/ReportScheduleSenderDto.md
+docs/ReportScheduleSideDto.md
 docs/ReportSheetDto.md
 docs/ReportSheetResultDto.md
 docs/ReportsApi.md
@@ -475,6 +486,7 @@ docs/SaveSideNoPoolRequest.md
 docs/SaveUiLayoutRequest.md
 docs/SaveWhatsAppAccountRequest.md
 docs/SaveWhatsAppGuideRequest.md
+docs/ScheduledReportsApi.md
 docs/ScorecardProfileResponse.md
 docs/ScorecardSettingsDto.md
 docs/ScorecardShiftDto.md
@@ -503,6 +515,7 @@ docs/SetActiveTemplateRequest.md
 docs/SetHolidayTypeSideTypesRequest.md
 docs/SetLocationRequest.md
 docs/SetLocationResponse.md
+docs/SetReportScheduleActiveRequest.md
 docs/SetRoleFieldPolicyRequest.md
 docs/SetRoleScopesRequest.md
 docs/SetSideLabelsRequest.md
@@ -554,6 +567,7 @@ docs/SidePanelCommandType.md
 docs/SideReasonItem.md
 docs/SideReasonItemPagedResult.md
 docs/SideRef.md
+docs/SideSearchParams.md
 docs/SideServiceListEnvelope.md
 docs/SideServiceResponse.md
 docs/SideServiceTransitionResponse.md
@@ -1223,6 +1237,16 @@ models/ReportParameterOptionDto.ts
 models/ReportPreviewCardDto.ts
 models/ReportProposalCardDto.ts
 models/ReportRunResponse.ts
+models/ReportScheduleCategoryDto.ts
+models/ReportScheduleDeliveryDto.ts
+models/ReportScheduleDto.ts
+models/ReportScheduleInput.ts
+models/ReportScheduleOptionsDto.ts
+models/ReportSchedulePreviewDto.ts
+models/ReportScheduleRowDto.ts
+models/ReportScheduleRunDto.ts
+models/ReportScheduleSenderDto.ts
+models/ReportScheduleSideDto.ts
 models/ReportSheetDto.ts
 models/ReportSheetResultDto.ts
 models/ReserveDealerSideNosRequest.ts
@@ -1276,6 +1300,7 @@ models/SetActiveTemplateRequest.ts
 models/SetHolidayTypeSideTypesRequest.ts
 models/SetLocationRequest.ts
 models/SetLocationResponse.ts
+models/SetReportScheduleActiveRequest.ts
 models/SetRoleFieldPolicyRequest.ts
 models/SetRoleScopesRequest.ts
 models/SetSideLabelsRequest.ts
@@ -1327,6 +1352,7 @@ models/SidePanelCommandType.ts
 models/SideReasonItem.ts
 models/SideReasonItemPagedResult.ts
 models/SideRef.ts
+models/SideSearchParams.ts
 models/SideServiceListEnvelope.ts
 models/SideServiceResponse.ts
 models/SideServiceTransitionResponse.ts
