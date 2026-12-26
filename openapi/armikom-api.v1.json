@@ -167052,6 +167052,11 @@
             "description": "When the subscriber was disarmed (LastOpened) or armed (LastClosed); null whenever Armikom.Api.Contracts.Search.SearchResultItem.IsOpen is null.",
             "format": "date-time",
             "nullable": true
+          },
+          "dealerName": {
+            "type": "string",
+            "description": "Name of the dealer the subscriber belongs to, for results that open a subscriber. Null when the\nsubscriber has no dealer, the row is a customer, or the subscriber's dealer is hidden from the caller.",
+            "nullable": true
           }
         },
         "additionalProperties": false
