@@ -35740,7 +35740,7 @@
           "Operator Activity"
         ],
         "summary": "Operators' working sessions: sign-in, sign-out and what was done",
-        "description": "Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.",
+        "description": "Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.",
         "operationId": "ListOperatorSessions",
         "parameters": [
           {
@@ -36001,7 +36001,7 @@
           "Operator Activity"
         ],
         "summary": "What one operator did, in order",
-        "description": "Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.",
+        "description": "Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.",
         "operationId": "ListOperatorActivityEvents",
         "parameters": [
           {
@@ -36270,7 +36270,7 @@
           "Operator Activity"
         ],
         "summary": "Sessions, and one operator's activity, as an Excel file",
-        "description": "One sheet of sessions; with operatorId a second sheet with that operator's activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read or system:admin.",
+        "description": "One sheet of sessions; with operatorId a second sheet with that operator's activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read; system:admin alone is not enough.",
         "operationId": "ExportOperatorActivity",
         "parameters": [
           {
@@ -107159,6 +107159,632 @@
         ]
       }
     },
+    "/v1/sides/tolerance-batch/preview": {
+      "post": {
+        "tags": [
+          "Subscribers"
+        ],
+        "summary": "Preview a bulk change of working-hours tolerances",
+        "description": "Computes which timetable days would change, without saving. Each of `openingLate`, `closingLate` and `openingEarly` is left alone when absent; `set` writes `minutes`, `off` (late opening / late closing only) clears the tolerance so the late signal is no longer produced. `set` only fills empty (or 0) tolerances unless `overwriteExisting` is true. Days without a timetable row or opening time and days marked closed are skipped and counted in `skipped`. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.",
+        "operationId": "PreviewSideToleranceBatch",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SideToleranceBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SideToleranceBatchResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sides/tolerance-batch": {
+      "post": {
+        "tags": [
+          "Subscribers"
+        ],
+        "summary": "Bulk change of working-hours tolerances",
+        "description": "Same computation as the preview, saved in one transaction. Opening and closing times are not changed and no timetable row is created. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Old and new values are logged per subscriber and the batch is recorded in the audit trail as `sides:tolerance-batch`.",
+        "operationId": "ApplySideToleranceBatch",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SideToleranceBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SideToleranceBatchResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/v1/sides/{sideId}/deactivate": {
       "post": {
         "tags": [
@@ -169651,6 +170277,224 @@
         },
         "additionalProperties": false,
         "description": "Result of a contacts / users / zones batch save."
+      },
+      "SideToleranceBatchDayChange": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "description": "1 (Monday) to 7 (Sunday).",
+            "format": "int32"
+          },
+          "tolerance": {
+            "type": "string",
+            "description": "`openingLate`, `closingLate` or `openingEarly`.",
+            "nullable": true
+          },
+          "oldMinutes": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "newMinutes": {
+            "type": "number",
+            "description": "Null when the tolerance is cleared.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideToleranceBatchItem": {
+        "type": "object",
+        "properties": {
+          "sideId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sideNo": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "partNo": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideToleranceBatchDayChange"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideToleranceBatchRequest": {
+        "type": "object",
+        "properties": {
+          "sideIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The subscribers to change: 1 to 1000 ids, duplicates ignored. Exactly one of\nArmikom.Api.Contracts.Sides.SideToleranceBatchRequest.SideIds and Armikom.Api.Contracts.Sides.SideToleranceBatchRequest.Filter must be given.",
+            "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SideBatchFilterRequest"
+          },
+          "expectedCount": {
+            "type": "integer",
+            "description": "The row count the operator confirmed. Required with Armikom.Api.Contracts.Sides.SideToleranceBatchRequest.Filter; when the filter now\nmatches another number, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back.",
+            "format": "int32",
+            "nullable": true
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Days to change: 1 (Monday) to 7 (Sunday), at least one.",
+            "nullable": true
+          },
+          "openingLate": {
+            "$ref": "#/components/schemas/SideToleranceChange"
+          },
+          "closingLate": {
+            "$ref": "#/components/schemas/SideToleranceChange"
+          },
+          "openingEarly": {
+            "$ref": "#/components/schemas/SideToleranceChange"
+          },
+          "overwriteExisting": {
+            "type": "boolean",
+            "description": "False (default): `set` only fills tolerances that are empty or 0. True: it also replaces\nvalues above 0. `off` does not depend on this switch."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Bulk change of the working-hours tolerances (late opening, late closing, early opening) on the\nexisting timetable days of selected subscribers. Opening and closing times are never written."
+      },
+      "SideToleranceBatchResponse": {
+        "type": "object",
+        "properties": {
+          "requestedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "changedCount": {
+            "type": "integer",
+            "description": "Subscribers with at least one changing day.",
+            "format": "int32"
+          },
+          "changedDayCount": {
+            "type": "integer",
+            "description": "Timetable days that change (preview) or changed (apply).",
+            "format": "int32"
+          },
+          "updatedCount": {
+            "type": "integer",
+            "description": "Subscribers that were written. Always 0 for a preview.",
+            "format": "int32"
+          },
+          "unchangedCount": {
+            "type": "integer",
+            "description": "Subscribers processed without any changing day.",
+            "format": "int32"
+          },
+          "skipped": {
+            "$ref": "#/components/schemas/SideToleranceBatchSkips"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideToleranceBatchItem"
+            },
+            "description": "The first 200 changing subscribers by SideNo, PartNo. See Armikom.Api.Contracts.Sides.SideToleranceBatchResponse.ItemsTruncated.",
+            "nullable": true
+          },
+          "itemsTruncated": {
+            "type": "boolean"
+          },
+          "failedCount": {
+            "type": "integer",
+            "description": "Subscribers that could not be processed (unknown, CloudAlarm); covers all of them.",
+            "format": "int32"
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideBatchUpdateFailure"
+            },
+            "description": "The first 200 failures. See Armikom.Api.Contracts.Sides.SideToleranceBatchResponse.FailuresTruncated.",
+            "nullable": true
+          },
+          "failuresTruncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideToleranceBatchSkips": {
+        "type": "object",
+        "properties": {
+          "noTimetableDays": {
+            "type": "integer",
+            "description": "Selected days without a timetable row. No row is created.",
+            "format": "int32"
+          },
+          "closedDays": {
+            "type": "integer",
+            "description": "Days marked closed.",
+            "format": "int32"
+          },
+          "noOpeningTimeDays": {
+            "type": "integer",
+            "description": "Days without an opening time.",
+            "format": "int32"
+          },
+          "noClosingTimeDays": {
+            "type": "integer",
+            "description": "Days whose late closing tolerance was not set because there is no closing time.",
+            "format": "int32"
+          },
+          "existingValueDays": {
+            "type": "integer",
+            "description": "Days where a value above 0 was kept because `overwriteExisting` is off.",
+            "format": "int32"
+          },
+          "sidesWithoutTimetable": {
+            "type": "integer",
+            "description": "Subscribers with no timetable row on any of the selected days.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideToleranceChange": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "`set` writes Armikom.Api.Contracts.Sides.SideToleranceChange.Minutes; `off` clears the tolerance, which stops the tracking.",
+            "nullable": true
+          },
+          "minutes": {
+            "type": "integer",
+            "description": "Required for `set`: 1..1440 for late opening / late closing, 0..1440 for early opening.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "SideUserBatchRequest": {
         "type": "object",

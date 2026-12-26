@@ -565,6 +565,12 @@ docs/SideSmsConfigItem.md
 docs/SideStatusReportRequest.md
 docs/SideStatusResponse.md
 docs/SideSubResourceBatchResponse.md
+docs/SideToleranceBatchDayChange.md
+docs/SideToleranceBatchItem.md
+docs/SideToleranceBatchRequest.md
+docs/SideToleranceBatchResponse.md
+docs/SideToleranceBatchSkips.md
+docs/SideToleranceChange.md
 docs/SideUserBatchRequest.md
 docs/SideUserBatchRow.md
 docs/SideUserItem.md
@@ -1339,6 +1345,12 @@ models/SideSmsConfigItem.ts
 models/SideStatusReportRequest.ts
 models/SideStatusResponse.ts
 models/SideSubResourceBatchResponse.ts
+models/SideToleranceBatchDayChange.ts
+models/SideToleranceBatchItem.ts
+models/SideToleranceBatchRequest.ts
+models/SideToleranceBatchResponse.ts
+models/SideToleranceBatchSkips.ts
+models/SideToleranceChange.ts
 models/SideUserBatchRequest.ts
 models/SideUserBatchRow.ts
 models/SideUserItem.ts
