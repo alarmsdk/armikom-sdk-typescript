@@ -130,7 +130,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * One sheet of sessions; with operatorId a second sheet with that operator\'s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read or system:admin.
+     * One sheet of sessions; with operatorId a second sheet with that operator\'s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read; system:admin alone is not enough.
      * Sessions, and one operator\'s activity, as an Excel file
      */
     async exportOperatorActivityRaw(requestParameters: OperatorActivityApiExportOperatorActivityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -141,7 +141,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * One sheet of sessions; with operatorId a second sheet with that operator\'s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read or system:admin.
+     * One sheet of sessions; with operatorId a second sheet with that operator\'s activity, at most 20,000 rows. timeZone is an IANA id, UTC when absent. Requires scorecard:read; system:admin alone is not enough.
      * Sessions, and one operator\'s activity, as an Excel file
      */
     async exportOperatorActivity(requestParameters: OperatorActivityApiExportOperatorActivityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -229,7 +229,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+     * Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
      * What one operator did, in order
      */
     async listOperatorActivityEventsRaw(requestParameters: OperatorActivityApiListOperatorActivityEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OperatorActivityEventListResponse>> {
@@ -240,7 +240,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+     * Oldest first. category narrows to session, alarm, subscriber, message, screen or other. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
      * What one operator did, in order
      */
     async listOperatorActivityEvents(requestParameters: OperatorActivityApiListOperatorActivityEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperatorActivityEventListResponse> {
@@ -318,7 +318,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+     * Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
      * Operators\' working sessions: sign-in, sign-out and what was done
      */
     async listOperatorSessionsRaw(requestParameters: OperatorActivityApiListOperatorSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OperatorSessionListResponse>> {
@@ -329,7 +329,7 @@ export class OperatorActivityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read or system:admin.
+     * Newest first. Sign-ins less than two hours apart are one session, because unlocking the console is a sign-in too. endKind tells a real sign-out from the last sign of life. from/to are UTC, at most 31 days. Requires scorecard:read; system:admin alone is not enough.
      * Operators\' working sessions: sign-in, sign-out and what was done
      */
     async listOperatorSessions(requestParameters: OperatorActivityApiListOperatorSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperatorSessionListResponse> {

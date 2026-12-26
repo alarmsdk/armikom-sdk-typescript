@@ -169,6 +169,16 @@ import {
     SideStatusResponseToJSON,
 } from '../models/SideStatusResponse';
 import {
+    type SideToleranceBatchRequest,
+    SideToleranceBatchRequestFromJSON,
+    SideToleranceBatchRequestToJSON,
+} from '../models/SideToleranceBatchRequest';
+import {
+    type SideToleranceBatchResponse,
+    SideToleranceBatchResponseFromJSON,
+    SideToleranceBatchResponseToJSON,
+} from '../models/SideToleranceBatchResponse';
+import {
     type SideUserItem,
     SideUserItemFromJSON,
     SideUserItemToJSON,
@@ -208,6 +218,12 @@ export interface SubscribersApiActivateSideOperationRequest {
 
 export interface SubscribersApiApplySideEndDateBatchRequest {
     sideEndDateBatchRequest: SideEndDateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscribersApiApplySideToleranceBatchRequest {
+    sideToleranceBatchRequest: SideToleranceBatchRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -444,6 +460,12 @@ export interface SubscribersApiPreviewSideEndDateBatchRequest {
     idempotencyKey?: string;
 }
 
+export interface SubscribersApiPreviewSideToleranceBatchRequest {
+    sideToleranceBatchRequest: SideToleranceBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscribersApiRestoreSideRequest {
     sideId: string;
     xCorrelationId?: string;
@@ -596,6 +618,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async applySideEndDateBatch(requestParameters: SubscribersApiApplySideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.applySideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applySideToleranceBatch without sending the request
+     */
+    async applySideToleranceBatchRequestOpts(requestParameters: SubscribersApiApplySideToleranceBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideToleranceBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideToleranceBatchRequest',
+                'Required parameter "sideToleranceBatchRequest" was null or undefined when calling applySideToleranceBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/tolerance-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideToleranceBatchRequestToJSON(requestParameters['sideToleranceBatchRequest']),
+        };
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. Opening and closing times are not changed and no timetable row is created. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Old and new values are logged per subscriber and the batch is recorded in the audit trail as `sides:tolerance-batch`.
+     * Bulk change of working-hours tolerances
+     */
+    async applySideToleranceBatchRaw(requestParameters: SubscribersApiApplySideToleranceBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideToleranceBatchResponse>> {
+        const requestOptions = await this.applySideToleranceBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideToleranceBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. Opening and closing times are not changed and no timetable row is created. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Old and new values are logged per subscriber and the batch is recorded in the audit trail as `sides:tolerance-batch`.
+     * Bulk change of working-hours tolerances
+     */
+    async applySideToleranceBatch(requestParameters: SubscribersApiApplySideToleranceBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideToleranceBatchResponse> {
+        const response = await this.applySideToleranceBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2659,6 +2746,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async previewSideEndDateBatch(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.previewSideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideToleranceBatch without sending the request
+     */
+    async previewSideToleranceBatchRequestOpts(requestParameters: SubscribersApiPreviewSideToleranceBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideToleranceBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideToleranceBatchRequest',
+                'Required parameter "sideToleranceBatchRequest" was null or undefined when calling previewSideToleranceBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/tolerance-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideToleranceBatchRequestToJSON(requestParameters['sideToleranceBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes which timetable days would change, without saving. Each of `openingLate`, `closingLate` and `openingEarly` is left alone when absent; `set` writes `minutes`, `off` (late opening / late closing only) clears the tolerance so the late signal is no longer produced. `set` only fills empty (or 0) tolerances unless `overwriteExisting` is true. Days without a timetable row or opening time and days marked closed are skipped and counted in `skipped`. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview a bulk change of working-hours tolerances
+     */
+    async previewSideToleranceBatchRaw(requestParameters: SubscribersApiPreviewSideToleranceBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideToleranceBatchResponse>> {
+        const requestOptions = await this.previewSideToleranceBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideToleranceBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes which timetable days would change, without saving. Each of `openingLate`, `closingLate` and `openingEarly` is left alone when absent; `set` writes `minutes`, `off` (late opening / late closing only) clears the tolerance so the late signal is no longer produced. `set` only fills empty (or 0) tolerances unless `overwriteExisting` is true. Days without a timetable row or opening time and days marked closed are skipped and counted in `skipped`. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview a bulk change of working-hours tolerances
+     */
+    async previewSideToleranceBatch(requestParameters: SubscribersApiPreviewSideToleranceBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideToleranceBatchResponse> {
+        const response = await this.previewSideToleranceBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
