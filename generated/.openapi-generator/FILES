@@ -544,6 +544,11 @@ docs/SideEndDateBatchItem.md
 docs/SideEndDateBatchRequest.md
 docs/SideEndDateBatchResponse.md
 docs/SideExportRequest.md
+docs/SideGeocodeBatchItem.md
+docs/SideGeocodeBatchPreviewRequest.md
+docs/SideGeocodeBatchPreviewResponse.md
+docs/SideGeocodeBatchRequest.md
+docs/SideGeocodeBatchResponse.md
 docs/SideGuardTourItem.md
 docs/SideGuardTourRequest.md
 docs/SideGuardTourSignalTypeItem.md
@@ -1337,6 +1342,11 @@ models/SideEndDateBatchItem.ts
 models/SideEndDateBatchRequest.ts
 models/SideEndDateBatchResponse.ts
 models/SideExportRequest.ts
+models/SideGeocodeBatchItem.ts
+models/SideGeocodeBatchPreviewRequest.ts
+models/SideGeocodeBatchPreviewResponse.ts
+models/SideGeocodeBatchRequest.ts
+models/SideGeocodeBatchResponse.ts
 models/SideGuardTourItem.ts
 models/SideGuardTourRequest.ts
 models/SideGuardTourSignalTypeItem.ts
