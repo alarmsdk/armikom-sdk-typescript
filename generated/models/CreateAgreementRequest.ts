@@ -26,13 +26,13 @@ export interface CreateAgreementRequest {
      */
     paymentPeriod?: string | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateAgreementRequest
      */
     startDate?: Date | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateAgreementRequest
      */

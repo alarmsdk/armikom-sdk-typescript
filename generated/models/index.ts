@@ -71,6 +71,7 @@ export * from './ClosingDelayResponse';
 export * from './ClosingScheduleEntry';
 export * from './CompleteAlarmRequest';
 export * from './CompleteAlarmResponse';
+export * from './CompleteSideServiceRequest';
 export * from './CopilotCallContextResponse';
 export * from './CopilotConversationEventDto';
 export * from './CopilotConversationIngestRequest';

@@ -19,6 +19,11 @@ import {
     CancelSideServiceRequestToJSON,
 } from '../models/CancelSideServiceRequest';
 import {
+    type CompleteSideServiceRequest,
+    CompleteSideServiceRequestFromJSON,
+    CompleteSideServiceRequestToJSON,
+} from '../models/CompleteSideServiceRequest';
+import {
     type CreateSideServiceRequest,
     CreateSideServiceRequestFromJSON,
     CreateSideServiceRequestToJSON,
@@ -70,6 +75,7 @@ export interface ServicesApiCompleteServiceRequest {
     id: string;
     xCorrelationId?: string;
     idempotencyKey?: string;
+    completeSideServiceRequest?: CompleteSideServiceRequest;
 }
 
 export interface ServicesApiCreateServiceRequest {
@@ -204,6 +210,8 @@ export class ServicesApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        headerParameters['Content-Type'] = 'application/json';
+
         if (requestParameters['xCorrelationId'] != null) {
             headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
         }
@@ -229,6 +237,7 @@ export class ServicesApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: CompleteSideServiceRequestToJSON(requestParameters['completeSideServiceRequest']),
         };
     }
 

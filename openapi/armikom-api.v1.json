@@ -80620,6 +80620,15 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteSideServiceRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -158503,9 +158512,15 @@
           "cancelReason": {
             "type": "string",
             "nullable": true
+          },
+          "notifySubscriberSms": {
+            "type": "boolean",
+            "description": "SMS the subscriber's contacts that the service was cancelled. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "The notify field switches off the message of the service itself. The ASF signal is raised in any case, and when it has\nan alarm category the SMS and e-mail rules the subscriber has for that category still send. `sideEffects` reports\nthem as `sms:alarm-rule:n` and `email:alarm-rule:sent:n`."
       },
       "ChangeOwnPasswordRequest": {
         "type": "object",
@@ -158865,6 +158880,28 @@
           }
         },
         "additionalProperties": false
+      },
+      "CompleteSideServiceRequest": {
+        "type": "object",
+        "properties": {
+          "notifySubscriberSms": {
+            "type": "boolean",
+            "description": "SMS the subscriber's contacts that the service was completed. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
+          },
+          "notifyDealerSms": {
+            "type": "boolean",
+            "description": "SMS the dealer (service company) about the completion. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
+          },
+          "notifyDealerEmail": {
+            "type": "boolean",
+            "description": "E-mail the dealer (service company) and the service person about the completion. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Who is told that the service is completed. Without a body everybody is. The notify fields switch off the messages of\nthe service itself. The ASF signal is raised in any case, and when it has an alarm category the SMS and e-mail rules\nthe subscriber has for that category still send. `sideEffects` reports them as `sms:alarm-rule:n` and\n`email:alarm-rule:sent:n`."
       },
       "CopilotCallContextResponse": {
         "type": "object",
@@ -159340,11 +159377,13 @@
           },
           "startDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "endDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -159677,6 +159716,7 @@
           },
           "startDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -160344,6 +160384,7 @@
           },
           "date": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -160825,16 +160866,27 @@
           },
           "notifySubscriberSms": {
             "type": "boolean",
-            "description": "SMS the subscriber's contacts that a service was opened. Default true.",
+            "description": "SMS the subscriber's contacts that a service was opened. Default true. The subscriber's alarm rules send either way.",
             "nullable": true
           },
           "notifyDealerEmail": {
             "type": "boolean",
-            "description": "E-mail the dealer (service company) about the new service. Default true.",
+            "description": "E-mail the dealer (service company) and the service person about the new service. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
+          },
+          "notifyDealerSms": {
+            "type": "boolean",
+            "description": "SMS the dealer (service company) about the new service. Default true. The subscriber's alarm rules send either way.",
+            "nullable": true
+          },
+          "notifyServicePersonSms": {
+            "type": "boolean",
+            "description": "SMS the assigned service person about the new service. Default true. The subscriber's alarm rules send either way.",
             "nullable": true
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "The notify fields switch off the messages of the service itself. The ASS signal is raised in any case, and when it\nhas an alarm category the SMS and e-mail rules the subscriber has for that category still send. `sideEffects`\nreports them as `sms:alarm-rule:n` and `email:alarm-rule:sent:n`."
       },
       "CreateSideSignalTypeRequest": {
         "type": "object",
@@ -161169,16 +161221,19 @@
           },
           "dateGiven": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "dateStart": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "dateEnd": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -181410,11 +181465,13 @@
           },
           "startDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "endDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -181719,6 +181776,7 @@
           },
           "startDate": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -182246,6 +182304,7 @@
           },
           "date": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
@@ -183014,16 +183073,19 @@
           },
           "dateGiven": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "dateStart": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },
           "dateEnd": {
             "type": "string",
+            "description": "The day as it is written: an offset is ignored, not converted.",
             "format": "date-time",
             "nullable": true
           },

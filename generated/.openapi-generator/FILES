@@ -147,6 +147,7 @@ docs/ClosingDelaysApi.md
 docs/ClosingScheduleEntry.md
 docs/CompleteAlarmRequest.md
 docs/CompleteAlarmResponse.md
+docs/CompleteSideServiceRequest.md
 docs/ConfigurationApi.md
 docs/CopilotApi.md
 docs/CopilotCallContextResponse.md
@@ -967,6 +968,7 @@ models/ClosingDelayResponse.ts
 models/ClosingScheduleEntry.ts
 models/CompleteAlarmRequest.ts
 models/CompleteAlarmResponse.ts
+models/CompleteSideServiceRequest.ts
 models/CopilotCallContextResponse.ts
 models/CopilotConversationEventDto.ts
 models/CopilotConversationIngestRequest.ts

@@ -26,7 +26,7 @@ export interface UpdateHolidayRequest {
      */
     name?: string | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof UpdateHolidayRequest
      */

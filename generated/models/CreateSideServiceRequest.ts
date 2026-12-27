@@ -14,7 +14,9 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * The notify fields switch off the messages of the service itself. The ASS signal is raised in any case, and when it
+ * has an alarm category the SMS and e-mail rules the subscriber has for that category still send. `sideEffects`
+ * reports them as `sms:alarm-rule:n` and `email:alarm-rule:sent:n`.
  * @export
  * @interface CreateSideServiceRequest
  */
@@ -68,17 +70,29 @@ export interface CreateSideServiceRequest {
      */
     statement?: string | null;
     /**
-     * SMS the subscriber's contacts that a service was opened. Default true.
+     * SMS the subscriber's contacts that a service was opened. Default true. The subscriber's alarm rules send either way.
      * @type {boolean}
      * @memberof CreateSideServiceRequest
      */
     notifySubscriberSms?: boolean | null;
     /**
-     * E-mail the dealer (service company) about the new service. Default true.
+     * E-mail the dealer (service company) and the service person about the new service. Default true. The subscriber's alarm rules send either way.
      * @type {boolean}
      * @memberof CreateSideServiceRequest
      */
     notifyDealerEmail?: boolean | null;
+    /**
+     * SMS the dealer (service company) about the new service. Default true. The subscriber's alarm rules send either way.
+     * @type {boolean}
+     * @memberof CreateSideServiceRequest
+     */
+    notifyDealerSms?: boolean | null;
+    /**
+     * SMS the assigned service person about the new service. Default true. The subscriber's alarm rules send either way.
+     * @type {boolean}
+     * @memberof CreateSideServiceRequest
+     */
+    notifyServicePersonSms?: boolean | null;
 }
 
 /**
@@ -108,6 +122,8 @@ export function CreateSideServiceRequestFromJSONTyped(json: any, ignoreDiscrimin
         'statement': json['statement'] === undefined ? undefined : json['statement'] === null ? null : json['statement'],
         'notifySubscriberSms': json['notifySubscriberSms'] === undefined ? undefined : json['notifySubscriberSms'] === null ? null : json['notifySubscriberSms'],
         'notifyDealerEmail': json['notifyDealerEmail'] === undefined ? undefined : json['notifyDealerEmail'] === null ? null : json['notifyDealerEmail'],
+        'notifyDealerSms': json['notifyDealerSms'] === undefined ? undefined : json['notifyDealerSms'] === null ? null : json['notifyDealerSms'],
+        'notifyServicePersonSms': json['notifyServicePersonSms'] === undefined ? undefined : json['notifyServicePersonSms'] === null ? null : json['notifyServicePersonSms'],
     };
 }
 
@@ -132,6 +148,8 @@ export function CreateSideServiceRequestToJSONTyped(value?: CreateSideServiceReq
         'statement': value['statement'],
         'notifySubscriberSms': value['notifySubscriberSms'],
         'notifyDealerEmail': value['notifyDealerEmail'],
+        'notifyDealerSms': value['notifyDealerSms'],
+        'notifyServicePersonSms': value['notifyServicePersonSms'],
     };
 }
 

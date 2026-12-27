@@ -1,6 +1,7 @@
 
 # CreateSideServiceRequest
 
+The notify fields switch off the messages of the service itself. The ASS signal is raised in any case, and when it has an alarm category the SMS and e-mail rules the subscriber has for that category still send. `sideEffects` reports them as `sms:alarm-rule:n` and `email:alarm-rule:sent:n`.
 
 ## Properties
 
@@ -16,6 +17,8 @@ Name | Type
 `statement` | string
 `notifySubscriberSms` | boolean
 `notifyDealerEmail` | boolean
+`notifyDealerSms` | boolean
+`notifyServicePersonSms` | boolean
 
 ## Example
 
@@ -34,6 +37,8 @@ const example = {
   "statement": null,
   "notifySubscriberSms": null,
   "notifyDealerEmail": null,
+  "notifyDealerSms": null,
+  "notifyServicePersonSms": null,
 } satisfies CreateSideServiceRequest
 
 console.log(example)

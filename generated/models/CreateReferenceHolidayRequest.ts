@@ -26,7 +26,7 @@ export interface CreateReferenceHolidayRequest {
      */
     name?: string | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateReferenceHolidayRequest
      */

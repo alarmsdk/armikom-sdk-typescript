@@ -99,7 +99,7 @@ example().catch(console.error);
 
 ## completeService
 
-> SideServiceTransitionResponse completeService(id, xCorrelationId, idempotencyKey)
+> SideServiceTransitionResponse completeService(id, xCorrelationId, idempotencyKey, completeSideServiceRequest)
 
 Complete a field service — raises ASF + completion notifications
 
@@ -127,6 +127,8 @@ async function example() {
     xCorrelationId: xCorrelationId_example,
     // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
     idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // CompleteSideServiceRequest (optional)
+    completeSideServiceRequest: ...,
   } satisfies CompleteServiceRequest;
 
   try {
@@ -149,6 +151,7 @@ example().catch(console.error);
 | **id** | `string` |  | [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 | **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+| **completeSideServiceRequest** | [CompleteSideServiceRequest](CompleteSideServiceRequest.md) |  | [Optional] |
 
 ### Return type
 
@@ -160,7 +163,7 @@ example().catch(console.error);
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`, `application/problem+json`
 
 

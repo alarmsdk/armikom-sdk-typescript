@@ -44,19 +44,19 @@ export interface CreateSimCardRequest {
      */
     iccid?: string | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateSimCardRequest
      */
     dateGiven?: Date | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateSimCardRequest
      */
     dateStart?: Date | null;
     /**
-     * 
+     * The day as it is written: an offset is ignored, not converted.
      * @type {Date}
      * @memberof CreateSimCardRequest
      */
