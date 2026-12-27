@@ -43,6 +43,26 @@ import {
     SetLocationResponseFromJSON,
     SetLocationResponseToJSON,
 } from '../models/SetLocationResponse';
+import {
+    type SideGeocodeBatchPreviewRequest,
+    SideGeocodeBatchPreviewRequestFromJSON,
+    SideGeocodeBatchPreviewRequestToJSON,
+} from '../models/SideGeocodeBatchPreviewRequest';
+import {
+    type SideGeocodeBatchPreviewResponse,
+    SideGeocodeBatchPreviewResponseFromJSON,
+    SideGeocodeBatchPreviewResponseToJSON,
+} from '../models/SideGeocodeBatchPreviewResponse';
+import {
+    type SideGeocodeBatchRequest,
+    SideGeocodeBatchRequestFromJSON,
+    SideGeocodeBatchRequestToJSON,
+} from '../models/SideGeocodeBatchRequest';
+import {
+    type SideGeocodeBatchResponse,
+    SideGeocodeBatchResponseFromJSON,
+    SideGeocodeBatchResponseToJSON,
+} from '../models/SideGeocodeBatchResponse';
 
 export interface GeocodingApiGeocodeSearchRequest {
     q?: string;
@@ -54,6 +74,18 @@ export interface GeocodingApiGeocodeSideOperationRequest {
     xCorrelationId?: string;
     idempotencyKey?: string;
     geocodeSideRequest?: GeocodeSideRequest;
+}
+
+export interface GeocodingApiPreviewSideGeocodeBatchRequest {
+    sideGeocodeBatchPreviewRequest: SideGeocodeBatchPreviewRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface GeocodingApiRunSideGeocodeBatchRequest {
+    sideGeocodeBatchRequest: SideGeocodeBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface GeocodingApiSetSideLocationRequest {
@@ -169,7 +201,7 @@ export class GeocodingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Resolves coordinates from the subscriber\'s Address field and writes them. Returns 409 if coordinates already exist unless force=true.
+     * Resolves coordinates from the subscriber\'s address, district and city and writes an exact match. Anything less exact comes back in `candidates` without being written. Returns 409 if coordinates already exist unless force=true.
      * Geocode a subscriber from its address
      */
     async geocodeSideRaw(requestParameters: GeocodingApiGeocodeSideOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeocodeSideResponse>> {
@@ -180,11 +212,141 @@ export class GeocodingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Resolves coordinates from the subscriber\'s Address field and writes them. Returns 409 if coordinates already exist unless force=true.
+     * Resolves coordinates from the subscriber\'s address, district and city and writes an exact match. Anything less exact comes back in `candidates` without being written. Returns 409 if coordinates already exist unless force=true.
      * Geocode a subscriber from its address
      */
     async geocodeSide(requestParameters: GeocodingApiGeocodeSideOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeocodeSideResponse> {
         const response = await this.geocodeSideRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideGeocodeBatch without sending the request
+     */
+    async previewSideGeocodeBatchRequestOpts(requestParameters: GeocodingApiPreviewSideGeocodeBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideGeocodeBatchPreviewRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideGeocodeBatchPreviewRequest',
+                'Required parameter "sideGeocodeBatchPreviewRequest" was null or undefined when calling previewSideGeocodeBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/geocode-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideGeocodeBatchPreviewRequestToJSON(requestParameters['sideGeocodeBatchPreviewRequest']),
+        };
+    }
+
+    /**
+     * Counts the subscribers without coordinates in `sideIds` or `filter` and returns their ids (`pendingSideIds`) to send to `POST /v1/sides/geocode-batch` in chunks. Asks the geocoding provider nothing and writes nothing.
+     * Preview a bulk location lookup
+     */
+    async previewSideGeocodeBatchRaw(requestParameters: GeocodingApiPreviewSideGeocodeBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideGeocodeBatchPreviewResponse>> {
+        const requestOptions = await this.previewSideGeocodeBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideGeocodeBatchPreviewResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Counts the subscribers without coordinates in `sideIds` or `filter` and returns their ids (`pendingSideIds`) to send to `POST /v1/sides/geocode-batch` in chunks. Asks the geocoding provider nothing and writes nothing.
+     * Preview a bulk location lookup
+     */
+    async previewSideGeocodeBatch(requestParameters: GeocodingApiPreviewSideGeocodeBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideGeocodeBatchPreviewResponse> {
+        const response = await this.previewSideGeocodeBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for runSideGeocodeBatch without sending the request
+     */
+    async runSideGeocodeBatchRequestOpts(requestParameters: GeocodingApiRunSideGeocodeBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideGeocodeBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideGeocodeBatchRequest',
+                'Required parameter "sideGeocodeBatchRequest" was null or undefined when calling runSideGeocodeBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/geocode-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideGeocodeBatchRequestToJSON(requestParameters['sideGeocodeBatchRequest']),
+        };
+    }
+
+    /**
+     * Looks up address + district + city for at most 50 subscribers and writes exact matches. Existing coordinates are never overwritten; approximate matches are returned as a suggestion and not written. The outcome of every subscriber is in `items[].status`. When `providerRejected` is true (key refused or quota used up) further calls would fail too. Recorded in the audit trail as `sides:geocode-batch`.
+     * Fill empty subscriber coordinates from the address
+     */
+    async runSideGeocodeBatchRaw(requestParameters: GeocodingApiRunSideGeocodeBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideGeocodeBatchResponse>> {
+        const requestOptions = await this.runSideGeocodeBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideGeocodeBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Looks up address + district + city for at most 50 subscribers and writes exact matches. Existing coordinates are never overwritten; approximate matches are returned as a suggestion and not written. The outcome of every subscriber is in `items[].status`. When `providerRejected` is true (key refused or quota used up) further calls would fail too. Recorded in the audit trail as `sides:geocode-batch`.
+     * Fill empty subscriber coordinates from the address
+     */
+    async runSideGeocodeBatch(requestParameters: GeocodingApiRunSideGeocodeBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideGeocodeBatchResponse> {
+        const response = await this.runSideGeocodeBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
