@@ -108,6 +108,13 @@ export interface TechnicalPersonDetail {
      * @memberof TechnicalPersonDetail
      */
     hasPassword?: boolean;
+    /**
+     * "Pasif Aboneler Görünmesin": when true the dealer portal and the dealer mobile app hide
+     * passive subscribers (rows and counts) from this technician.
+     * @type {boolean}
+     * @memberof TechnicalPersonDetail
+     */
+    hidePassiveSides?: boolean;
 }
 
 /**
@@ -140,6 +147,7 @@ export function TechnicalPersonDetailFromJSONTyped(json: any, ignoreDiscriminato
         'monitoringCenterId': json['monitoringCenterId'] === undefined ? undefined : json['monitoringCenterId'] === null ? null : json['monitoringCenterId'],
         'dealers': json['dealers'] === undefined ? undefined : json['dealers'] === null ? null : ((json['dealers'] as Array<any>).map(TechnicalPersonDealerFromJSON)),
         'hasPassword': json['hasPassword'] == null ? undefined : json['hasPassword'],
+        'hidePassiveSides': json['hidePassiveSides'] == null ? undefined : json['hidePassiveSides'],
     };
 }
 
@@ -167,6 +175,7 @@ export function TechnicalPersonDetailToJSONTyped(value?: TechnicalPersonDetail |
         'monitoringCenterId': value['monitoringCenterId'],
         'dealers': value['dealers'] == null ? undefined : ((value['dealers'] as Array<any>).map(TechnicalPersonDealerToJSON)),
         'hasPassword': value['hasPassword'],
+        'hidePassiveSides': value['hidePassiveSides'],
     };
 }
 

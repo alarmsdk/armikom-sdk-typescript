@@ -76,6 +76,13 @@ export interface CreateTechnicalPersonRequest {
      */
     dealerIds?: Array<string> | null;
     /**
+     * "Pasif Aboneler Görünmesin": hide passive subscribers from this technician in the dealer
+     * portal and the dealer mobile app. Optional; defaults to `false`.
+     * @type {boolean}
+     * @memberof CreateTechnicalPersonRequest
+     */
+    hidePassiveSides?: boolean | null;
+    /**
      * 
      * @type {string}
      * @memberof CreateTechnicalPersonRequest
@@ -109,6 +116,7 @@ export function CreateTechnicalPersonRequestFromJSONTyped(json: any, ignoreDiscr
         'specialization': json['specialization'] === undefined ? undefined : json['specialization'] === null ? null : json['specialization'],
         'dealerId': json['dealerId'] === undefined ? undefined : json['dealerId'] === null ? null : json['dealerId'],
         'dealerIds': json['dealerIds'] === undefined ? undefined : json['dealerIds'] === null ? null : json['dealerIds'],
+        'hidePassiveSides': json['hidePassiveSides'] === undefined ? undefined : json['hidePassiveSides'] === null ? null : json['hidePassiveSides'],
         'password': json['password'] === undefined ? undefined : json['password'] === null ? null : json['password'],
     };
 }
@@ -133,6 +141,7 @@ export function CreateTechnicalPersonRequestToJSONTyped(value?: CreateTechnicalP
         'specialization': value['specialization'],
         'dealerId': value['dealerId'],
         'dealerIds': value['dealerIds'],
+        'hidePassiveSides': value['hidePassiveSides'],
         'password': value['password'],
     };
 }

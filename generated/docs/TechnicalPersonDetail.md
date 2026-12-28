@@ -20,6 +20,7 @@ Name | Type
 `monitoringCenterId` | string
 `dealers` | [Array&lt;TechnicalPersonDealer&gt;](TechnicalPersonDealer.md)
 `hasPassword` | boolean
+`hidePassiveSides` | boolean
 
 ## Example
 
@@ -41,6 +42,7 @@ const example = {
   "monitoringCenterId": null,
   "dealers": null,
   "hasPassword": null,
+  "hidePassiveSides": null,
 } satisfies TechnicalPersonDetail
 
 console.log(example)

@@ -15,6 +15,7 @@ Name | Type
 `specialization` | string
 `dealerId` | string
 `dealerIds` | Array&lt;string&gt;
+`hidePassiveSides` | boolean
 `password` | string
 
 ## Example
@@ -33,6 +34,7 @@ const example = {
   "specialization": null,
   "dealerId": null,
   "dealerIds": null,
+  "hidePassiveSides": null,
   "password": null,
 } satisfies CreateTechnicalPersonRequest
 

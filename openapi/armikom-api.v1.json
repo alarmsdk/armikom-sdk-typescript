@@ -161339,6 +161339,11 @@
             "description": "Dealers the technician serves. When omitted, Armikom.Api.Contracts.Admin.CreateTechnicalPersonRequest.DealerId alone is used. When a\ntechnician with the same name and phone already exists, it is linked to these dealers and\nits id is returned instead of creating a duplicate.",
             "nullable": true
           },
+          "hidePassiveSides": {
+            "type": "boolean",
+            "description": "\"Pasif Aboneler Görünmesin\": hide passive subscribers from this technician in the dealer\nportal and the dealer mobile app. Optional; defaults to `false`.",
+            "nullable": true
+          },
           "password": {
             "type": "string",
             "nullable": true
@@ -176271,6 +176276,10 @@
           },
           "hasPassword": {
             "type": "boolean"
+          },
+          "hidePassiveSides": {
+            "type": "boolean",
+            "description": "\"Pasif Aboneler Görünmesin\": when true the dealer portal and the dealer mobile app hide\npassive subscribers (rows and counts) from this technician."
           }
         },
         "additionalProperties": false,
@@ -183245,6 +183254,11 @@
               "format": "uuid"
             },
             "description": "Replaces the technician's dealers that the caller can see; links to dealers of other\nmonitoring centres are kept. Omit to leave the links unchanged.",
+            "nullable": true
+          },
+          "hidePassiveSides": {
+            "type": "boolean",
+            "description": "\"Pasif Aboneler Görünmesin\": hide passive subscribers from this technician in the dealer\nportal and the dealer mobile app. Omit to keep the stored value.",
             "nullable": true
           },
           "password": {
