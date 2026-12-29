@@ -9,6 +9,7 @@ All URIs are relative to *http://localhost*
 | [**applySideToleranceBatch**](SubscribersApi.md#applysidetolerancebatch) | **POST** /v1/sides/tolerance-batch | Bulk change of working-hours tolerances |
 | [**approveSide**](SubscribersApi.md#approvesideoperation) | **POST** /v1/sides/{sideId}/approve | Approve a subscriber |
 | [**batchUpdateSides**](SubscribersApi.md#batchupdatesides) | **POST** /v1/sides/batch-update | Set the same field values on many subscribers at once |
+| [**changeSideMonitoringCenter**](SubscribersApi.md#changesidemonitoringcenteroperation) | **POST** /v1/sides/{sideId}/change-monitoring-center | Move a subscriber to another monitoring center |
 | [**changeSideNo**](SubscribersApi.md#changesidenooperation) | **POST** /v1/sides/{sideId}/change-side-no | Move a subscriber to a free number |
 | [**cloneSide**](SubscribersApi.md#clonesideoperation) | **POST** /v1/sides/{sideId}/clone | Clone a subscriber |
 | [**createPartition**](SubscribersApi.md#createpartitionoperation) | **POST** /v1/sides/{sideId}/partitions | Create a partition of a subscriber |
@@ -447,6 +448,91 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## changeSideMonitoringCenter
+
+> SideWriteResponse changeSideMonitoringCenter(sideId, changeSideMonitoringCenterRequest, xCorrelationId, idempotencyKey)
+
+Move a subscriber to another monitoring center
+
+Moves the subscriber (and every partition sharing its number) to another monitoring center. Only operators whose token carries no monitoring center may do it. The number is kept unless sideNo is given and must be free in the target center. dealerId is required when the current dealer does not belong to the target center. Refused while an alarm or a waiting signal is open. The receiver binding, an account type of another center and labels the target center does not have are removed. Past signals, alarms and calls stay in the center they were recorded in.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { ChangeSideMonitoringCenterOperationRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // string
+    sideId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // ChangeSideMonitoringCenterRequest
+    changeSideMonitoringCenterRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies ChangeSideMonitoringCenterOperationRequest;
+
+  try {
+    const data = await api.changeSideMonitoringCenter(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideId** | `string` |  | [Defaults to `undefined`] |
+| **changeSideMonitoringCenterRequest** | [ChangeSideMonitoringCenterRequest](ChangeSideMonitoringCenterRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideWriteResponse**](SideWriteResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |

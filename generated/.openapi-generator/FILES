@@ -132,6 +132,7 @@ docs/CallListItem.md
 docs/CallListItemPagedResult.md
 docs/CancelSideServiceRequest.md
 docs/ChangeOwnPasswordRequest.md
+docs/ChangeSideMonitoringCenterRequest.md
 docs/ChangeSideNoRequest.md
 docs/CityDetail.md
 docs/CityEmergencyContactDetail.md
@@ -955,6 +956,7 @@ models/CallListItem.ts
 models/CallListItemPagedResult.ts
 models/CancelSideServiceRequest.ts
 models/ChangeOwnPasswordRequest.ts
+models/ChangeSideMonitoringCenterRequest.ts
 models/ChangeSideNoRequest.ts
 models/CityDetail.ts
 models/CityEmergencyContactDetail.ts

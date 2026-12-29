@@ -24,6 +24,11 @@ import {
     ApproveSideRequestToJSON,
 } from '../models/ApproveSideRequest';
 import {
+    type ChangeSideMonitoringCenterRequest,
+    ChangeSideMonitoringCenterRequestFromJSON,
+    ChangeSideMonitoringCenterRequestToJSON,
+} from '../models/ChangeSideMonitoringCenterRequest';
+import {
     type ChangeSideNoRequest,
     ChangeSideNoRequestFromJSON,
     ChangeSideNoRequestToJSON,
@@ -237,6 +242,13 @@ export interface SubscribersApiApproveSideOperationRequest {
 
 export interface SubscribersApiBatchUpdateSidesRequest {
     sideBatchUpdateRequest: SideBatchUpdateRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscribersApiChangeSideMonitoringCenterOperationRequest {
+    sideId: string;
+    changeSideMonitoringCenterRequest: ChangeSideMonitoringCenterRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -814,6 +826,79 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async batchUpdateSides(requestParameters: SubscribersApiBatchUpdateSidesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideBatchUpdateResponse> {
         const response = await this.batchUpdateSidesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for changeSideMonitoringCenter without sending the request
+     */
+    async changeSideMonitoringCenterRequestOpts(requestParameters: SubscribersApiChangeSideMonitoringCenterOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideId'] == null) {
+            throw new runtime.RequiredError(
+                'sideId',
+                'Required parameter "sideId" was null or undefined when calling changeSideMonitoringCenter().'
+            );
+        }
+
+        if (requestParameters['changeSideMonitoringCenterRequest'] == null) {
+            throw new runtime.RequiredError(
+                'changeSideMonitoringCenterRequest',
+                'Required parameter "changeSideMonitoringCenterRequest" was null or undefined when calling changeSideMonitoringCenter().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/{sideId}/change-monitoring-center`;
+        urlPath = urlPath.replace('{sideId}', encodeURIComponent(String(requestParameters['sideId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ChangeSideMonitoringCenterRequestToJSON(requestParameters['changeSideMonitoringCenterRequest']),
+        };
+    }
+
+    /**
+     * Moves the subscriber (and every partition sharing its number) to another monitoring center. Only operators whose token carries no monitoring center may do it. The number is kept unless sideNo is given and must be free in the target center. dealerId is required when the current dealer does not belong to the target center. Refused while an alarm or a waiting signal is open. The receiver binding, an account type of another center and labels the target center does not have are removed. Past signals, alarms and calls stay in the center they were recorded in.
+     * Move a subscriber to another monitoring center
+     */
+    async changeSideMonitoringCenterRaw(requestParameters: SubscribersApiChangeSideMonitoringCenterOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideWriteResponse>> {
+        const requestOptions = await this.changeSideMonitoringCenterRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideWriteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Moves the subscriber (and every partition sharing its number) to another monitoring center. Only operators whose token carries no monitoring center may do it. The number is kept unless sideNo is given and must be free in the target center. dealerId is required when the current dealer does not belong to the target center. Refused while an alarm or a waiting signal is open. The receiver binding, an account type of another center and labels the target center does not have are removed. Past signals, alarms and calls stay in the center they were recorded in.
+     * Move a subscriber to another monitoring center
+     */
+    async changeSideMonitoringCenter(requestParameters: SubscribersApiChangeSideMonitoringCenterOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideWriteResponse> {
+        const response = await this.changeSideMonitoringCenterRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

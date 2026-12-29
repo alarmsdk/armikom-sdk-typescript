@@ -102,7 +102,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 674 -> 677: operator activity — sessions, events, export (D120, 430 paths, api-v1.113).
   // 677 -> 690: scheduled reports (AR-102, 10), bulk working-hours tolerances (AR-95, 2), mobile agreement versions (AR-80, 1); 440 paths, api-v1.114.
   // 690 unchanged: optional notify switches for services (D126), api-v1.115.
-  assert.equal(ids.size, 690, 'operation count moved off the pinned contract');
+  // 690 -> 691: move a subscriber to another monitoring center (D129), 441 paths, api-v1.117.
+  assert.equal(ids.size, 691, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }
