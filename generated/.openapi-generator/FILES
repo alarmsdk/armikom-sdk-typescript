@@ -49,6 +49,7 @@ apis/SubscriberInvoicesApi.ts
 apis/SubscriberLabelsApi.ts
 apis/SubscriberMailsApi.ts
 apis/SubscriberMobileMessagesApi.ts
+apis/SubscriberMobileRulesApi.ts
 apis/SubscriberNotesApi.ts
 apis/SubscriberReasonsApi.ts
 apis/SubscriberSIMCardsApi.ts
@@ -559,6 +560,8 @@ docs/SideLabelsResponse.md
 docs/SideListItem.md
 docs/SideListItemPagedResult.md
 docs/SideMailItem.md
+docs/SideMobileRuleItem.md
+docs/SideMobileRuleRequest.md
 docs/SideMobileUserListItem.md
 docs/SideNoPoolDetail.md
 docs/SideNoPoolMember.md
@@ -666,6 +669,7 @@ docs/SubscriberInvoicesApi.md
 docs/SubscriberLabelsApi.md
 docs/SubscriberMailsApi.md
 docs/SubscriberMobileMessagesApi.md
+docs/SubscriberMobileRulesApi.md
 docs/SubscriberNotesApi.md
 docs/SubscriberReasonsApi.md
 docs/SubscriberSIMCardsApi.md
@@ -1353,6 +1357,8 @@ models/SideLabelsResponse.ts
 models/SideListItem.ts
 models/SideListItemPagedResult.ts
 models/SideMailItem.ts
+models/SideMobileRuleItem.ts
+models/SideMobileRuleRequest.ts
 models/SideMobileUserListItem.ts
 models/SideNoPoolDetail.ts
 models/SideNoPoolMember.ts

@@ -50,6 +50,7 @@ export * from './SubscriberInvoicesApi';
 export * from './SubscriberLabelsApi';
 export * from './SubscriberMailsApi';
 export * from './SubscriberMobileMessagesApi';
+export * from './SubscriberMobileRulesApi';
 export * from './SubscriberNotesApi';
 export * from './SubscriberReasonsApi';
 export * from './SubscriberSIMCardsApi';

@@ -455,6 +455,8 @@ export * from './SideLabelsResponse';
 export * from './SideListItem';
 export * from './SideListItemPagedResult';
 export * from './SideMailItem';
+export * from './SideMobileRuleItem';
+export * from './SideMobileRuleRequest';
 export * from './SideMobileUserListItem';
 export * from './SideNoPoolDetail';
 export * from './SideNoPoolMember';
