@@ -542,6 +542,7 @@ docs/SideDataIssueItem.md
 docs/SideDetailResponse.md
 docs/SideDocumentItem.md
 docs/SideEffect.md
+docs/SideEmailRuleTemplate.md
 docs/SideEndDateBatchItem.md
 docs/SideEndDateBatchRequest.md
 docs/SideEndDateBatchResponse.md
@@ -554,6 +555,7 @@ docs/SideInvoiceItem.md
 docs/SideInvoiceItemPagedResult.md
 docs/SideIvrItem.md
 docs/SideIvrRequest.md
+docs/SideIvrRuleTemplate.md
 docs/SideLabelBatchRequest.md
 docs/SideLabelBatchResponse.md
 docs/SideLabelsResponse.md
@@ -562,11 +564,17 @@ docs/SideListItemPagedResult.md
 docs/SideMailItem.md
 docs/SideMobileRuleItem.md
 docs/SideMobileRuleRequest.md
+docs/SideMobileRuleTemplate.md
 docs/SideMobileUserListItem.md
 docs/SideNoPoolDetail.md
 docs/SideNoPoolMember.md
 docs/SideNoReservationDto.md
 docs/SideNoteItem.md
+docs/SideNotifyRuleBatchItem.md
+docs/SideNotifyRuleBatchRequest.md
+docs/SideNotifyRuleBatchResponse.md
+docs/SideNotifyRuleChannelTotals.md
+docs/SideNotifyRuleSideChange.md
 docs/SidePanelCommandRequest.md
 docs/SidePanelCommandResponse.md
 docs/SidePanelCommandType.md
@@ -584,6 +592,7 @@ docs/SideSmsConfigItem.md
 docs/SideSmsRuleBatchItem.md
 docs/SideSmsRuleBatchRequest.md
 docs/SideSmsRuleBatchResponse.md
+docs/SideSmsRuleTemplate.md
 docs/SideStatusReportRequest.md
 docs/SideStatusResponse.md
 docs/SideSubResourceBatchResponse.md
@@ -1342,6 +1351,7 @@ models/SideDataIssueItem.ts
 models/SideDetailResponse.ts
 models/SideDocumentItem.ts
 models/SideEffect.ts
+models/SideEmailRuleTemplate.ts
 models/SideEndDateBatchItem.ts
 models/SideEndDateBatchRequest.ts
 models/SideEndDateBatchResponse.ts
@@ -1354,6 +1364,7 @@ models/SideInvoiceItem.ts
 models/SideInvoiceItemPagedResult.ts
 models/SideIvrItem.ts
 models/SideIvrRequest.ts
+models/SideIvrRuleTemplate.ts
 models/SideLabelBatchRequest.ts
 models/SideLabelBatchResponse.ts
 models/SideLabelsResponse.ts
@@ -1362,11 +1373,17 @@ models/SideListItemPagedResult.ts
 models/SideMailItem.ts
 models/SideMobileRuleItem.ts
 models/SideMobileRuleRequest.ts
+models/SideMobileRuleTemplate.ts
 models/SideMobileUserListItem.ts
 models/SideNoPoolDetail.ts
 models/SideNoPoolMember.ts
 models/SideNoReservationDto.ts
 models/SideNoteItem.ts
+models/SideNotifyRuleBatchItem.ts
+models/SideNotifyRuleBatchRequest.ts
+models/SideNotifyRuleBatchResponse.ts
+models/SideNotifyRuleChannelTotals.ts
+models/SideNotifyRuleSideChange.ts
 models/SidePanelCommandRequest.ts
 models/SidePanelCommandResponse.ts
 models/SidePanelCommandType.ts
@@ -1384,6 +1401,7 @@ models/SideSmsConfigItem.ts
 models/SideSmsRuleBatchItem.ts
 models/SideSmsRuleBatchRequest.ts
 models/SideSmsRuleBatchResponse.ts
+models/SideSmsRuleTemplate.ts
 models/SideStatusReportRequest.ts
 models/SideStatusResponse.ts
 models/SideSubResourceBatchResponse.ts

@@ -111814,6 +111814,632 @@
         ]
       }
     },
+    "/v1/sides/notify-rule-batch/preview": {
+      "post": {
+        "tags": [
+          "Subscribers"
+        ],
+        "summary": "Preview adding and removing notification rules on many subscribers",
+        "description": "Computes what the template would change, without saving. One section per channel (`sms`, `email`, `mobile`, `ivr`), each with the alarm categories to add and to remove; `ivr` can also stop calls. `estimatedDailySms` and `estimatedDailyCalls` are the volume the added rules would bring, from the signals of the last 7 days. A subscriber without mobile rules gets every signal pushed: `mobileNarrowedCount` counts those that will get only the added categories. Dealers may send `sms` and `email` only. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.",
+        "operationId": "PreviewSideNotifyRuleBatch",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SideNotifyRuleBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SideNotifyRuleBatchResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sides/notify-rule-batch": {
+      "post": {
+        "tags": [
+          "Subscribers"
+        ],
+        "summary": "Add and remove notification rules on many subscribers",
+        "description": "Same computation as the preview, saved in one transaction. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Sends no SMS itself. Recorded in the audit trail as `sides:notify-rule-batch`.",
+        "operationId": "ApplySideNotifyRuleBatch",
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "description": "Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response.",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SideNotifyRuleBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotency-Replayed": {
+                "description": "Set to \"true\" when the response is a replay of a previously completed request.",
+                "schema": {
+                  "enum": [
+                    "true"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SideNotifyRuleBatchResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "URI reference identifying the problem type",
+                      "example": "https://docs.armikom.net/errors/side/not_found"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Short human-readable summary"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP status code",
+                      "format": "int32"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Human-readable explanation",
+                      "nullable": true
+                    },
+                    "instance": {
+                      "type": "string",
+                      "description": "URI of the request that caused the problem",
+                      "nullable": true
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code (stable)",
+                      "example": "SIDE.NOT_FOUND"
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "description": "Request correlation identifier"
+                    },
+                    "params": {
+                      "type": "object",
+                      "description": "Context parameters for localisation templates",
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Per-field validation errors (field name → error codes)",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "The correlation identifier for this request (echoed or generated).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/v1/sides/{sideId}/deactivate": {
       "post": {
         "tags": [
@@ -173144,6 +173770,38 @@
         },
         "additionalProperties": false
       },
+      "SideEmailRuleTemplate": {
+        "type": "object",
+        "properties": {
+          "addCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories that get an e-mail rule for each address.",
+            "nullable": true
+          },
+          "removeCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories whose e-mail rules are all deleted, whoever the recipient is.",
+            "nullable": true
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The addresses to add, at most 20, the same for every subscriber. Empty: the addresses each\nsubscriber's own e-mail rules name before this change.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "SideEndDateBatchItem": {
         "type": "object",
         "properties": {
@@ -173847,6 +174505,59 @@
         "additionalProperties": false,
         "description": "Body of `POST` and `PUT /v1/sides/{sideId}/ivr-rules`. Full replacement on PUT."
       },
+      "SideIvrRuleTemplate": {
+        "type": "object",
+        "properties": {
+          "addCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories the auto-dialer calls for. A passive rule is switched on.",
+            "nullable": true
+          },
+          "stopCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories the auto-dialer never calls for: a passive rule is written.",
+            "nullable": true
+          },
+          "removeCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories whose rule is deleted; the category's own call type applies again.",
+            "nullable": true
+          },
+          "callType": {
+            "type": "integer",
+            "description": "For added rules: 1 = static IVR announcement, 2 = AI voice agent, null = the category's call type.",
+            "format": "int32",
+            "nullable": true
+          },
+          "startTime": {
+            "type": "string",
+            "description": "For added rules: window start, HH:mm in the subscriber's time zone. Null: from midnight.",
+            "nullable": true
+          },
+          "endTime": {
+            "type": "string",
+            "description": "For added rules: window end, HH:mm. Null: to end of day. May wrap past midnight.",
+            "nullable": true
+          },
+          "overwriteExisting": {
+            "type": "boolean",
+            "description": "True: call type and window are also written to rules that exist already."
+          }
+        },
+        "additionalProperties": false
+      },
       "SideLabelBatchRequest": {
         "type": "object",
         "properties": {
@@ -174189,6 +174900,31 @@
         "additionalProperties": false,
         "description": "Body of `POST` and `PUT /v1/sides/{sideId}/mobile-rules`. Full replacement on PUT."
       },
+      "SideMobileRuleTemplate": {
+        "type": "object",
+        "properties": {
+          "addCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories that are pushed.",
+            "nullable": true
+          },
+          "removeCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories that are no longer pushed. Does nothing on a subscriber without any mobile rule.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A subscriber without any mobile rule gets every signal pushed; with rules, only the active ones'\ncategories. Adding therefore narrows a subscriber that had none, and removing never leaves one\nwithout rules: the last ones are made passive instead of deleted."
+      },
       "SideMobileUserListItem": {
         "type": "object",
         "properties": {
@@ -174323,6 +175059,223 @@
           "alarmCategoryName": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideNotifyRuleBatchItem": {
+        "type": "object",
+        "properties": {
+          "sideId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sideNo": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "partNo": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideNotifyRuleSideChange"
+            },
+            "description": "Only the channels that change on this subscriber.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideNotifyRuleBatchRequest": {
+        "type": "object",
+        "properties": {
+          "sideIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The subscribers to change: 1 to 1000 ids, duplicates ignored. Exactly one of\nArmikom.Api.Contracts.Sides.SideNotifyRuleBatchRequest.SideIds and Armikom.Api.Contracts.Sides.SideNotifyRuleBatchRequest.Filter must be given.",
+            "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SideBatchFilterRequest"
+          },
+          "expectedCount": {
+            "type": "integer",
+            "description": "The row count the operator confirmed. Required with Armikom.Api.Contracts.Sides.SideNotifyRuleBatchRequest.Filter; when the filter now\nmatches another number, nothing is written and 409 SIDE_BATCH.COUNT_MISMATCH comes back.",
+            "format": "int32",
+            "nullable": true
+          },
+          "sms": {
+            "$ref": "#/components/schemas/SideSmsRuleTemplate"
+          },
+          "email": {
+            "$ref": "#/components/schemas/SideEmailRuleTemplate"
+          },
+          "mobile": {
+            "$ref": "#/components/schemas/SideMobileRuleTemplate"
+          },
+          "ivr": {
+            "$ref": "#/components/schemas/SideIvrRuleTemplate"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A template of notification rules applied to many subscribers at once (D132): per channel, which\nalarm categories are added and which are removed. A channel left out, and a category in none of\na channel's lists, stay as they are."
+      },
+      "SideNotifyRuleBatchResponse": {
+        "type": "object",
+        "properties": {
+          "requestedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "changedCount": {
+            "type": "integer",
+            "description": "Subscribers with at least one changing rule.",
+            "format": "int32"
+          },
+          "updatedCount": {
+            "type": "integer",
+            "description": "Subscribers that were written. Always 0 for a preview.",
+            "format": "int32"
+          },
+          "unchangedCount": {
+            "type": "integer",
+            "description": "Subscribers processed without any change.",
+            "format": "int32"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideNotifyRuleChannelTotals"
+            },
+            "description": "Totals of the requested channels, in the order sms, email, mobile, ivr.",
+            "nullable": true
+          },
+          "estimatedDailySms": {
+            "type": "integer",
+            "description": "Preview only: SMS per day the added rules would send, from the signals of the last 7 days.\nNull for an apply and when no SMS rule is added.",
+            "format": "int32",
+            "nullable": true
+          },
+          "estimatedDailyCalls": {
+            "type": "integer",
+            "description": "Preview only: signals per day the added or switched-on IVR rules would call for. Null when there are none.",
+            "format": "int32",
+            "nullable": true
+          },
+          "mobileNarrowedCount": {
+            "type": "integer",
+            "description": "Subscribers that got every signal pushed until now and get only the added categories from now on.",
+            "format": "int32"
+          },
+          "mobileUnrestrictedCount": {
+            "type": "integer",
+            "description": "Subscribers without mobile rules, where removing a category does nothing: every signal is still pushed.",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideNotifyRuleBatchItem"
+            },
+            "description": "The first 200 changing subscribers by SideNo, PartNo. See Armikom.Api.Contracts.Sides.SideNotifyRuleBatchResponse.ItemsTruncated.",
+            "nullable": true
+          },
+          "itemsTruncated": {
+            "type": "boolean"
+          },
+          "failedCount": {
+            "type": "integer",
+            "description": "Subscribers that could not be processed (unknown, CloudAlarm); covers all of them.",
+            "format": "int32"
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideBatchUpdateFailure"
+            },
+            "description": "The first 200 failures. See Armikom.Api.Contracts.Sides.SideNotifyRuleBatchResponse.FailuresTruncated.",
+            "nullable": true
+          },
+          "failuresTruncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideNotifyRuleChannelTotals": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "`sms`, `email`, `mobile` or `ivr`.",
+            "nullable": true
+          },
+          "added": {
+            "type": "integer",
+            "description": "Rules created.",
+            "format": "int32"
+          },
+          "updated": {
+            "type": "integer",
+            "description": "Existing rules switched on or off, or given another call type or window.",
+            "format": "int32"
+          },
+          "removed": {
+            "type": "integer",
+            "description": "Rules deleted.",
+            "format": "int32"
+          },
+          "existing": {
+            "type": "integer",
+            "description": "Wanted rules that were there already.",
+            "format": "int32"
+          },
+          "noRecipientCount": {
+            "type": "integer",
+            "description": "Subscribers that got no added category because no recipient was found (sms, email).",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideNotifyRuleSideChange": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "`sms`, `email`, `mobile` or `ivr`.",
+            "nullable": true
+          },
+          "added": {
+            "type": "integer",
+            "description": "Rules created.",
+            "format": "int32"
+          },
+          "updated": {
+            "type": "integer",
+            "description": "Existing rules switched on or off, or given another call type or window.",
+            "format": "int32"
+          },
+          "removed": {
+            "type": "integer",
+            "description": "Rules deleted.",
+            "format": "int32"
+          },
+          "noRecipient": {
+            "type": "boolean",
+            "description": "True when categories were to be added but no recipient was found (sms, email)."
           }
         },
         "additionalProperties": false
@@ -175212,6 +176165,35 @@
           },
           "failuresTruncated": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SideSmsRuleTemplate": {
+        "type": "object",
+        "properties": {
+          "addCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories that get an SMS rule for each recipient.",
+            "nullable": true
+          },
+          "removeCategoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alarm categories whose SMS rules are all deleted, whoever the recipient is.",
+            "nullable": true
+          },
+          "recipients": {
+            "type": "string",
+            "description": "Required when adding: `firstContact` (first contact that has a phone number),\n`allContacts` (every contact that has one) or `smsRecipients` (whoever the\nsubscriber's SMS rules name before this change).",
+            "nullable": true
           }
         },
         "additionalProperties": false

@@ -6,6 +6,7 @@ All URIs are relative to *http://localhost*
 |------------- | ------------- | -------------|
 | [**activateSide**](SubscribersApi.md#activatesideoperation) | **POST** /v1/sides/{sideId}/activate | Set a subscriber to active |
 | [**applySideEndDateBatch**](SubscribersApi.md#applysideenddatebatch) | **POST** /v1/sides/end-date-batch | Bulk change of subscription end dates |
+| [**applySideNotifyRuleBatch**](SubscribersApi.md#applysidenotifyrulebatch) | **POST** /v1/sides/notify-rule-batch | Add and remove notification rules on many subscribers |
 | [**applySideSmsRuleBatch**](SubscribersApi.md#applysidesmsrulebatch) | **POST** /v1/sides/sms-rule-batch | Add and remove SMS rules on many subscribers |
 | [**applySideToleranceBatch**](SubscribersApi.md#applysidetolerancebatch) | **POST** /v1/sides/tolerance-batch | Bulk change of working-hours tolerances |
 | [**approveSide**](SubscribersApi.md#approvesideoperation) | **POST** /v1/sides/{sideId}/approve | Approve a subscriber |
@@ -38,6 +39,7 @@ All URIs are relative to *http://localhost*
 | [**getUnapprovedSides**](SubscribersApi.md#getunapprovedsides) | **GET** /v1/sides/unapproved | List unapproved active subscribers |
 | [**listDeletedSides**](SubscribersApi.md#listdeletedsides) | **GET** /v1/sides/deleted | List deleted subscribers |
 | [**previewSideEndDateBatch**](SubscribersApi.md#previewsideenddatebatch) | **POST** /v1/sides/end-date-batch/preview | Preview a bulk change of subscription end dates |
+| [**previewSideNotifyRuleBatch**](SubscribersApi.md#previewsidenotifyrulebatch) | **POST** /v1/sides/notify-rule-batch/preview | Preview adding and removing notification rules on many subscribers |
 | [**previewSideSmsRuleBatch**](SubscribersApi.md#previewsidesmsrulebatch) | **POST** /v1/sides/sms-rule-batch/preview | Preview adding and removing SMS rules on many subscribers |
 | [**previewSideToleranceBatch**](SubscribersApi.md#previewsidetolerancebatch) | **POST** /v1/sides/tolerance-batch/preview | Preview a bulk change of working-hours tolerances |
 | [**restoreSide**](SubscribersApi.md#restoreside) | **POST** /v1/sides/{sideId}/restore | Restore a deleted subscriber |
@@ -206,6 +208,87 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## applySideNotifyRuleBatch
+
+> SideNotifyRuleBatchResponse applySideNotifyRuleBatch(sideNotifyRuleBatchRequest, xCorrelationId, idempotencyKey)
+
+Add and remove notification rules on many subscribers
+
+Same computation as the preview, saved in one transaction. At most 1000 &#x60;sideIds&#x60; per call; a &#x60;filter&#x60; has no cap but needs &#x60;expectedCount&#x60;. Sends no SMS itself. Recorded in the audit trail as &#x60;sides:notify-rule-batch&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { ApplySideNotifyRuleBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideNotifyRuleBatchRequest
+    sideNotifyRuleBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies ApplySideNotifyRuleBatchRequest;
+
+  try {
+    const data = await api.applySideNotifyRuleBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideNotifyRuleBatchRequest** | [SideNotifyRuleBatchRequest](SideNotifyRuleBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideNotifyRuleBatchResponse**](SideNotifyRuleBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -2929,6 +3012,87 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## previewSideNotifyRuleBatch
+
+> SideNotifyRuleBatchResponse previewSideNotifyRuleBatch(sideNotifyRuleBatchRequest, xCorrelationId, idempotencyKey)
+
+Preview adding and removing notification rules on many subscribers
+
+Computes what the template would change, without saving. One section per channel (&#x60;sms&#x60;, &#x60;email&#x60;, &#x60;mobile&#x60;, &#x60;ivr&#x60;), each with the alarm categories to add and to remove; &#x60;ivr&#x60; can also stop calls. &#x60;estimatedDailySms&#x60; and &#x60;estimatedDailyCalls&#x60; are the volume the added rules would bring, from the signals of the last 7 days. A subscriber without mobile rules gets every signal pushed: &#x60;mobileNarrowedCount&#x60; counts those that will get only the added categories. Dealers may send &#x60;sms&#x60; and &#x60;email&#x60; only. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in &#x60;failures[]&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { PreviewSideNotifyRuleBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideNotifyRuleBatchRequest
+    sideNotifyRuleBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies PreviewSideNotifyRuleBatchRequest;
+
+  try {
+    const data = await api.previewSideNotifyRuleBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideNotifyRuleBatchRequest** | [SideNotifyRuleBatchRequest](SideNotifyRuleBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideNotifyRuleBatchResponse**](SideNotifyRuleBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

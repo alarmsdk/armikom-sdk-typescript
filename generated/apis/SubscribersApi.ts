@@ -144,6 +144,16 @@ import {
     SideNoteItemToJSON,
 } from '../models/SideNoteItem';
 import {
+    type SideNotifyRuleBatchRequest,
+    SideNotifyRuleBatchRequestFromJSON,
+    SideNotifyRuleBatchRequestToJSON,
+} from '../models/SideNotifyRuleBatchRequest';
+import {
+    type SideNotifyRuleBatchResponse,
+    SideNotifyRuleBatchResponseFromJSON,
+    SideNotifyRuleBatchResponseToJSON,
+} from '../models/SideNotifyRuleBatchResponse';
+import {
     type SidePanelCommandRequest,
     SidePanelCommandRequestFromJSON,
     SidePanelCommandRequestToJSON,
@@ -233,6 +243,12 @@ export interface SubscribersApiActivateSideOperationRequest {
 
 export interface SubscribersApiApplySideEndDateBatchRequest {
     sideEndDateBatchRequest: SideEndDateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscribersApiApplySideNotifyRuleBatchRequest {
+    sideNotifyRuleBatchRequest: SideNotifyRuleBatchRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -488,6 +504,12 @@ export interface SubscribersApiPreviewSideEndDateBatchRequest {
     idempotencyKey?: string;
 }
 
+export interface SubscribersApiPreviewSideNotifyRuleBatchRequest {
+    sideNotifyRuleBatchRequest: SideNotifyRuleBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscribersApiPreviewSideSmsRuleBatchRequest {
     sideSmsRuleBatchRequest: SideSmsRuleBatchRequest;
     xCorrelationId?: string;
@@ -652,6 +674,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async applySideEndDateBatch(requestParameters: SubscribersApiApplySideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.applySideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applySideNotifyRuleBatch without sending the request
+     */
+    async applySideNotifyRuleBatchRequestOpts(requestParameters: SubscribersApiApplySideNotifyRuleBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideNotifyRuleBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideNotifyRuleBatchRequest',
+                'Required parameter "sideNotifyRuleBatchRequest" was null or undefined when calling applySideNotifyRuleBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/notify-rule-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideNotifyRuleBatchRequestToJSON(requestParameters['sideNotifyRuleBatchRequest']),
+        };
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Sends no SMS itself. Recorded in the audit trail as `sides:notify-rule-batch`.
+     * Add and remove notification rules on many subscribers
+     */
+    async applySideNotifyRuleBatchRaw(requestParameters: SubscribersApiApplySideNotifyRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideNotifyRuleBatchResponse>> {
+        const requestOptions = await this.applySideNotifyRuleBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideNotifyRuleBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Sends no SMS itself. Recorded in the audit trail as `sides:notify-rule-batch`.
+     * Add and remove notification rules on many subscribers
+     */
+    async applySideNotifyRuleBatch(requestParameters: SubscribersApiApplySideNotifyRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideNotifyRuleBatchResponse> {
+        const response = await this.applySideNotifyRuleBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2918,6 +3005,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async previewSideEndDateBatch(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.previewSideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideNotifyRuleBatch without sending the request
+     */
+    async previewSideNotifyRuleBatchRequestOpts(requestParameters: SubscribersApiPreviewSideNotifyRuleBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideNotifyRuleBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideNotifyRuleBatchRequest',
+                'Required parameter "sideNotifyRuleBatchRequest" was null or undefined when calling previewSideNotifyRuleBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/notify-rule-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideNotifyRuleBatchRequestToJSON(requestParameters['sideNotifyRuleBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes what the template would change, without saving. One section per channel (`sms`, `email`, `mobile`, `ivr`), each with the alarm categories to add and to remove; `ivr` can also stop calls. `estimatedDailySms` and `estimatedDailyCalls` are the volume the added rules would bring, from the signals of the last 7 days. A subscriber without mobile rules gets every signal pushed: `mobileNarrowedCount` counts those that will get only the added categories. Dealers may send `sms` and `email` only. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview adding and removing notification rules on many subscribers
+     */
+    async previewSideNotifyRuleBatchRaw(requestParameters: SubscribersApiPreviewSideNotifyRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideNotifyRuleBatchResponse>> {
+        const requestOptions = await this.previewSideNotifyRuleBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideNotifyRuleBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes what the template would change, without saving. One section per channel (`sms`, `email`, `mobile`, `ivr`), each with the alarm categories to add and to remove; `ivr` can also stop calls. `estimatedDailySms` and `estimatedDailyCalls` are the volume the added rules would bring, from the signals of the last 7 days. A subscriber without mobile rules gets every signal pushed: `mobileNarrowedCount` counts those that will get only the added categories. Dealers may send `sms` and `email` only. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview adding and removing notification rules on many subscribers
+     */
+    async previewSideNotifyRuleBatch(requestParameters: SubscribersApiPreviewSideNotifyRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideNotifyRuleBatchResponse> {
+        const response = await this.previewSideNotifyRuleBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
