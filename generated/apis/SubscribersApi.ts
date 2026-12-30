@@ -169,6 +169,16 @@ import {
     SideSmsConfigItemToJSON,
 } from '../models/SideSmsConfigItem';
 import {
+    type SideSmsRuleBatchRequest,
+    SideSmsRuleBatchRequestFromJSON,
+    SideSmsRuleBatchRequestToJSON,
+} from '../models/SideSmsRuleBatchRequest';
+import {
+    type SideSmsRuleBatchResponse,
+    SideSmsRuleBatchResponseFromJSON,
+    SideSmsRuleBatchResponseToJSON,
+} from '../models/SideSmsRuleBatchResponse';
+import {
     type SideStatusResponse,
     SideStatusResponseFromJSON,
     SideStatusResponseToJSON,
@@ -223,6 +233,12 @@ export interface SubscribersApiActivateSideOperationRequest {
 
 export interface SubscribersApiApplySideEndDateBatchRequest {
     sideEndDateBatchRequest: SideEndDateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
+export interface SubscribersApiApplySideSmsRuleBatchRequest {
+    sideSmsRuleBatchRequest: SideSmsRuleBatchRequest;
     xCorrelationId?: string;
     idempotencyKey?: string;
 }
@@ -472,6 +488,12 @@ export interface SubscribersApiPreviewSideEndDateBatchRequest {
     idempotencyKey?: string;
 }
 
+export interface SubscribersApiPreviewSideSmsRuleBatchRequest {
+    sideSmsRuleBatchRequest: SideSmsRuleBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscribersApiPreviewSideToleranceBatchRequest {
     sideToleranceBatchRequest: SideToleranceBatchRequest;
     xCorrelationId?: string;
@@ -630,6 +652,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async applySideEndDateBatch(requestParameters: SubscribersApiApplySideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.applySideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applySideSmsRuleBatch without sending the request
+     */
+    async applySideSmsRuleBatchRequestOpts(requestParameters: SubscribersApiApplySideSmsRuleBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideSmsRuleBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideSmsRuleBatchRequest',
+                'Required parameter "sideSmsRuleBatchRequest" was null or undefined when calling applySideSmsRuleBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/sms-rule-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideSmsRuleBatchRequestToJSON(requestParameters['sideSmsRuleBatchRequest']),
+        };
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Sends no SMS itself. Recorded in the audit trail as `sides:sms-rule-batch`.
+     * Add and remove SMS rules on many subscribers
+     */
+    async applySideSmsRuleBatchRaw(requestParameters: SubscribersApiApplySideSmsRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSmsRuleBatchResponse>> {
+        const requestOptions = await this.applySideSmsRuleBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideSmsRuleBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Same computation as the preview, saved in one transaction. At most 1000 `sideIds` per call; a `filter` has no cap but needs `expectedCount`. Sends no SMS itself. Recorded in the audit trail as `sides:sms-rule-batch`.
+     * Add and remove SMS rules on many subscribers
+     */
+    async applySideSmsRuleBatch(requestParameters: SubscribersApiApplySideSmsRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSmsRuleBatchResponse> {
+        const response = await this.applySideSmsRuleBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2831,6 +2918,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async previewSideEndDateBatch(requestParameters: SubscribersApiPreviewSideEndDateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideEndDateBatchResponse> {
         const response = await this.previewSideEndDateBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideSmsRuleBatch without sending the request
+     */
+    async previewSideSmsRuleBatchRequestOpts(requestParameters: SubscribersApiPreviewSideSmsRuleBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideSmsRuleBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideSmsRuleBatchRequest',
+                'Required parameter "sideSmsRuleBatchRequest" was null or undefined when calling previewSideSmsRuleBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/sms-rule-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideSmsRuleBatchRequestToJSON(requestParameters['sideSmsRuleBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes what the template would change, without saving. `addCategoryIds` get a rule for each recipient (`firstContact`, `allContacts` or `smsRecipients`) unless that contact or number already has one; `removeCategoryIds` lose all their SMS rules. `estimatedDailySms` is the volume the added rules would send, from the signals of the last 7 days. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview adding and removing SMS rules on many subscribers
+     */
+    async previewSideSmsRuleBatchRaw(requestParameters: SubscribersApiPreviewSideSmsRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideSmsRuleBatchResponse>> {
+        const requestOptions = await this.previewSideSmsRuleBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideSmsRuleBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes what the template would change, without saving. `addCategoryIds` get a rule for each recipient (`firstContact`, `allContacts` or `smsRecipients`) unless that contact or number already has one; `removeCategoryIds` lose all their SMS rules. `estimatedDailySms` is the volume the added rules would send, from the signals of the last 7 days. Unknown or out-of-scope ids and read-only CloudAlarm subscribers come back in `failures[]`.
+     * Preview adding and removing SMS rules on many subscribers
+     */
+    async previewSideSmsRuleBatch(requestParameters: SubscribersApiPreviewSideSmsRuleBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideSmsRuleBatchResponse> {
+        const response = await this.previewSideSmsRuleBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

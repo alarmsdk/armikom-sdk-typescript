@@ -581,6 +581,9 @@ docs/SideSignalHistoryItem.md
 docs/SideSignalHistoryItemPagedResult.md
 docs/SideSignalTypeItem.md
 docs/SideSmsConfigItem.md
+docs/SideSmsRuleBatchItem.md
+docs/SideSmsRuleBatchRequest.md
+docs/SideSmsRuleBatchResponse.md
 docs/SideStatusReportRequest.md
 docs/SideStatusResponse.md
 docs/SideSubResourceBatchResponse.md
@@ -1378,6 +1381,9 @@ models/SideSignalHistoryItem.ts
 models/SideSignalHistoryItemPagedResult.ts
 models/SideSignalTypeItem.ts
 models/SideSmsConfigItem.ts
+models/SideSmsRuleBatchItem.ts
+models/SideSmsRuleBatchRequest.ts
+models/SideSmsRuleBatchResponse.ts
 models/SideStatusReportRequest.ts
 models/SideStatusResponse.ts
 models/SideSubResourceBatchResponse.ts
