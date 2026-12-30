@@ -3966,11 +3966,11 @@ example().catch(console.error);
 
 ## getSidesWithDataIssues
 
-> Array&lt;SideDataIssueItem&gt; getSidesWithDataIssues(xCorrelationId)
+> Array&lt;SideDataIssueItem&gt; getSidesWithDataIssues(active, brandId, modelId, xCorrelationId)
 
 List subscribers with brand/model/protocol data issues
 
-Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\&#39;s monitoring centre via the ambient tenant filter.
+Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\&#39;s monitoring centre via the ambient tenant filter. &#x60;active&#x60;, &#x60;brandId&#x60; and &#x60;modelId&#x60; narrow the list before the row cap is applied; each is optional and they combine with AND.
 
 ### Example
 
@@ -3990,6 +3990,12 @@ async function example() {
   const api = new AdministrationApi(config);
 
   const body = {
+    // boolean (optional)
+    active: true,
+    // string (optional)
+    brandId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    modelId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
     xCorrelationId: xCorrelationId_example,
   } satisfies GetSidesWithDataIssuesRequest;
@@ -4011,6 +4017,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **active** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **brandId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **modelId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
 
 ### Return type

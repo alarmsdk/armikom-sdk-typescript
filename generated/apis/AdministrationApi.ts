@@ -606,6 +606,9 @@ export interface AdministrationApiGetSideNoPoolRequest {
 }
 
 export interface AdministrationApiGetSidesWithDataIssuesRequest {
+    active?: boolean;
+    brandId?: string;
+    modelId?: string;
     xCorrelationId?: string;
 }
 
@@ -3832,6 +3835,18 @@ export class AdministrationApi extends runtime.BaseAPI {
     async getSidesWithDataIssuesRequestOpts(requestParameters: AdministrationApiGetSidesWithDataIssuesRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
+        if (requestParameters['active'] != null) {
+            queryParameters['active'] = requestParameters['active'];
+        }
+
+        if (requestParameters['brandId'] != null) {
+            queryParameters['brandId'] = requestParameters['brandId'];
+        }
+
+        if (requestParameters['modelId'] != null) {
+            queryParameters['modelId'] = requestParameters['modelId'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['xCorrelationId'] != null) {
@@ -3858,7 +3873,7 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\'s monitoring centre via the ambient tenant filter.
+     * Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\'s monitoring centre via the ambient tenant filter. `active`, `brandId` and `modelId` narrow the list before the row cap is applied; each is optional and they combine with AND.
      * List subscribers with brand/model/protocol data issues
      */
     async getSidesWithDataIssuesRaw(requestParameters: AdministrationApiGetSidesWithDataIssuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<SideDataIssueItem>>> {
@@ -3869,7 +3884,7 @@ export class AdministrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\'s monitoring centre via the ambient tenant filter.
+     * Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator\'s monitoring centre via the ambient tenant filter. `active`, `brandId` and `modelId` narrow the list before the row cap is applied; each is optional and they combine with AND.
      * List subscribers with brand/model/protocol data issues
      */
     async getSidesWithDataIssues(requestParameters: AdministrationApiGetSidesWithDataIssuesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SideDataIssueItem>> {

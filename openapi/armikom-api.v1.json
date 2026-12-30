@@ -419,9 +419,32 @@
           "Administration"
         ],
         "summary": "List subscribers with brand/model/protocol data issues",
-        "description": "Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator's monitoring centre via the ambient tenant filter.",
+        "description": "Returns up to 1000 subscriber records that have a missing brand, model, or protocol, or a protocol that is not valid for the selected model. Scoped to the operator's monitoring centre via the ambient tenant filter. `active`, `brandId` and `modelId` narrow the list before the row cap is applied; each is optional and they combine with AND.",
         "operationId": "GetSidesWithDataIssues",
         "parameters": [
+          {
+            "name": "active",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "brandId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "modelId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "X-Correlation-Id",
             "in": "header",
