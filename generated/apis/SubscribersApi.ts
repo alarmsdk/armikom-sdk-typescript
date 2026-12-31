@@ -104,6 +104,16 @@ import {
     SideControlItemToJSON,
 } from '../models/SideControlItem';
 import {
+    type SideDeactivateBatchRequest,
+    SideDeactivateBatchRequestFromJSON,
+    SideDeactivateBatchRequestToJSON,
+} from '../models/SideDeactivateBatchRequest';
+import {
+    type SideDeactivateBatchResponse,
+    SideDeactivateBatchResponseFromJSON,
+    SideDeactivateBatchResponseToJSON,
+} from '../models/SideDeactivateBatchResponse';
+import {
     type SideDetailResponse,
     SideDetailResponseFromJSON,
     SideDetailResponseToJSON,
@@ -239,6 +249,12 @@ export interface SubscribersApiActivateSideOperationRequest {
     xCorrelationId?: string;
     idempotencyKey?: string;
     activateSideRequest?: ActivateSideRequest;
+}
+
+export interface SubscribersApiApplySideDeactivateBatchRequest {
+    sideDeactivateBatchRequest: SideDeactivateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface SubscribersApiApplySideEndDateBatchRequest {
@@ -498,6 +514,12 @@ export interface SubscribersApiListDeletedSidesRequest {
     xCorrelationId?: string;
 }
 
+export interface SubscribersApiPreviewSideDeactivateBatchRequest {
+    sideDeactivateBatchRequest: SideDeactivateBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface SubscribersApiPreviewSideEndDateBatchRequest {
     sideEndDateBatchRequest: SideEndDateBatchRequest;
     xCorrelationId?: string;
@@ -609,6 +631,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async activateSide(requestParameters: SubscribersApiActivateSideOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideStatusResponse> {
         const response = await this.activateSideRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applySideDeactivateBatch without sending the request
+     */
+    async applySideDeactivateBatchRequestOpts(requestParameters: SubscribersApiApplySideDeactivateBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideDeactivateBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideDeactivateBatchRequest',
+                'Required parameter "sideDeactivateBatchRequest" was null or undefined when calling applySideDeactivateBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/deactivate-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideDeactivateBatchRequestToJSON(requestParameters['sideDeactivateBatchRequest']),
+        };
+    }
+
+    /**
+     * Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in `failures[]`. At most 500 subscribers per call. `mail` counts the mails per audience.
+     * make many subscribers passive
+     */
+    async applySideDeactivateBatchRaw(requestParameters: SubscribersApiApplySideDeactivateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideDeactivateBatchResponse>> {
+        const requestOptions = await this.applySideDeactivateBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideDeactivateBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in `failures[]`. At most 500 subscribers per call. `mail` counts the mails per audience.
+     * make many subscribers passive
+     */
+    async applySideDeactivateBatch(requestParameters: SubscribersApiApplySideDeactivateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideDeactivateBatchResponse> {
+        const response = await this.applySideDeactivateBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2940,6 +3027,71 @@ export class SubscribersApi extends runtime.BaseAPI {
      */
     async listDeletedSides(requestParameters: SubscribersApiListDeletedSidesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeletedSideListItemPagedResult> {
         const response = await this.listDeletedSidesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewSideDeactivateBatch without sending the request
+     */
+    async previewSideDeactivateBatchRequestOpts(requestParameters: SubscribersApiPreviewSideDeactivateBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sideDeactivateBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sideDeactivateBatchRequest',
+                'Required parameter "sideDeactivateBatchRequest" was null or undefined when calling previewSideDeactivateBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/deactivate-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SideDeactivateBatchRequestToJSON(requestParameters['sideDeactivateBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes the outcome per subscriber without saving or sending anything. Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in `failures[]`. At most 500 subscribers per call. `mail` counts the mails per audience.
+     * Preview: make many subscribers passive
+     */
+    async previewSideDeactivateBatchRaw(requestParameters: SubscribersApiPreviewSideDeactivateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SideDeactivateBatchResponse>> {
+        const requestOptions = await this.previewSideDeactivateBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SideDeactivateBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes the outcome per subscriber without saving or sending anything. Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in `failures[]`. At most 500 subscribers per call. `mail` counts the mails per audience.
+     * Preview: make many subscribers passive
+     */
+    async previewSideDeactivateBatch(requestParameters: SubscribersApiPreviewSideDeactivateBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SideDeactivateBatchResponse> {
+        const response = await this.previewSideDeactivateBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

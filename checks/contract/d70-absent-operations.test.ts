@@ -106,7 +106,8 @@ test('D70: the four unbuilt operations are absent from the pinned contract', () 
   // 691 -> 695: per-subscriber mobile push rules — list/create/update/delete (D130, 443 paths, api-v1.118).
   // 695 -> 697: SMS rule template for many subscribers, preview and apply (D131), 445 paths, api-v1.119.
   // 697 -> 699: notification rule template (SMS, e-mail, mobile, IVR), preview and apply (D132), 447 paths, api-v1.120.
-  assert.equal(ids.size, 699, 'operation count moved off the pinned contract');
+  // 699 -> 703: bulk termination and bulk closing delay, preview and apply (D138), 451 paths, api-v1.122.
+  assert.equal(ids.size, 703, 'operation count moved off the pinned contract');
   for (const opId of ABSENT) {
     assert.ok(!ids.has(opId), `${opId} is present in the spec — D70 says it must not be`);
   }

@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**activateSide**](SubscribersApi.md#activatesideoperation) | **POST** /v1/sides/{sideId}/activate | Set a subscriber to active |
+| [**applySideDeactivateBatch**](SubscribersApi.md#applysidedeactivatebatch) | **POST** /v1/sides/deactivate-batch | make many subscribers passive |
 | [**applySideEndDateBatch**](SubscribersApi.md#applysideenddatebatch) | **POST** /v1/sides/end-date-batch | Bulk change of subscription end dates |
 | [**applySideNotifyRuleBatch**](SubscribersApi.md#applysidenotifyrulebatch) | **POST** /v1/sides/notify-rule-batch | Add and remove notification rules on many subscribers |
 | [**applySideSmsRuleBatch**](SubscribersApi.md#applysidesmsrulebatch) | **POST** /v1/sides/sms-rule-batch | Add and remove SMS rules on many subscribers |
@@ -38,6 +39,7 @@ All URIs are relative to *http://localhost*
 | [**getSides**](SubscribersApi.md#getsides) | **GET** /v1/sides | List subscribers with filtering, sorting and pagination |
 | [**getUnapprovedSides**](SubscribersApi.md#getunapprovedsides) | **GET** /v1/sides/unapproved | List unapproved active subscribers |
 | [**listDeletedSides**](SubscribersApi.md#listdeletedsides) | **GET** /v1/sides/deleted | List deleted subscribers |
+| [**previewSideDeactivateBatch**](SubscribersApi.md#previewsidedeactivatebatch) | **POST** /v1/sides/deactivate-batch/preview | Preview: make many subscribers passive |
 | [**previewSideEndDateBatch**](SubscribersApi.md#previewsideenddatebatch) | **POST** /v1/sides/end-date-batch/preview | Preview a bulk change of subscription end dates |
 | [**previewSideNotifyRuleBatch**](SubscribersApi.md#previewsidenotifyrulebatch) | **POST** /v1/sides/notify-rule-batch/preview | Preview adding and removing notification rules on many subscribers |
 | [**previewSideSmsRuleBatch**](SubscribersApi.md#previewsidesmsrulebatch) | **POST** /v1/sides/sms-rule-batch/preview | Preview adding and removing SMS rules on many subscribers |
@@ -126,6 +128,87 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
 | **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **404** | Not Found |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## applySideDeactivateBatch
+
+> SideDeactivateBatchResponse applySideDeactivateBatch(sideDeactivateBatchRequest, xCorrelationId, idempotencyKey)
+
+make many subscribers passive
+
+Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in &#x60;failures[]&#x60;. At most 500 subscribers per call. &#x60;mail&#x60; counts the mails per audience.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { ApplySideDeactivateBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideDeactivateBatchRequest
+    sideDeactivateBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies ApplySideDeactivateBatchRequest;
+
+  try {
+    const data = await api.applySideDeactivateBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideDeactivateBatchRequest** | [SideDeactivateBatchRequest](SideDeactivateBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideDeactivateBatchResponse**](SideDeactivateBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
@@ -2933,6 +3016,87 @@ example().catch(console.error);
 | **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 | **403** | Authenticated but missing the required scope |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## previewSideDeactivateBatch
+
+> SideDeactivateBatchResponse previewSideDeactivateBatch(sideDeactivateBatchRequest, xCorrelationId, idempotencyKey)
+
+Preview: make many subscribers passive
+
+Computes the outcome per subscriber without saving or sending anything. Each subscriber is deactivated exactly as by the single call, with the same reason and note (both required to apply): history row, live event and status mails. Already passive, unknown and CloudAlarm subscribers come back in &#x60;failures[]&#x60;. At most 500 subscribers per call. &#x60;mail&#x60; counts the mails per audience.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SubscribersApi,
+} from '';
+import type { PreviewSideDeactivateBatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: Bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new SubscribersApi(config);
+
+  const body = {
+    // SideDeactivateBatchRequest
+    sideDeactivateBatchRequest: ...,
+    // string | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. (optional)
+    xCorrelationId: xCorrelationId_example,
+    // string | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. (optional)
+    idempotencyKey: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies PreviewSideDeactivateBatchRequest;
+
+  try {
+    const data = await api.previewSideDeactivateBatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sideDeactivateBatchRequest** | [SideDeactivateBatchRequest](SideDeactivateBatchRequest.md) |  | |
+| **xCorrelationId** | `string` | Optional correlation identifier for distributed tracing. If omitted, the server generates one. Echoed back in the response. | [Optional] [Defaults to `undefined`] |
+| **idempotencyKey** | `string` | UUID idempotency key. When present, the server guarantees at-most-once execution for the same key+endpoint within 24 hours. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**SideDeactivateBatchResponse**](SideDeactivateBatchResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  * Idempotency-Replayed - Set to \&quot;true\&quot; when the response is a replay of a previously completed request. <br>  |
+| **403** | Forbidden |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **409** | Conflict |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **422** | Unprocessable Content |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
+| **401** | Missing or invalid access token |  * X-Correlation-Id - The correlation identifier for this request (echoed or generated). <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

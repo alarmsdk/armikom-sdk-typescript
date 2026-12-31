@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type ClosingDelayBatchRequest,
+    ClosingDelayBatchRequestFromJSON,
+    ClosingDelayBatchRequestToJSON,
+} from '../models/ClosingDelayBatchRequest';
+import {
+    type ClosingDelayBatchResponse,
+    ClosingDelayBatchResponseFromJSON,
+    ClosingDelayBatchResponseToJSON,
+} from '../models/ClosingDelayBatchResponse';
+import {
     type ClosingDelayOptionsResponse,
     ClosingDelayOptionsResponseFromJSON,
     ClosingDelayOptionsResponseToJSON,
@@ -34,9 +44,21 @@ import {
     PostActivity422ResponseToJSON,
 } from '../models/PostActivity422Response';
 
+export interface ClosingDelayApiApplyClosingDelayBatchRequest {
+    closingDelayBatchRequest: ClosingDelayBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
+}
+
 export interface ClosingDelayApiGetClosingDelayOptionsRequest {
     sideId: string;
     xCorrelationId?: string;
+}
+
+export interface ClosingDelayApiPreviewClosingDelayBatchRequest {
+    closingDelayBatchRequest: ClosingDelayBatchRequest;
+    xCorrelationId?: string;
+    idempotencyKey?: string;
 }
 
 export interface ClosingDelayApiSetClosingDelayRequest {
@@ -50,6 +72,71 @@ export interface ClosingDelayApiSetClosingDelayRequest {
  * 
  */
 export class ClosingDelayApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for applyClosingDelayBatch without sending the request
+     */
+    async applyClosingDelayBatchRequestOpts(requestParameters: ClosingDelayApiApplyClosingDelayBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['closingDelayBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'closingDelayBatchRequest',
+                'Required parameter "closingDelayBatchRequest" was null or undefined when calling applyClosingDelayBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/closing-delay-batch`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ClosingDelayBatchRequestToJSON(requestParameters['closingDelayBatchRequest']),
+        };
+    }
+
+    /**
+     * Same modes as the single call, computed per subscriber in its own time zone. Subscribers that are closed now are skipped unless `includeClosed` is true; passive ones and, in ShiftClosingTime mode, those without a timetable are always skipped (`failures[]`). A pending delay is replaced. At most 1000 subscribers per call.
+     * postpone the closing of many subscribers
+     */
+    async applyClosingDelayBatchRaw(requestParameters: ClosingDelayApiApplyClosingDelayBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClosingDelayBatchResponse>> {
+        const requestOptions = await this.applyClosingDelayBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClosingDelayBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Same modes as the single call, computed per subscriber in its own time zone. Subscribers that are closed now are skipped unless `includeClosed` is true; passive ones and, in ShiftClosingTime mode, those without a timetable are always skipped (`failures[]`). A pending delay is replaced. At most 1000 subscribers per call.
+     * postpone the closing of many subscribers
+     */
+    async applyClosingDelayBatch(requestParameters: ClosingDelayApiApplyClosingDelayBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClosingDelayBatchResponse> {
+        const response = await this.applyClosingDelayBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for getClosingDelayOptions without sending the request
@@ -107,6 +194,71 @@ export class ClosingDelayApi extends runtime.BaseAPI {
      */
     async getClosingDelayOptions(requestParameters: ClosingDelayApiGetClosingDelayOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClosingDelayOptionsResponse> {
         const response = await this.getClosingDelayOptionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewClosingDelayBatch without sending the request
+     */
+    async previewClosingDelayBatchRequestOpts(requestParameters: ClosingDelayApiPreviewClosingDelayBatchRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['closingDelayBatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'closingDelayBatchRequest',
+                'Required parameter "closingDelayBatchRequest" was null or undefined when calling previewClosingDelayBatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCorrelationId'] != null) {
+            headerParameters['X-Correlation-Id'] = String(requestParameters['xCorrelationId']);
+        }
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sides/closing-delay-batch/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ClosingDelayBatchRequestToJSON(requestParameters['closingDelayBatchRequest']),
+        };
+    }
+
+    /**
+     * Computes the outcome per subscriber without saving or sending anything. Same modes as the single call, computed per subscriber in its own time zone. Subscribers that are closed now are skipped unless `includeClosed` is true; passive ones and, in ShiftClosingTime mode, those without a timetable are always skipped (`failures[]`). A pending delay is replaced. At most 1000 subscribers per call.
+     * Preview: postpone the closing of many subscribers
+     */
+    async previewClosingDelayBatchRaw(requestParameters: ClosingDelayApiPreviewClosingDelayBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClosingDelayBatchResponse>> {
+        const requestOptions = await this.previewClosingDelayBatchRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClosingDelayBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Computes the outcome per subscriber without saving or sending anything. Same modes as the single call, computed per subscriber in its own time zone. Subscribers that are closed now are skipped unless `includeClosed` is true; passive ones and, in ShiftClosingTime mode, those without a timetable are always skipped (`failures[]`). A pending delay is replaced. At most 1000 subscribers per call.
+     * Preview: postpone the closing of many subscribers
+     */
+    async previewClosingDelayBatch(requestParameters: ClosingDelayApiPreviewClosingDelayBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClosingDelayBatchResponse> {
+        const response = await this.previewClosingDelayBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
